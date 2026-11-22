@@ -3,7 +3,13 @@ import pytest
 from app.core.config import get_settings
 from app.schemas.critic_schema import CriticDirectiveSchema
 from app.services.generation import GenerationService
-from app.utils.text_quality import clean_final_copy, has_awkward_phrases, has_internal_notes, has_repeated_phrases, polish_marketing_copy
+from app.utils.text_quality import (
+    clean_final_copy,
+    has_awkward_phrases,
+    has_internal_notes,
+    has_repeated_phrases,
+    polish_marketing_copy,
+)
 
 
 @pytest.fixture(autouse=True)
@@ -38,8 +44,10 @@ def test_local_generation_uses_distinct_marketing_angles_and_brand_terms():
         brand_terms=["AI-powered", "smartphone", "mobile experience"],
     )
     assert len(variants) == 5
-    assert len(set(variant.split(".")[0] for variant in variants)) == 5
-    assert all(any(term in variant for term in ["AI-powered", "smartphone", "mobile experience"]) for variant in variants)
+    assert len({variant.split(".")[0] for variant in variants}) == 5
+    assert all(
+        any(term in variant for term in ["AI-powered", "smartphone", "mobile experience"]) for variant in variants
+    )
     assert all(len(variant.split()) <= 38 for variant in variants)
     assert all("Refined focus:" not in variant for variant in variants)
     assert all("improve engagement while preserving the core offer" not in variant.lower() for variant in variants)
@@ -52,8 +60,17 @@ def test_local_generation_uses_distinct_marketing_angles_and_brand_terms():
         "create and innovate",
     ]
     assert all(not any(phrase in variant.lower() for phrase in banned) for variant in variants)
-    assert all(any(cta in variant.lower() for cta in ["tap", "discover", "explore", "upgrade", "today"]) for variant in variants)
-    assert any("sharp photos" in variant.lower() or "sharper photos" in variant.lower() or "faster tasks" in variant.lower() or "smooth scrolling" in variant.lower() for variant in variants)
+    assert all(
+        any(cta in variant.lower() for cta in ["tap", "discover", "explore", "upgrade", "today"])
+        for variant in variants
+    )
+    assert any(
+        "sharp photos" in variant.lower()
+        or "sharper photos" in variant.lower()
+        or "faster tasks" in variant.lower()
+        or "smooth scrolling" in variant.lower()
+        for variant in variants
+    )
     assert all(not has_awkward_phrases(variant) for variant in variants)
 
 
@@ -82,7 +99,10 @@ def test_instagram_smartphone_polish_adds_lifestyle_context_to_functional_copy()
     )
 
     assert "make every tap feel quicker" not in polished.lower()
-    assert any(phrase in polished.lower() for phrase in ["your day moves fast", "work mode to weekend shots", "every task, shot, and scroll"])
+    assert any(
+        phrase in polished.lower()
+        for phrase in ["your day moves fast", "work mode to weekend shots", "every task, shot, and scroll"]
+    )
 
 
 def test_local_generation_changes_output_by_tone():
@@ -101,7 +121,9 @@ def test_local_generation_changes_output_by_tone():
     assert professional != friendly
     assert friendly != urgent
     assert professional[0] != urgent[0]
-    assert any(word in professional[0].lower() for word in ["discover", "explore", "reliable", "professional", "workflow"])
+    assert any(
+        word in professional[0].lower() for word in ["discover", "explore", "reliable", "professional", "workflow"]
+    )
     assert any(word in friendly[0].lower() for word in ["discover", "meet", "easy", "smooth", "today"])
     assert any(word in urgent[0].lower() for word in ["now", "today", "upgrade", "discover"])
 

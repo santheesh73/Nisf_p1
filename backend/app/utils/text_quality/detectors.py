@@ -1,6 +1,7 @@
 """Boolean/count detectors that flag low-quality copy."""
 
 import re
+
 from app.utils.text_quality.patterns import (
     AWKWARD_PHRASES,
     CONCRETE_BENEFIT_TERMS,
@@ -13,17 +14,13 @@ from app.utils.text_quality.patterns import (
 
 def has_internal_notes(text: str) -> bool:
     lowered = text or ""
-    return any(
-        re.search(pattern, lowered, flags=re.IGNORECASE) for pattern in INTERNAL_NOTE_PATTERNS
-    ) or bool(
+    return any(re.search(pattern, lowered, flags=re.IGNORECASE) for pattern in INTERNAL_NOTE_PATTERNS) or bool(
         re.search(r"\[(?:critic|note|optimization|directive)[^\]]*\]", lowered, flags=re.IGNORECASE)
     )
 
 
 def has_placeholder_text(text: str) -> bool:
-    return any(
-        re.search(pattern, text or "", flags=re.IGNORECASE) for pattern in PLACEHOLDER_PATTERNS
-    )
+    return any(re.search(pattern, text or "", flags=re.IGNORECASE) for pattern in PLACEHOLDER_PATTERNS)
 
 
 def repeated_phrase_count(text: str) -> int:
@@ -71,9 +68,7 @@ def has_broken_sentence_structure(text: str) -> bool:
 
 def has_unclear_cta(text: str) -> bool:
     lowered = (text or "").lower()
-    if any(re.search(pattern, lowered, flags=re.IGNORECASE) for pattern in CTA_PATTERNS):
-        return False
-    return True
+    return not any(re.search(pattern, lowered, flags=re.IGNORECASE) for pattern in CTA_PATTERNS)
 
 
 def has_product_or_service(text: str, brand_terms: list[str] | None = None) -> bool:

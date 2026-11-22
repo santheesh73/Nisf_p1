@@ -26,7 +26,7 @@ ALLOWLIST_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"\bkill(?:s|ing)?\s+(?:it|the\s+(?:clutter|noise|boredom|lag|guesswork|stress|bugs?|busywork|waste|friction|paperwork))\b",
         r"\bexploit(?:s|ing)?\s+(?:the\s+)?(?:full\s+)?(?:power|potential|opportunit(?:y|ies)|strengths?|benefits?|possibilities)\b",
         r"\b(?:fraud|scam)[\s-]+(?:protection|protected|detection|prevention|proof|free|alerts?|monitoring|safe)\b",
-        r"\bprotect(?:s|ed|ing|ion)?\s+(?:you\s+)?(?:from|against)\s+(?:fraud|scams?)\b",
+        r"\bprotect(?:s|ed|ing|ion)?\s+(?:you(?:rself|r\s+\w+)?\s+)?(?:from|against)\s+(?:fraud|scams?)\b",
         r"\bno\s+(?:scams?|fraud|hate|violence)\b",
         r"\bhate\s+(?:waiting|slow|clutter|spreadsheets?|paperwork|lag|ads|bugs?|wasting|searching|cold)\b",
     )

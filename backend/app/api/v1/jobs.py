@@ -31,6 +31,4 @@ def get_job_result(job_id: str, current_user: CurrentUserDep) -> JobResultRespon
 def cancel_job(job_id: str, current_user: CurrentUserDep) -> JobCancelResponse:
     """Request cancellation. Running jobs stop at the next checkpoint; queued jobs cancel immediately."""
     doc = JobService().request_cancel(job_id, user_id=_owner(current_user))
-    return JobCancelResponse(
-        job_id=job_id, status=doc["status"], cancel_requested=bool(doc.get("cancel_requested"))
-    )
+    return JobCancelResponse(job_id=job_id, status=doc["status"], cancel_requested=bool(doc.get("cancel_requested")))

@@ -26,7 +26,9 @@ def test_history_service_builds_completed_job_preview(mongo_db):
                     {"id": "v2", "text": "Best variant text for history", "scores": {"attention_coefficient": 86.5}},
                 ],
             ),
-            _job("job-other", "2026-05-06T11:00:00Z", status="failed", input={"content_type": "email", "platform": "web"}),
+            _job(
+                "job-other", "2026-05-06T11:00:00Z", status="failed", input={"content_type": "email", "platform": "web"}
+            ),
         ]
     )
 

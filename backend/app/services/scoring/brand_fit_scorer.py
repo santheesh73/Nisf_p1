@@ -13,7 +13,7 @@ STUFFING_PENALTY_PER_POINT = 120.0
 class BrandFitScorer:
     """Share of brand terms present (word-boundary, stem-aware), with capped repeat credit."""
 
-    def score(self, text: str, tone: str = "clear", brand_terms: list[str] | None = None, **kwargs) -> float:
+    def score(self, text: str, tone: str = "clear", brand_terms: list[str] | None = None, **kwargs: object) -> float:
         terms = [term for term in (brand_terms or []) if term.strip()]
         if not terms:
             return NEUTRAL_NO_TERMS
@@ -44,4 +44,3 @@ class BrandFitScorer:
     def _count_phrase(text_stems: list[str], phrase: list[str]) -> int:
         size = len(phrase)
         return sum(text_stems[i : i + size] == phrase for i in range(len(text_stems) - size + 1))
-

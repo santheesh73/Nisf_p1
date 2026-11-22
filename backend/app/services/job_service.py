@@ -4,6 +4,7 @@ import logging
 import threading
 import time
 import uuid
+from typing import Any
 
 from app.core.config import get_settings
 from app.core.constants import TERMINAL_JOB_STATUSES, JobStatus
@@ -35,7 +36,7 @@ class JobService:
     def create_job(self, request: OptimizeRequest, user_id: str | None = None) -> dict:
         settings = get_settings()
         now = utc_now_iso()
-        doc = {
+        doc: dict[str, Any] = {
             "_id": str(uuid.uuid4()),
             "user_id": user_id,
             "status": JobStatus.QUEUED.value,

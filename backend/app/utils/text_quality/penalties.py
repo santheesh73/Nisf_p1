@@ -2,7 +2,6 @@
 
 import re
 
-from app.utils.text_utils import clamp
 from app.utils.text_quality.detectors import (
     _has_obvious_article_gap,
     _missing_brand_terms,
@@ -16,6 +15,7 @@ from app.utils.text_quality.detectors import (
     repeated_phrase_count,
 )
 from app.utils.text_quality.patterns import GENERIC_FILLER
+from app.utils.text_utils import clamp
 
 
 def quality_penalty(

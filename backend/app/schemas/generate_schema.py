@@ -9,7 +9,6 @@ from app.core.constants import (
 )
 from app.schemas.optimize_schema import clean_brand_terms
 
-
 PLACEHOLDER_VALUES = {
     "string",
     "text",

@@ -17,7 +17,7 @@ def _parse_networks(values: list[str]) -> list[ipaddress.IPv4Network | ipaddress
     return networks
 
 
-def _is_trusted(address: str, networks) -> bool:
+def _is_trusted(address: str, networks: list[ipaddress.IPv4Network | ipaddress.IPv6Network]) -> bool:
     try:
         ip = ipaddress.ip_address(address)
     except ValueError:

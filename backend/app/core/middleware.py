@@ -82,14 +82,29 @@ class BodySizeLimitMiddleware:
             return
 
         received = 0
+        exceeded = False
+        replaced = False
 
         async def counting_receive() -> Message:
-            nonlocal received
+            nonlocal received, exceeded
             message = await receive()
             if message["type"] == "http.request":
                 received += len(message.get("body", b""))
                 if received > limit:
+                    exceeded = True
                     raise error
             return message
 
-        await self.app(scope, counting_receive, send)
+        async def send_wrapper(message: Message) -> None:
+            # FastAPI turns body-read errors into a generic 400; once the limit was breached we
+            # replace whatever the app produced with the proper 413 envelope.
+            nonlocal replaced
+            if exceeded:
+                if message["type"] == "http.response.start" and not replaced:
+                    replaced = True
+                    response = error_response(error.status_code, error.code, error.message)
+                    await response(scope, receive, send)
+                return
+            await send(message)
+
+        await self.app(scope, counting_receive, send_wrapper)

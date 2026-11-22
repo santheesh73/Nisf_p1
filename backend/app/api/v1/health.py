@@ -82,7 +82,10 @@ def ready(response: Response) -> dict:
         "llm": _check_llm(),
     }
     required = ["mongo"] + (["redis", "celery"] if settings.is_production else [])
-    ok = all(checks[name]["status"] == "ok" or (name == "celery" and checks[name]["status"] == "degraded") for name in required)
+    ok = all(
+        checks[name]["status"] == "ok" or (name == "celery" and checks[name]["status"] == "degraded")
+        for name in required
+    )
     if not ok:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     overall = "ok" if all(c["status"] == "ok" for c in checks.values()) else ("degraded" if ok else "down")

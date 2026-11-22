@@ -54,9 +54,7 @@ def generate_text(
 
     if idempotency_key:
         user_id = None if current_user.is_dev else current_user.id
-        body, replayed = IdempotencyService().run(
-            user_id, "generate", idempotency_key, request.model_dump(), _generate
-        )
+        body, replayed = IdempotencyService().run(user_id, "generate", idempotency_key, request.model_dump(), _generate)
         if replayed:
             response.headers["Idempotent-Replayed"] = "true"
     else:

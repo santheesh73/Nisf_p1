@@ -1,4 +1,5 @@
 import logging
+from typing import Any, cast
 
 from app.core.config import get_settings
 from app.providers.llm.chat_base import ChatLLMProvider
@@ -28,7 +29,7 @@ class GroqProvider(ChatLLMProvider):
         kwargs = {}
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
-        response = self.client.chat.completions.create(
+        response = cast(Any, self.client).chat.completions.create(
             model=self.model,
             messages=messages,
             temperature=temperature,

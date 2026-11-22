@@ -60,9 +60,7 @@ class GeminiProvider(_HTTPChatProvider):
         json_mode: bool = False,
     ) -> str:
         system = "\n".join(m["content"] for m in messages if m["role"] == "system")
-        contents = [
-            {"role": "user", "parts": [{"text": m["content"]}]} for m in messages if m["role"] != "system"
-        ]
+        contents = [{"role": "user", "parts": [{"text": m["content"]}]} for m in messages if m["role"] != "system"]
         config: dict = {"temperature": temperature, "maxOutputTokens": max_tokens}
         if json_mode:
             config["responseMimeType"] = "application/json"

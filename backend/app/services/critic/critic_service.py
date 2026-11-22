@@ -17,13 +17,13 @@ class CriticService:
 
     def critique(self, text: str, score: ScoreBreakdown) -> list[CriticDirectiveSchema]:
         scores = score.model_dump(exclude={"details", "engine", "judge_model"})
-        rationales = {
-            name: detail.rationale for name, detail in score.details.items() if detail.rationale
-        }
+        rationales = {name: detail.rationale for name, detail in score.details.items() if detail.rationale}
         try:
             directives = self.provider.generate_critic_feedback(text, scores, rationales)
             if directives:
                 return directives
         except Exception as exc:
-            logger.warning("critic_failed_using_rule_fallback", extra={"provider": self.provider.name, "error": str(exc)})
+            logger.warning(
+                "critic_failed_using_rule_fallback", extra={"provider": self.provider.name, "error": str(exc)}
+            )
         return self.fallback.build(scores)

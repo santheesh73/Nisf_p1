@@ -8,6 +8,6 @@ class SafetyScorer:
     def __init__(self) -> None:
         self.moderation = ContentModeration()
 
-    def score(self, text: str, **kwargs) -> float:
+    def score(self, text: str, **kwargs: object) -> float:
         flags = self.moderation.check(text)["flags"]
         return clamp(100 - len(flags) * 35)

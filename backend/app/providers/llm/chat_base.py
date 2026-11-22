@@ -11,10 +11,10 @@ from pydantic import BaseModel, Field, ValidationError
 
 from app.core.config import get_settings
 from app.core.constants import SCORE_DIMENSIONS
+from app.prompts.prompt_builder import PromptBuilder
 from app.providers.llm.base_llm_provider import BaseLLMProvider
 from app.providers.llm.local_provider import LocalLLMProvider
 from app.schemas.critic_schema import CriticDirectiveSchema
-from app.prompts.prompt_builder import PromptBuilder
 from app.utils.text_quality import clean_final_copy, has_internal_notes, has_placeholder_text
 
 logger = logging.getLogger(__name__)

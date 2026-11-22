@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 
-from app.core.rate_limit import protect_endpoint
 from app.core.auth import CurrentUser, get_current_user
+from app.core.rate_limit import protect_endpoint
 from app.schemas.score_schema import ScoreBreakdown, ScoreRequest
 from app.services.scoring import ScoringService
 from app.services.simulation import SimulationService

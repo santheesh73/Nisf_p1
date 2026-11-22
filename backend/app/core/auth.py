@@ -147,9 +147,7 @@ def clear_auth_cookies(response: Response) -> None:
         response.delete_cookie(name, path="/", domain=settings.cookie_domain)
 
 
-def _extract_credentials(
-    request: Request, credentials: HTTPAuthorizationCredentials | None
-) -> tuple[str | None, bool]:
+def _extract_credentials(request: Request, credentials: HTTPAuthorizationCredentials | None) -> tuple[str | None, bool]:
     """Return (token, from_cookie). Authorization: Bearer wins over the cookie."""
     if credentials is not None and credentials.scheme.lower() == "bearer":
         return credentials.credentials, False

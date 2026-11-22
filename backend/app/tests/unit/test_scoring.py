@@ -97,4 +97,6 @@ def test_instagram_quality_bonus_prefers_lifestyle_hook_over_functional_hook():
         "platform": "instagram",
     }
 
-    assert instagram_persuasive_quality_bonus(stronger, **kwargs) > instagram_persuasive_quality_bonus(functional, **kwargs)
+    assert instagram_persuasive_quality_bonus(stronger, **kwargs) > instagram_persuasive_quality_bonus(
+        functional, **kwargs
+    )

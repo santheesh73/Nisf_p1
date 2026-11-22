@@ -90,9 +90,7 @@ class Settings(BaseSettings):
     enable_transformers: bool | None = None
 
     # --- Scoring -------------------------------------------------------------------------
-    score_weights: Annotated[dict[str, float], NoDecode] = Field(
-        default_factory=lambda: dict(DEFAULT_SCORE_WEIGHTS)
-    )
+    score_weights: Annotated[dict[str, float], NoDecode] = Field(default_factory=lambda: dict(DEFAULT_SCORE_WEIGHTS))
     enable_llm_judge: bool = True
     judge_blend_weight: float = Field(default=0.7, ge=0.0, le=1.0)  # judge share; rest = heuristic
     judge_rubric_version: str = "v1"
@@ -126,6 +124,14 @@ class Settings(BaseSettings):
     @classmethod
     def _split_lists(cls, value):
         return _parse_list(value)
+
+    @field_validator("allowed_origins")
+    @classmethod
+    def _validate_origins(cls, value: list[str]) -> list[str]:
+        for origin in value:
+            if origin != "*" and not origin.startswith(("http://", "https://")):
+                raise ValueError(f"ALLOWED_ORIGINS entries must be http(s) origins (got {origin!r}).")
+        return value
 
     @field_validator("score_weights", mode="before")
     @classmethod

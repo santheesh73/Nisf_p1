@@ -6,7 +6,7 @@ import sys
 try:  # python-json-logger >= 3.1
     from pythonjsonlogger.json import JsonFormatter
 except ImportError:  # pragma: no cover - older releases
-    from pythonjsonlogger.jsonlogger import JsonFormatter  # type: ignore[no-redef]
+    from pythonjsonlogger.jsonlogger import JsonFormatter
 
 from app.core.context import job_id_var, request_id_var
 

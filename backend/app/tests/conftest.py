@@ -19,23 +19,23 @@ os.environ.update(
     }
 )
 
-import logging  # noqa: E402
-from collections.abc import Callable, Iterator  # noqa: E402
-from typing import Any  # noqa: E402
+import logging
+from collections.abc import Callable, Iterator
+from typing import Any
 
-import fakeredis  # noqa: E402
-import mongomock  # noqa: E402
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+import fakeredis
+import mongomock
+import pytest
+from fastapi.testclient import TestClient
 
-from app.core import rate_limit as rate_limit_module  # noqa: E402
-from app.core.cache import cache  # noqa: E402
-from app.core.config import Settings, get_settings  # noqa: E402
-from app.core.redis_client import override_redis, reset_redis  # noqa: E402
-from app.db import mongo as mongo_module  # noqa: E402
-from app.main import app  # noqa: E402
-from app.providers.nlp import transformer_registry  # noqa: E402
-from app.services import job_dispatcher  # noqa: E402
+from app.core import rate_limit as rate_limit_module
+from app.core.cache import cache
+from app.core.config import Settings, get_settings
+from app.core.redis_client import override_redis, reset_redis
+from app.db import mongo as mongo_module
+from app.main import app
+from app.providers.nlp import transformer_registry
+from app.services import job_dispatcher
 
 for noisy in ("pymongo", "pymongo.topology", "pymongo.serverSelection", "pymongo.connection"):
     logging.getLogger(noisy).setLevel(logging.WARNING)
@@ -132,9 +132,7 @@ def anon_client() -> Iterator[TestClient]:
 
 
 def register_user(client: TestClient, email: str = "user@example.com", name: str = "Test User") -> dict:
-    response = client.post(
-        "/api/v1/auth/register", json={"email": email, "password": TEST_PASSWORD, "name": name}
-    )
+    response = client.post("/api/v1/auth/register", json={"email": email, "password": TEST_PASSWORD, "name": name})
     assert response.status_code == 200, response.text
     return response.json()
 

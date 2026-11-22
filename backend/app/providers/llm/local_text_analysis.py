@@ -9,9 +9,7 @@ class TextAnalysisMixin(LocalProviderData):
     def _clean_source(self, source_text: str) -> str:
         if "Source material:" in source_text:
             source_text = source_text.split("Source material:", 1)[1].split("Create exactly", 1)[0]
-        clean = " ".join(
-            source_text.replace("Source copy:", "").replace("Campaign brief:", "").split()
-        )
+        clean = " ".join(source_text.replace("Source copy:", "").replace("Campaign brief:", "").split())
         return clean.rstrip(".") or "your product"
 
     def _subject(self, source_text: str, brand_terms: list[str] | None) -> str:
@@ -71,11 +69,7 @@ class TextAnalysisMixin(LocalProviderData):
                 continue
             previous = terms[index - 1] if index > 0 else ""
             previous_words = self._tokens(previous)
-            if (
-                previous
-                and len(previous_words) <= 2
-                and not set(previous_words).intersection(self.PRODUCT_TERMS)
-            ):
+            if previous and len(previous_words) <= 2 and not set(previous_words).intersection(self.PRODUCT_TERMS):
                 return f"{previous} {term}"
             return term
         return self._brand_phrase(terms)
@@ -113,9 +107,7 @@ class TextAnalysisMixin(LocalProviderData):
         return [token.lower().strip("-'") for token in self.TOKEN_PATTERN.findall(text)]
 
     def _fallback_subject(self, source_text: str) -> str:
-        words = [
-            word for word in source_text.split() if word.lower().strip(".,!?") not in self.STOPWORDS
-        ]
+        words = [word for word in source_text.split() if word.lower().strip(".,!?") not in self.STOPWORDS]
         return " ".join(words[:4]).strip(" .,!?") or "your offer"
 
     def _join_terms(self, terms: list[str]) -> str:
@@ -150,3 +142,14 @@ class TextAnalysisMixin(LocalProviderData):
 
     def _capitalize_subject(self, subject: str) -> str:
         return subject[:1].upper() + subject[1:] if subject else subject
+
+    def _brand_phrase(self, brand_terms: list[str] | None) -> str:
+        terms = [term.strip() for term in brand_terms or [] if term.strip()]
+        if not terms:
+            return ""
+        lowered = {term.lower() for term in terms}
+        if {"ai-powered", "smartphone"}.issubset(lowered):
+            return "an AI-powered smartphone"
+        if len(terms) == 1:
+            return terms[0]
+        return ", ".join(terms[:-1]) + f", and {terms[-1]}"

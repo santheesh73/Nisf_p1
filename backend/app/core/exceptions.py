@@ -20,9 +20,7 @@ class NISFError(Exception):
     status_code = 400
     code = "nisf_error"
 
-    def __init__(
-        self, message: str, details: dict | None = None, headers: dict[str, str] | None = None
-    ) -> None:
+    def __init__(self, message: str, details: dict | None = None, headers: dict[str, str] | None = None) -> None:
         self.message = message
         self.details = details or {}
         self.headers = headers or {}
@@ -115,9 +113,7 @@ def _sanitize_validation_details(details: list[dict]) -> list[dict]:
 def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(NISFError)
     async def nisf_handler(request: Request, exc: NISFError) -> JSONResponse:
-        return error_response(
-            exc.status_code, exc.code, exc.message, details=exc.details, headers=exc.headers
-        )
+        return error_response(exc.status_code, exc.code, exc.message, details=exc.details, headers=exc.headers)
 
     @app.exception_handler(StarletteHTTPException)
     async def http_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
@@ -130,7 +126,7 @@ def register_exception_handlers(app: FastAPI) -> None:
             422,
             "validation_error",
             "Invalid payload",
-            details=_sanitize_validation_details(list(exc.errors())),
+            details=_sanitize_validation_details([dict(error) for error in exc.errors()]),
         )
 
     app.add_exception_handler(ValidationError, _validation)  # type: ignore[arg-type]

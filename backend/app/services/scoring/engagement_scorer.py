@@ -19,7 +19,7 @@ REPEAT_TOKEN_LIMIT = 3
 
 
 class EngagementScorer:
-    def score(self, text: str, **kwargs) -> float:
+    def score(self, text: str, **kwargs: object) -> float:
         tokens = words(text)
         if not tokens:
             return 0.0

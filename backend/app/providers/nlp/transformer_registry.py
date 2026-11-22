@@ -44,7 +44,7 @@ def get_pipeline(task: str, model: str, **kwargs: Any) -> Any | None:
             from transformers import pipeline  # imported lazily: optional dependency
 
             logger.info("transformer_loading", extra={"task": task, "model": model})
-            _pipelines[key] = pipeline(task, model=model, **kwargs)
+            _pipelines[key] = pipeline(task, model=model, **kwargs)  # type: ignore[call-overload]
         except Exception as exc:
             logger.warning("transformer_load_failed_using_heuristics", extra={"model": model, "error": str(exc)})
             _failed.add(key)

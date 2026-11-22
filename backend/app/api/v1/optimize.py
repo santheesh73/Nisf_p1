@@ -46,9 +46,7 @@ def create_optimization_job(
         return {"job_id": job_id, "status": JobStatus.QUEUED.value}
 
     if idempotency_key:
-        body, replayed = IdempotencyService().run(
-            user_id, "optimize", idempotency_key, payload.model_dump(), _create
-        )
+        body, replayed = IdempotencyService().run(user_id, "optimize", idempotency_key, payload.model_dump(), _create)
         if replayed:
             response.headers["Idempotent-Replayed"] = "true"
     else:

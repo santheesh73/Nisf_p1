@@ -20,9 +20,13 @@ class BestVariantSelector:
         ]
         if not safe:
             return None
-        return max(
-            safe,
-            key=lambda variant: variant.score.attention_coefficient
-            + instagram_persuasive_quality_bonus(variant.content, brand_terms, content_type, tone, platform)
-            - quality_penalty(variant.content, brand_terms, content_type, tone, platform),
-        )
+
+        def rank(variant: VariantOut) -> float:
+            assert variant.score is not None  # filtered above
+            return (
+                variant.score.attention_coefficient
+                + instagram_persuasive_quality_bonus(variant.content, brand_terms, content_type, tone, platform)
+                - quality_penalty(variant.content, brand_terms, content_type, tone, platform)
+            )
+
+        return max(safe, key=rank)

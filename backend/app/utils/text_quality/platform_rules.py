@@ -2,7 +2,6 @@
 
 import re
 
-from app.utils.text_utils import clamp
 from app.utils.text_quality.cleaners import (
     _normalize_brand_hyphenation,
     _replace_generic_filler,
@@ -21,6 +20,7 @@ from app.utils.text_quality.patterns import (
     LOW_ASPIRATION_HOOKS,
     NATURAL_HOOK_PATTERNS,
 )
+from app.utils.text_utils import clamp
 
 
 def instagram_persuasive_quality_bonus(
@@ -33,11 +33,7 @@ def instagram_persuasive_quality_bonus(
     normalized_type = (content_type or "marketing").lower()
     normalized_tone = (tone or "clear").lower()
     normalized_platform = (platform or "web").lower()
-    if (
-        normalized_type != "ad_copy"
-        or normalized_tone != "persuasive"
-        or normalized_platform != "instagram"
-    ):
+    if normalized_type != "ad_copy" or normalized_tone != "persuasive" or normalized_platform != "instagram":
         return 0.0
 
     lowered = (text or "").lower()
@@ -67,9 +63,7 @@ def instagram_persuasive_quality_bonus(
 def _polish_instagram_smartphone_copy(text: str, brand_terms: list[str] | None) -> str:
     lowered = text.lower()
     subject = (
-        "AI-powered smartphone"
-        if any(term.lower() == "ai-powered" for term in brand_terms or [])
-        else "smartphone"
+        "AI-powered smartphone" if any(term.lower() == "ai-powered" for term in brand_terms or []) else "smartphone"
     )
 
     benefit_pool = []

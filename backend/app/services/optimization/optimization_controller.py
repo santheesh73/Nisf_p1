@@ -9,13 +9,17 @@ from app.schemas.optimize_schema import OptimizeRequest
 from app.schemas.variant_schema import VariantOut
 from app.services.critic import CriticService
 from app.services.generation import GenerationService
-from app.utils.text_quality import instagram_persuasive_quality_bonus, is_dirty_final_copy, polish_marketing_copy, quality_penalty
 from app.services.optimization.best_variant_selector import BestVariantSelector
 from app.services.optimization.convergence_detector import ConvergenceDetector
 from app.services.safety import SafetyService
 from app.services.scoring import ScoringService
 from app.services.simulation import SimulationService
-
+from app.utils.text_quality import (
+    instagram_persuasive_quality_bonus,
+    is_dirty_final_copy,
+    polish_marketing_copy,
+    quality_penalty,
+)
 
 
 @dataclass
@@ -207,16 +211,20 @@ class OptimizationController:
     def _selection_score(self, variant: VariantOut, request: OptimizeRequest) -> float:
         if not variant.score:
             return 0.0
-        return variant.score.attention_coefficient - quality_penalty(
-            variant.content,
-            request.brand_terms,
-            request.content_type,
-            request.tone,
-            request.platform,
-        ) + instagram_persuasive_quality_bonus(
-            variant.content,
-            request.brand_terms,
-            request.content_type,
-            request.tone,
-            request.platform,
+        return (
+            variant.score.attention_coefficient
+            - quality_penalty(
+                variant.content,
+                request.brand_terms,
+                request.content_type,
+                request.tone,
+                request.platform,
+            )
+            + instagram_persuasive_quality_bonus(
+                variant.content,
+                request.brand_terms,
+                request.content_type,
+                request.tone,
+                request.platform,
+            )
         )

@@ -15,5 +15,5 @@ class SimulationService:
         return SimulationResultSchema(
             sentiment=self.sentiment.analyze(text),
             emotions=emotions,
-            emotion_engine=emotion_engine,  # type: ignore[arg-type]
+            emotion_engine=emotion_engine,
         )

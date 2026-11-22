@@ -43,9 +43,7 @@ def test_text_quality_matches_golden(record):
         assert tq.quality_penalty(text, brand, content_type, tone, platform) == entry["penalty"]
         assert tq.is_dirty_final_copy(text, brand, content_type, tone, platform) == entry["dirty"]
         assert tq.passes_minimum_naturalness(text, brand, content_type, tone, platform) == entry["natural"]
-        assert (
-            tq.instagram_persuasive_quality_bonus(text, brand, content_type, tone, platform) == entry["bonus"]
-        )
+        assert tq.instagram_persuasive_quality_bonus(text, brand, content_type, tone, platform) == entry["bonus"]
 
 
 @pytest.mark.unit

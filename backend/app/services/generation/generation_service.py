@@ -1,10 +1,15 @@
+from app.core.config import get_settings
+from app.prompts.prompt_builder import PromptBuilder
 from app.providers.llm import get_llm_provider
 from app.providers.llm.local_provider import LocalLLMProvider
 from app.schemas.critic_schema import CriticDirectiveSchema
-from app.core.config import get_settings
-from app.prompts.prompt_builder import PromptBuilder
-from app.utils.text_quality import instagram_persuasive_quality_bonus, has_placeholder_text, polish_marketing_copy, quality_penalty
 from app.services.safety import SafetyService
+from app.utils.text_quality import (
+    has_placeholder_text,
+    instagram_persuasive_quality_bonus,
+    polish_marketing_copy,
+    quality_penalty,
+)
 
 
 class GenerationService:
@@ -191,10 +196,7 @@ class GenerationService:
             f"Upgrade the way you work, create, and stay connected with {brand} made for modern routines.",
             f"Get a clearer, faster way to move through the day with {brand} and benefits you can feel.",
         ]
-        return [
-            f"{angle} {ctas[index % len(ctas)]}."
-            for index, angle in enumerate(angles[:count])
-        ]
+        return [f"{angle} {ctas[index % len(ctas)]}." for index, angle in enumerate(angles[:count])]
 
     def _needs_quality_floor(
         self,

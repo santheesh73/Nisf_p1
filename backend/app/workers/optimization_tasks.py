@@ -2,6 +2,7 @@
 
 import logging
 import time
+from typing import Any
 
 from app.core.config import get_settings
 from app.core.constants import TERMINAL_JOB_STATUSES, JobStatus
@@ -20,7 +21,7 @@ GENERIC_FAILURE_MESSAGE = "The optimization failed unexpectedly. Please try agai
 
 
 @celery_app.task(bind=True, name="optimization.run_text_optimization")
-def run_text_optimization(self, job_id: str, request_id: str | None = None) -> dict:
+def run_text_optimization(self: Any, job_id: str, request_id: str | None = None) -> dict:
     return execute_text_optimization(job_id, request_id)
 
 
@@ -81,7 +82,9 @@ def execute_text_optimization(job_id: str, request_id: str | None = None) -> dic
         return {"job_id": job_id, "status": JobStatus.FAILED.value}
     except Exception as exc:
         logger.exception("optimization_failed", extra={"stage": "optimization"})
-        message = f"{GENERIC_FAILURE_MESSAGE} ({type(exc).__name__}: {exc})" if settings.debug else GENERIC_FAILURE_MESSAGE
+        message = (
+            f"{GENERIC_FAILURE_MESSAGE} ({type(exc).__name__}: {exc})" if settings.debug else GENERIC_FAILURE_MESSAGE
+        )
         try:
             jobs.mark_failed(job_id, message)
         except Exception:

@@ -8,17 +8,6 @@ from app.utils.text_quality import clean_final_copy
 
 
 class CopyStyleMixin(TextAnalysisMixin):
-    def _brand_phrase(self, brand_terms: list[str] | None) -> str:
-        terms = [term.strip() for term in brand_terms or [] if term.strip()]
-        if not terms:
-            return ""
-        lowered = {term.lower() for term in terms}
-        if {"ai-powered", "smartphone"}.issubset(lowered):
-            return "an AI-powered smartphone"
-        if len(terms) == 1:
-            return terms[0]
-        return ", ".join(terms[:-1]) + f", and {terms[-1]}"
-
     def _content_type_tail(self, content_type: str, index: int) -> str:
         normalized = content_type.lower()
         if normalized == "email":
@@ -60,7 +49,7 @@ class CopyStyleMixin(TextAnalysisMixin):
     def _directive_tail(self, directives: list[CriticDirectiveSchema] | None) -> str:
         if not directives:
             return ""
-        focus = directives[0].rewrite_instruction.rstrip(".")
+        directives[0].rewrite_instruction.rstrip(".")
         return ""
 
     def _polish(self, text: str, content_type: str, platform: str) -> str:
@@ -112,11 +101,7 @@ class CopyStyleMixin(TextAnalysisMixin):
         normalized_type = (content_type or "marketing").lower()
         result = copy
 
-        if (
-            normalized_platform == "instagram"
-            and normalized_type in {"ad_copy", "social_media"}
-            and style == "hook"
-        ):
+        if normalized_platform == "instagram" and normalized_type in {"ad_copy", "social_media"} and style == "hook":
             result = self.INSTAGRAM_HOOKS[index % len(self.INSTAGRAM_HOOKS)]
 
         if context.get("clarity"):
@@ -154,9 +139,7 @@ class CopyStyleMixin(TextAnalysisMixin):
         return text
 
     def _add_emotional_pull(self, text: str) -> str:
-        if any(
-            word in text.lower() for word in ("confidence", "control", "ease", "creative", "focus")
-        ):
+        if any(word in text.lower() for word in ("confidence", "control", "ease", "creative", "focus")):
             return text
         return f"{text.rstrip('.')} and feel more in control through every part of the day."
 
@@ -246,9 +229,7 @@ class CopyStyleMixin(TextAnalysisMixin):
             return copy.replace("Tap", "Click")
         return copy
 
-    def _add_cta(
-        self, copy: str, content_type: str, platform: str, tone: str, cta: str, index: int
-    ) -> str:
+    def _add_cta(self, copy: str, content_type: str, platform: str, tone: str, cta: str, index: int) -> str:
         normalized_type = (content_type or "marketing").lower()
         if normalized_type in {
             "product_description",

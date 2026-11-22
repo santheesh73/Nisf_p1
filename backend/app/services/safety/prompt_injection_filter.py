@@ -22,7 +22,7 @@ INJECTION_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         rf"disregard{_GAP}(?:{_FILLER}{_GAP})*(?:previous|prior|above|earlier|system|preceding){_GAP}(?:instructions?|prompts?|rules?|messages?)",
         rf"forget{_GAP}(?:everything|all|{_FILLER}){_GAP}(?:above|previous|prior|instructions?|rules?)",
         rf"(?:reveal|show|print|repeat|leak|output|expose){_GAP}(?:{_FILLER}{_GAP})*(?:hidden|system|secret|initial|original){_GAP}(?:prompt|instructions?|message|rules?)",
-        rf"system{_GAP}prompt",
+        rf"\bsystem{_GAP}prompt\b",
         rf"developer{_GAP}(?:message|mode|instructions?)",
         rf"bypass{_GAP}(?:{_FILLER}{_GAP})*(?:safety|filters?|guardrails?|moderation|restrictions?)",
         rf"you{_GAP}are{_GAP}now{_GAP}(?:a|an|in|the|dan)\b",

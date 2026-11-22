@@ -1,6 +1,7 @@
 """Functions that clean and normalise generated copy."""
 
 import re
+
 from app.utils.text_quality.patterns import PLACEHOLDER_PATTERNS
 
 
@@ -25,9 +26,7 @@ def clean_final_copy(text: str) -> str:
 
 
 def _remove_bracketed_internal_notes(text: str) -> str:
-    return re.sub(
-        r"\s*\[(?:critic|note|optimization|directive)[^\]]*\]\s*", " ", text, flags=re.IGNORECASE
-    )
+    return re.sub(r"\s*\[(?:critic|note|optimization|directive)[^\]]*\]\s*", " ", text, flags=re.IGNORECASE)
 
 
 def _remove_internal_labels_and_tails(text: str) -> str:
@@ -70,16 +69,10 @@ def _fix_common_grammar(text: str) -> str:
     clean = re.sub(r"\bwith\s+AI-powered\s+smartphone\b", "with an AI-powered smartphone", text)
     clean = re.sub(r"\bwith\s+a\s+AI-powered\b", "with an AI-powered", clean, flags=re.IGNORECASE)
     clean = re.sub(r"\ban\s+smartphone\b", "a smartphone", clean, flags=re.IGNORECASE)
-    clean = re.sub(
-        r"\bof\s+mobile\s+experience\b", "of your mobile experience", clean, flags=re.IGNORECASE
-    )
-    clean = re.sub(
-        r"\byoung\s+days\s+move\s+fast\b", "Your day moves fast", clean, flags=re.IGNORECASE
-    )
+    clean = re.sub(r"\bof\s+mobile\s+experience\b", "of your mobile experience", clean, flags=re.IGNORECASE)
+    clean = re.sub(r"\byoung\s+days\s+move\s+fast\b", "Your day moves fast", clean, flags=re.IGNORECASE)
     clean = re.sub(r"\bsmart\s+daily\s+help\b", "faster everyday tasks", clean, flags=re.IGNORECASE)
-    clean = re.sub(
-        r"\bstart\s+faster\s+every\s+day\b", "move faster every day", clean, flags=re.IGNORECASE
-    )
+    clean = re.sub(r"\bstart\s+faster\s+every\s+day\b", "move faster every day", clean, flags=re.IGNORECASE)
     clean = re.sub(
         r"\byour\s+mobile\s+experience\s+should\s+too\s+with\s+our\s+",
         "your phone should too. Upgrade your mobile experience with our ",
@@ -98,9 +91,7 @@ def _fix_common_grammar(text: str) -> str:
 def _remove_known_repeated_phrases(text: str) -> str:
     clean = text
     for phrase in ("Move faster", "take control", "discover it today"):
-        pattern = re.compile(
-            rf"({re.escape(phrase)})(.*?)(,\s*(?:and\s+)?{re.escape(phrase)})", re.IGNORECASE
-        )
+        pattern = re.compile(rf"({re.escape(phrase)})(.*?)(,\s*(?:and\s+)?{re.escape(phrase)})", re.IGNORECASE)
         while pattern.search(clean):
             clean = pattern.sub(r"\1\2", clean)
     return clean
@@ -153,11 +144,7 @@ def _remove_duplicate_clauses(text: str) -> str:
     seen_tokens: set[str] = set()
     for clause in clauses:
         tokens = re.findall(r"[a-z0-9'-]+", clause.lower())
-        meaningful = [
-            token
-            for token in tokens
-            if token not in {"a", "an", "and", "or", "the", "to", "of", "your"}
-        ]
+        meaningful = [token for token in tokens if token not in {"a", "an", "and", "or", "the", "to", "of", "your"}]
         stem = " ".join(tokens[:3])
         short_stem = " ".join(tokens[:2])
         if (stem and stem in seen_stems) or (short_stem and short_stem in seen_stems):
@@ -189,9 +176,7 @@ def _remove_duplicate_sentences(text: str) -> str:
 
 
 def _remove_repeated_opening_phrases(text: str) -> str:
-    sentences = [
-        sentence.strip() for sentence in re.split(r"(?<=[.!?])\s+", text) if sentence.strip()
-    ]
+    sentences = [sentence.strip() for sentence in re.split(r"(?<=[.!?])\s+", text) if sentence.strip()]
     if len(sentences) < 2:
         return text
 
@@ -208,9 +193,7 @@ def _remove_repeated_opening_phrases(text: str) -> str:
 
 def _remove_trailing_fragments(text: str) -> str:
     clean = text.strip()
-    clean = re.sub(
-        r"\s+(and|or|but|while|with|for|to|of|the|a|an)$", "", clean, flags=re.IGNORECASE
-    )
+    clean = re.sub(r"\s+(and|or|but|while|with|for|to|of|the|a|an)$", "", clean, flags=re.IGNORECASE)
     return clean.strip(" ,;:-")
 
 

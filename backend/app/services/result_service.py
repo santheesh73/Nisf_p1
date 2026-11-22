@@ -92,9 +92,7 @@ class ResultService:
 
     def build_job_result(self, job_doc: dict) -> JobResultResponse:
         """Convert a MongoDB job document into a ``JobResultResponse``."""
-        directives = [
-            CriticDirectiveSchema(**d) for d in job_doc.get("critic_directives", [])
-        ]
+        directives = [CriticDirectiveSchema(**d) for d in job_doc.get("critic_directives", [])]
 
         variants: list[VariantOut] = []
         best_variant_id = job_doc.get("best_variant_id")

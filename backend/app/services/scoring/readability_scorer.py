@@ -9,7 +9,7 @@ FLESCH_SLOPE = 1.15
 class ReadabilityScorer:
     """Flesch Reading Ease, with an extra penalty for run-on sentences."""
 
-    def score(self, text: str, **kwargs) -> float:
+    def score(self, text: str, **kwargs: object) -> float:
         tokens = words(text)
         if not tokens:
             return 0.0

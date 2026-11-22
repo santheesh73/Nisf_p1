@@ -27,6 +27,5 @@ CLICHE_PATTERNS = (
     r"\bsynerg(?:y|ies)\b",
 )
 STOPWORDS = frozenset(
-    "a an the and or but of to in on for with at by from as is are was were be been it its this that these "
-    "those your you our we they their my i me us them so if then than not no".split()
+    ["a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "for", "with", "at", "by", "from", "as", "is", "are", "was", "were", "be", "been", "it", "its", "this", "that", "these", "those", "your", "you", "our", "we", "they", "their", "my", "i", "me", "us", "them", "so", "if", "then", "than", "not", "no"]
 )  # fmt: skip

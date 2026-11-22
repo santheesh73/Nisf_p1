@@ -1,4 +1,5 @@
 from app.core.config import get_settings
+from app.providers.llm.base_llm_provider import BaseLLMProvider
 from app.services.safety.content_moderation import ContentModeration
 from app.services.safety.prompt_injection_filter import PromptInjectionFilter
 
@@ -6,7 +7,7 @@ from app.services.safety.prompt_injection_filter import PromptInjectionFilter
 class SafetyService:
     """Sanitise input before generation; moderate output after."""
 
-    def __init__(self, provider=None) -> None:
+    def __init__(self, provider: BaseLLMProvider | None = None) -> None:
         self.injection = PromptInjectionFilter()
         self.moderation = ContentModeration()
         self._provider = provider

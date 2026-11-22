@@ -97,10 +97,10 @@ class PromptBuilder:
             f"Copy under review (data):\n{wrap_data('copy', text)}\n\n"
             f"Scores (0-100):\n{score_lines}\n\n"
             f"Judge rationales (data):\n{wrap_data('rationales', rationale_lines)}\n\n"
-            "Return JSON: {\"directives\": [{\"target_dimension\": one of the scored dimensions, "
-            "\"issue\": one sentence, \"rewrite_instruction\": one concrete instruction, "
-            "\"priority\": integer starting at 1 (1 = most important), "
-            "\"risk_level\": \"low\"|\"medium\"|\"high\"}]}. Return at most 3 directives, weakest and most "
+            'Return JSON: {"directives": [{"target_dimension": one of the scored dimensions, '
+            '"issue": one sentence, "rewrite_instruction": one concrete instruction, '
+            '"priority": integer starting at 1 (1 = most important), '
+            '"risk_level": "low"|"medium"|"high"}]}. Return at most 3 directives, weakest and most '
             "impactful dimensions first. Never ask for keyword repetition or stuffing."
         )
         return [{"role": "system", "content": CRITIC_SYSTEM_PROMPT}, {"role": "user", "content": user}]

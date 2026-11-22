@@ -14,4 +14,4 @@ class CompositeScorer:
     ) -> ScoreBreakdown:
         payload = dict(dimensions)
         payload["attention_coefficient"] = weighted_attention(payload, get_settings().score_weights)
-        return ScoreBreakdown(**payload, details=details or {}, engine=engine, judge_model=judge_model)  # type: ignore[arg-type]
+        return ScoreBreakdown(**payload, details=details or {}, engine=engine, judge_model=judge_model)

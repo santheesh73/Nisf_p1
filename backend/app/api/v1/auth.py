@@ -45,9 +45,7 @@ def register(payload: RegisterRequest, response: Response) -> AuthResponse:
     service = UserService()
     if service.get_by_email(payload.email):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="A user with this email already exists.")
-    user = service.create_user(
-        email=payload.email, password_hash=hash_password(payload.password), name=payload.name
-    )
+    user = service.create_user(email=payload.email, password_hash=hash_password(payload.password), name=payload.name)
     return _session_response(service, user, response)
 
 

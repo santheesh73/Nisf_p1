@@ -5,8 +5,8 @@ import logging
 
 from pydantic import BaseModel, ValidationError
 
-from app.providers.llm.base_llm_provider import BaseLLMProvider
 from app.core.prompting import DATA_NOTICE, wrap_data
+from app.providers.llm.base_llm_provider import BaseLLMProvider
 
 logger = logging.getLogger(__name__)
 

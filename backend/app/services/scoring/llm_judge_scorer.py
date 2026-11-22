@@ -60,9 +60,7 @@ class LLMJudgeScorer:
     def available(self) -> bool:
         return self.provider.supports_json_completion and time.monotonic() >= self._open_until
 
-    def cache_key(
-        self, text: str, content_type: str, tone: str, platform: str, brand_terms: list[str] | None
-    ) -> str:
+    def cache_key(self, text: str, content_type: str, tone: str, platform: str, brand_terms: list[str] | None) -> str:
         settings = get_settings()
         params = json.dumps(
             [content_type, tone, platform, sorted(t.lower() for t in brand_terms or []), self.provider.model],
@@ -86,7 +84,9 @@ class LLMJudgeScorer:
         cached = cache.get(key)
         if cached:
             try:
-                return JudgeResult(dimensions=JudgeOutput.model_validate(cached).dimensions, model=self.provider.model, cached=True)
+                return JudgeResult(
+                    dimensions=JudgeOutput.model_validate(cached).dimensions, model=self.provider.model, cached=True
+                )
             except ValidationError:
                 logger.warning("judge_cache_entry_invalid", extra={"key": key})
 

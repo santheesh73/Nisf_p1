@@ -1,3 +1,5 @@
+from typing import Any
+
 from fastapi import APIRouter, Depends, Query
 
 from app.core.auth import CurrentUser, get_current_user
@@ -14,7 +16,7 @@ def get_history(
     platform: str | None = None,
     current_user: CurrentUser = Depends(get_current_user),
 ) -> dict:
-    kwargs = {
+    kwargs: dict[str, Any] = {
         "limit": limit,
         "status": status,
         "content_type": content_type,
