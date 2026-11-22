@@ -5,6 +5,7 @@
 .env.*.local
 **/.env
 **/.env.*
+!.env.example
 
 # Virtual environments
 venv/

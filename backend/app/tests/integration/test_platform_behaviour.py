@@ -191,15 +191,7 @@ def test_health_live_and_alias(anon_client):
 
 def test_health_ready_reports_each_dependency_separately(anon_client, mongo_db, monkeypatch):
     from app.api.v1 import health
-    from app.db import mongo
 
-    class FakeClient:
-        class admin:
-            @staticmethod
-            def command(name):
-                return {"ok": 1}
-
-    monkeypatch.setattr(mongo, "get_sync_client", lambda: FakeClient())
     response = anon_client.get("/health/ready")
     assert response.status_code == 200
     body = response.json()
@@ -214,27 +206,18 @@ def test_health_ready_is_503_when_mongo_is_down(anon_client, monkeypatch):
     from app.db import mongo
 
     class Broken:
-        class admin:
-            @staticmethod
-            def command(name):
-                raise ConnectionError("refused")
+        @staticmethod
+        def command(name):
+            raise ConnectionError("refused")
 
-    monkeypatch.setattr(mongo, "get_sync_client", lambda: Broken())
+    monkeypatch.setattr(mongo, "get_sync_database", lambda: Broken())
     response = anon_client.get("/health/ready")
     assert response.status_code == 503 and response.json()["checks"]["mongo"]["status"] == "down"
 
 
 def test_health_ready_production_requires_redis_and_broker(anon_client, monkeypatch, settings_override):
-    from app.db import mongo
     from app.services import job_dispatcher
 
-    class Ok:
-        class admin:
-            @staticmethod
-            def command(name):
-                return {"ok": 1}
-
-    monkeypatch.setattr(mongo, "get_sync_client", lambda: Ok())
     monkeypatch.setattr(job_dispatcher, "broker_available", lambda: False)
     settings_override(app_env="production", debug=False)
     assert anon_client.get("/health/ready").status_code == 503

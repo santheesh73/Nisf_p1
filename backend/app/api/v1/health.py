@@ -14,10 +14,10 @@ logger = logging.getLogger(__name__)
 
 
 def _check_mongo() -> dict[str, Any]:
-    from app.db.mongo import get_sync_client
+    from app.db.mongo import get_sync_database
 
     try:
-        get_sync_client().admin.command("ping")
+        get_sync_database().command("ping")
         return {"status": "ok"}
     except Exception as exc:
         return {"status": "down", "error": type(exc).__name__}
