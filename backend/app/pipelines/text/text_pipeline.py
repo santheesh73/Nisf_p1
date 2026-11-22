@@ -4,6 +4,7 @@ from app.schemas.optimize_schema import OptimizeRequest
 from app.services.critic import CriticService
 from app.services.generation import GenerationService
 from app.services.optimization import OptimizationController
+from app.services.optimization.optimization_controller import OptimizeHooks
 from app.services.scoring import ScoringService
 from app.services.simulation import SimulationService
 
@@ -41,9 +42,9 @@ class TextPipeline(BasePipeline):
         text, score = payload
         return self.critic_service.critique(text, score)
 
-    def optimize(self, payload: OptimizeRequest, stage_callback=None) -> dict:
+    def optimize(self, payload: OptimizeRequest, hooks: OptimizeHooks | None = None) -> dict:
         self.validate_input(payload)
-        return self.controller.optimize(payload, stage_callback=stage_callback)
+        return self.controller.optimize(payload, hooks=hooks)
 
     def build_output(self, payload: dict) -> dict:
         return payload

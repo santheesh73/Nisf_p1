@@ -1,6 +1,9 @@
+import time
 from collections.abc import Callable
+from dataclasses import dataclass
 
-from app.core.constants import JobStatus
+from app.core.constants import MIN_SAFE_SAFETY_SCORE, JobStatus
+from app.core.exceptions import JobCancelledError, JobTimeoutError
 from app.schemas.critic_schema import CriticDirectiveSchema
 from app.schemas.optimize_schema import OptimizeRequest
 from app.schemas.variant_schema import VariantOut
@@ -13,7 +16,28 @@ from app.services.safety import SafetyService
 from app.services.scoring import ScoringService
 from app.services.simulation import SimulationService
 
-DEFAULT_CONVERGENCE_THRESHOLD = 2.0
+
+
+@dataclass
+class OptimizeHooks:
+    """Optional callbacks letting a job runner observe, cancel and time-box an optimisation."""
+
+    on_stage: Callable[[JobStatus, int], None] | None = None
+    on_iteration_complete: Callable[[int], None] | None = None
+    should_cancel: Callable[[], bool] | None = None
+    deadline: float | None = None  # absolute time.monotonic() value
+    timeout_seconds: float | None = None  # only used in the timeout message
+
+    def checkpoint(self) -> None:
+        if self.should_cancel is not None and self.should_cancel():
+            raise JobCancelledError("Job was cancelled.")
+        if self.deadline is not None and time.monotonic() > self.deadline:
+            limit = f" of {self.timeout_seconds:.0f}s" if self.timeout_seconds else ""
+            raise JobTimeoutError(f"Job exceeded its time limit{limit}.")
+
+    def stage(self, status: JobStatus, iteration: int) -> None:
+        if self.on_stage is not None:
+            self.on_stage(status, iteration)
 
 
 class OptimizationController:
@@ -26,7 +50,8 @@ class OptimizationController:
         self.selector = BestVariantSelector()
         self.convergence = ConvergenceDetector()
 
-    def optimize(self, request: OptimizeRequest, stage_callback: Callable[[JobStatus], None] | None = None) -> dict:
+    def optimize(self, request: OptimizeRequest, hooks: OptimizeHooks | None = None) -> dict:
+        hooks = hooks or OptimizeHooks()
         all_variants: list[VariantOut] = []
         history: list[dict] = []
         directives: list[CriticDirectiveSchema] = []
@@ -36,8 +61,8 @@ class OptimizationController:
         source_brief = request.brief
 
         for iteration in range(request.max_iterations):
-            if stage_callback:
-                stage_callback(JobStatus.GENERATING)
+            hooks.checkpoint()
+            hooks.stage(JobStatus.GENERATING, iteration)
             generated = self.generation.generate_variants(
                 source_text,
                 source_brief,
@@ -49,7 +74,9 @@ class OptimizationController:
                 directives,
             )
             iteration_variants: list[VariantOut] = []
+            hooks.checkpoint()
             for content in generated:
+                hooks.checkpoint()
                 variant_id = f"v{len(all_variants) + 1}"
                 content = polish_marketing_copy(
                     content,
@@ -58,14 +85,11 @@ class OptimizationController:
                     platform=request.platform,
                     brand_terms=request.brand_terms,
                 )
-                if stage_callback:
-                    stage_callback(JobStatus.SAFETY_CHECKING)
+                hooks.stage(JobStatus.SAFETY_CHECKING, iteration)
                 safety = self.safety.check_output(content)
-                if stage_callback:
-                    stage_callback(JobStatus.SIMULATING)
+                hooks.stage(JobStatus.SIMULATING, iteration)
                 simulation = self.simulation.simulate(content)
-                if stage_callback:
-                    stage_callback(JobStatus.SCORING)
+                hooks.stage(JobStatus.SCORING, iteration)
                 score = self.scoring.score_text(
                     content,
                     content_type=request.content_type,
@@ -80,7 +104,7 @@ class OptimizationController:
                     content=content,
                     source=self.generation.provider.name,
                     is_safe=safety["safe"]
-                    and score.safety >= 70
+                    and score.safety >= MIN_SAFE_SAFETY_SCORE
                     and not is_dirty_final_copy(
                         content,
                         request.brand_terms,
@@ -150,8 +174,7 @@ class OptimizationController:
                 stop_reason = "converged"
 
             if best_so_far and best_so_far.score:
-                if stage_callback:
-                    stage_callback(JobStatus.CRITICIZING)
+                hooks.stage(JobStatus.CRITICIZING, iteration)
                 directives = self.critic.critique(best_so_far.content, best_so_far.score)
                 best_so_far.critic_directives = directives
 
@@ -164,6 +187,8 @@ class OptimizationController:
                     "stop_reason": stop_reason,
                 }
             )
+            if hooks.on_iteration_complete:
+                hooks.on_iteration_complete(iteration)
             if stop_reason:
                 break
             previous_best = best_score

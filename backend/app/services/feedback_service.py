@@ -1,19 +1,15 @@
-"""
-Feedback service — stores performance feedback metrics in MongoDB.
-"""
+"""Feedback service: stores performance feedback metrics."""
 
 import uuid
-from datetime import datetime, timezone
 
-from app.db.mongo import FEEDBACK_METRICS, get_sync_collection
+from app.repositories.feedback import FeedbackRepository
 from app.schemas.feedback_schema import FeedbackMetricIn, FeedbackMetricOut
+from app.utils.time_utils import utc_now_iso
 
 
 class FeedbackService:
-    """Writes/reads the feedback_metrics MongoDB collection."""
-
-    def _collection(self):
-        return get_sync_collection(FEEDBACK_METRICS)
+    def __init__(self, repository: FeedbackRepository | None = None) -> None:
+        self.repo = repository or FeedbackRepository()
 
     def record(self, payload: FeedbackMetricIn, user_id: str | None = None) -> FeedbackMetricOut:
         impressions = payload.impressions
@@ -26,30 +22,16 @@ class FeedbackService:
         doc = {
             "_id": str(uuid.uuid4()),
             "user_id": user_id,
-            "job_id": payload.job_id,
-            "variant_id": payload.variant_id,
-            "platform": payload.platform,
-            "impressions": payload.impressions,
-            "clicks": payload.clicks,
-            "likes": payload.likes,
-            "shares": payload.shares,
-            "conversions": payload.conversions,
+            **payload.model_dump(exclude={"ctr", "conversion_rate"}),
             "ctr": ctr,
             "conversion_rate": conversion_rate,
-            "created_at": datetime.now(timezone.utc).isoformat(),
+            "created_at": utc_now_iso(),
         }
-        self._collection().insert_one(doc)
+        self.repo.insert(doc)
         return FeedbackMetricOut(
             id=doc["_id"],
-            user_id=doc["user_id"],
-            job_id=doc["job_id"],
-            variant_id=doc["variant_id"],
-            platform=doc["platform"],
-            impressions=doc["impressions"],
-            clicks=doc["clicks"],
-            likes=doc["likes"],
-            shares=doc["shares"],
-            conversions=doc["conversions"],
-            ctr=doc["ctr"],
-            conversion_rate=doc["conversion_rate"],
+            user_id=user_id,
+            **payload.model_dump(exclude={"ctr", "conversion_rate"}),
+            ctr=ctr,
+            conversion_rate=conversion_rate,
         )

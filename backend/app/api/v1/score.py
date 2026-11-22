@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends
 
 from app.core.rate_limit import protect_endpoint
 from app.core.auth import CurrentUser, get_current_user
@@ -9,11 +9,9 @@ from app.services.simulation import SimulationService
 router = APIRouter(prefix="/score", tags=["score"])
 
 
-@router.post("", response_model=ScoreBreakdown)
+@router.post("", response_model=ScoreBreakdown, dependencies=[Depends(protect_endpoint("score"))])
 def score_text(
     payload: ScoreRequest,
-    _: Request,
-    __: None = Depends(protect_endpoint("score")),
     _current_user: CurrentUser = Depends(get_current_user),
 ) -> ScoreBreakdown:
     simulation = SimulationService().simulate(payload.text)

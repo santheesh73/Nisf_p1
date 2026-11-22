@@ -1,14 +1,68 @@
 [project]
 name = "nisf-backend"
-version = "0.1.0"
+version = "0.2.0"
 description = "FastAPI backend for the Neuro-Iterative Synthesis Framework"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["app/tests"]
-addopts = "-q"
+asyncio_mode = "auto"
+addopts = "-ra --strict-markers"
+log_level = "WARNING"
+markers = [
+    "unit: fast, isolated tests (no I/O)",
+    "integration: API/service tests using mongomock + fakeredis",
+    "e2e: full optimisation flow through the pipeline",
+    "mongo: needs a real MongoDB (set NISF_TEST_MONGO_URL); skipped otherwise",
+]
+filterwarnings = ["ignore::DeprecationWarning:mongomock.*", "ignore::DeprecationWarning:celery.*"]
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+omit = ["app/tests/*", "app/pipelines/audio/*", "app/pipelines/image/*", "app/pipelines/video/*", "app/pipelines/multimodal/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = ["pragma: no cover", "raise NotImplementedError", "if TYPE_CHECKING:", "@(abc\\.)?abstractmethod"]
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py311"
+extend-exclude = ["app/tests/unit/golden"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "RUF"]
+ignore = [
+    "B008",    # FastAPI Depends() in argument defaults
+    "E501",    # long lines are handled by the formatter; prompt strings are intentionally long
+    "RUF001", "RUF002", "RUF003",  # intentional Unicode (homoglyph tables, typographic quotes)
+    "RUF012",  # mutable class attributes are read-only data tables
+    "SIM108",
+    "UP042",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"app/tests/**" = ["B011", "SIM117", "B017"]
+"eval/**" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = false
+no_implicit_optional = true
+disallow_incomplete_defs = true
+exclude = ["app/tests/"]
+
+[[tool.mypy.overrides]]
+module = ["app.pipelines.*"]
+ignore_errors = true

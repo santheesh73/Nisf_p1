@@ -16,4 +16,10 @@ celery_app.conf.update(
     accept_content=["json"],
     timezone="UTC",
     enable_utc=True,
+    broker_connection_timeout=0.5,
+    broker_transport_options={"socket_connect_timeout": 0.3, "socket_timeout": 2},
+    broker_connection_retry_on_startup=True,
+    task_soft_time_limit=settings.job_timeout_seconds + 30,
+    task_time_limit=settings.job_timeout_seconds + 60,
+    worker_prefetch_multiplier=1,
 )

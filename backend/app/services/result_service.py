@@ -3,7 +3,7 @@ Result service — builds frontend-compatible result payloads from MongoDB
 optimization job documents and persists pipeline output into the job.
 """
 
-from app.db.mongo import OPTIMIZATION_JOBS, get_sync_collection
+from app.repositories.jobs import JobRepository
 from app.schemas.critic_schema import CriticDirectiveSchema
 from app.schemas.job_schema import JobResultResponse
 from app.schemas.score_schema import ScoreBreakdown
@@ -14,8 +14,8 @@ from app.schemas.variant_schema import VariantOut
 class ResultService:
     """Reads/writes optimization results from/to the optimization_jobs collection."""
 
-    def _collection(self):
-        return get_sync_collection(OPTIMIZATION_JOBS)
+    def __init__(self, repository: JobRepository | None = None) -> None:
+        self.repo = repository or JobRepository()
 
     # --------------------------------------------------------------------- #
     # Persist pipeline output
@@ -38,14 +38,17 @@ class ResultService:
                         "label": variant_out.simulation.sentiment.label,
                         "confidence": variant_out.simulation.sentiment.confidence,
                     },
-                    "emotion": variant_out.simulation.emotions if hasattr(variant_out.simulation, "emotions") else {},
+                    "emotion": variant_out.simulation.emotions,
+                    "emotion_engine": variant_out.simulation.emotion_engine,
                 }
+                sim_dict["sentiment"]["engine"] = variant_out.simulation.sentiment.engine
 
             variant_id = variant_out.id if hasattr(variant_out, "id") and variant_out.id else f"v{index}"
             variant_doc = {
                 "id": variant_id,
                 "text": variant_out.content,
                 "iteration": variant_out.iteration,
+                "is_safe": variant_out.is_safe,
                 "metadata": {
                     "content_type": content_type,
                     "tone": tone,
@@ -81,7 +84,7 @@ class ResultService:
             "best_variant_id": best_variant_id,
             "scores": scores_out,
         }
-        self._collection().update_one({"_id": job_id}, {"$set": update})
+        self.repo.update(job_id, update)
 
     # --------------------------------------------------------------------- #
     # Build frontend response
@@ -106,6 +109,7 @@ class ResultService:
                 simulation = SimulationResultSchema(
                     sentiment=SentimentResult(**sim_data["sentiment"]),
                     emotions=sim_data.get("emotion", {}),
+                    emotion_engine=sim_data.get("emotion_engine", "heuristic"),
                 )
             variants.append(
                 VariantOut(
@@ -113,7 +117,7 @@ class ResultService:
                     iteration=v.get("iteration", 1),
                     content=v.get("text", ""),
                     source=v.get("metadata", {}).get("provider", "local"),
-                    is_safe=True,
+                    is_safe=v.get("is_safe", True),
                     score=score,
                     simulation=simulation,
                     critic_directives=directives if v.get("id") == best_variant_id else [],

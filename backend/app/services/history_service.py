@@ -1,11 +1,11 @@
-from app.db.mongo import OPTIMIZATION_JOBS, get_sync_collection
+from app.repositories.jobs import JobRepository
 
 
 class HistoryService:
     """Builds lightweight job history views from optimization job documents."""
 
-    def _collection(self):
-        return get_sync_collection(OPTIMIZATION_JOBS)
+    def __init__(self, repository: JobRepository | None = None) -> None:
+        self.repo = repository or JobRepository()
 
     def list_jobs(
         self,
@@ -26,8 +26,7 @@ class HistoryService:
         if platform:
             query["input.platform"] = platform
 
-        cursor = self._collection().find(query).sort("created_at", -1).limit(safe_limit)
-        items = [self._history_item(job) for job in cursor]
+        items = [self._history_item(job) for job in self.repo.list_recent(query, safe_limit)]
         return {"items": items, "count": len(items)}
 
     def _history_item(self, job: dict) -> dict:

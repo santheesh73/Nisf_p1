@@ -35,6 +35,7 @@ TEMPLATES = "templates"
 FEEDBACK_METRICS = "feedback_metrics"
 MODEL_REGISTRY = "model_registry"
 USERS = "users"
+IDEMPOTENCY_KEYS = "idempotency_keys"
 
 # ---------------------------------------------------------------------------
 # Async helpers (FastAPI lifespan)
@@ -77,6 +78,12 @@ async def close_mongo() -> None:
         logger.info("mongodb_disconnected")
 
 
+def override_async_database(database: Any | None) -> None:
+    """Replace the async database handle (tests inject a mongomock-motor database here)."""
+    global _async_db
+    _async_db = database
+
+
 def get_database() -> AsyncIOMotorDatabase:
     """Return the cached async database handle."""
     if _async_db is None:
@@ -101,6 +108,12 @@ def get_sync_client() -> MongoClient:
         settings = get_settings()
         _sync_client = MongoClient(settings.mongodb_url, serverSelectionTimeoutMS=5000)
     return _sync_client
+
+
+def override_sync_database(database: Any | None) -> None:
+    """Replace the sync database handle (tests inject a mongomock database here)."""
+    global _sync_db
+    _sync_db = database
 
 
 def get_sync_database() -> SyncDatabase:
