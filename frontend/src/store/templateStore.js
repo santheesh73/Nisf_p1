@@ -5,5 +5,5 @@ export const useTemplateStore = create((set) => ({
   templates: [],
   setSelectedTemplate: (selectedTemplate) => set({ selectedTemplate }),
   setTemplates: (templates) => set({ templates }),
-  clearSelectedTemplate: () => set({ selectedTemplate: null })
+  clearSelectedTemplate: () => set({ selectedTemplate: null }),
 }));

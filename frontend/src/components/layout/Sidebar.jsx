@@ -6,7 +6,7 @@ const links = [
   { to: "/score", label: "Score Only" },
   { to: "/templates", label: "Templates" },
   { to: "/history", label: "History" },
-  { to: "/settings", label: "Settings" }
+  { to: "/settings", label: "Settings" },
 ];
 
 export default function Sidebar() {
@@ -18,7 +18,9 @@ export default function Sidebar() {
             <NavLink
               key={to}
               to={to}
-              className={({ isActive }) => `shrink-0 rounded-xl border px-5 py-2.5 text-sm tracking-wide transition-all ${isActive ? "border-white/80 text-white" : "border-white/10 text-white/70 hover:border-white/30 hover:text-white hover:bg-white/5"}`}
+              className={({ isActive }) =>
+                `shrink-0 rounded-xl border px-5 py-2.5 text-sm tracking-wide transition-all ${isActive ? "border-white/80 text-white" : "border-white/10 text-white/70 hover:border-white/30 hover:text-white hover:bg-white/5"}`
+              }
             >
               {label}
             </NavLink>

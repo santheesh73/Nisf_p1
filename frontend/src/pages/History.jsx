@@ -74,15 +74,27 @@ export default function History() {
     <>
       <PageHeader
         title="History"
-        description={source === "backend" ? "Recent optimization jobs from MongoDB." : "Recent optimization jobs saved in this browser."}
-        actions={source === "local" && jobs.length ? (
-          <Button type="button" variant="secondary" onClick={handleClearHistory}>
-            <Trash2 className="h-4 w-4" /> Clear Local History
-          </Button>
-        ) : null}
+        description={
+          source === "backend"
+            ? "Recent optimization jobs from MongoDB."
+            : "Recent optimization jobs saved in this browser."
+        }
+        actions={
+          source === "local" && jobs.length ? (
+            <Button type="button" variant="secondary" onClick={handleClearHistory}>
+              <Trash2 className="h-4 w-4" /> Clear Local History
+            </Button>
+          ) : null
+        }
       />
       <div className="mb-4">
-        <Badge className={source === "backend" ? "border-emerald-300 bg-emerald-100/70 text-emerald-800" : "border-amber-300 bg-amber-100/80 text-amber-800"}>
+        <Badge
+          className={
+            source === "backend"
+              ? "border-emerald-300 bg-emerald-100/70 text-emerald-800"
+              : "border-amber-300 bg-amber-100/80 text-amber-800"
+          }
+        >
           {source === "backend" ? "Backend History" : "Local Browser History"}
         </Badge>
       </div>
@@ -125,7 +137,13 @@ export default function History() {
                     <Button as={Link} variant="secondary" to={`/jobs/${job.job_id}/progress`}>
                       <HistoryIcon className="h-4 w-4" /> View Progress
                     </Button>
-                    <Button type="button" variant="ghost" className="px-3" title="Copy job ID" onClick={() => copyJobId(job.job_id)}>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      className="px-3"
+                      title="Copy job ID"
+                      onClick={() => copyJobId(job.job_id)}
+                    >
                       {copied ? <Check className="h-4 w-4" /> : <Clipboard className="h-4 w-4" />}
                       <span className="hidden sm:inline">{copied ? "Copied" : "Copy Job ID"}</span>
                     </Button>

@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { LogIn } from "lucide-react";
 import Button from "../components/common/Button";
 import ErrorMessage from "../components/common/ErrorMessage";
 import Input from "../components/common/Input";
 import { useAuth } from "../context/AuthContext";
+import { DEFAULT_AFTER_LOGIN, readNext } from "../utils/returnUrl";
 
 export default function Login() {
   const { isAuthenticated, loading, login, sessionMessage, clearSessionMessage } = useAuth();
+  const location = useLocation();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -15,7 +17,7 @@ export default function Login() {
   useEffect(() => () => clearSessionMessage(), [clearSessionMessage]);
 
   if (!loading && isAuthenticated) {
-    return <Navigate to="/generate/text" replace />;
+    return <Navigate to={readNext(location.search) || DEFAULT_AFTER_LOGIN} replace />;
   }
 
   const update = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -42,15 +44,31 @@ export default function Login() {
         </div>
         <form className="space-y-4" onSubmit={submit}>
           <ErrorMessage message={sessionMessage || error} />
-          <Input label="Email" name="email" type="email" autoComplete="email" value={form.email} onChange={update} required />
-          <Input label="Password" name="password" type="password" autoComplete="current-password" value={form.password} onChange={update} required />
+          <Input
+            label="Email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={form.email}
+            onChange={update}
+            required
+          />
+          <Input
+            label="Password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            value={form.password}
+            onChange={update}
+            required
+          />
           <Button type="submit" className="w-full" loading={submitting}>
             <LogIn className="h-4 w-4" /> Login
           </Button>
         </form>
         <p className="mt-5 text-center text-sm text-[#64677f]">
           New to NISF?{" "}
-          <Link className="font-bold text-[#343449] hover:underline" to="/register">
+          <Link className="font-bold text-[#343449] hover:underline" to={`/register${location.search}`}>
             Create an account
           </Link>
         </p>

@@ -7,5 +7,5 @@ export const useJobStore = create((set) => ({
   setCurrentJobId: (currentJobId) => set({ currentJobId }),
   setCurrentJobStatus: (currentJobStatus) => set({ currentJobStatus }),
   setLatestResult: (latestResult) => set({ latestResult }),
-  clearJob: () => set({ currentJobId: "", currentJobStatus: "", latestResult: null })
+  clearJob: () => set({ currentJobId: "", currentJobStatus: "", latestResult: null }),
 }));

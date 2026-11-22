@@ -6,6 +6,10 @@ import Button from "../components/common/Button";
 import Card from "../components/common/Card";
 import PageHeader from "../components/common/PageHeader";
 import { getJobResult } from "../api/jobsApi";
+import CriticFeedbackPanel from "../components/critic/CriticFeedbackPanel";
+import EngineBadge from "../components/common/EngineBadge";
+import ScoreExplanation from "../components/scores/ScoreExplanation";
+import SimulationSummary from "../components/simulation/SimulationSummary";
 import { labelize } from "../utils/scoreFormatter";
 import { updateJobInHistory } from "../utils/jobHistory";
 
@@ -15,34 +19,22 @@ const getBestVariantText = (result) =>
   (typeof result?.best_variant === "string" ? result.best_variant : "") ??
   "";
 
-const getScores = (result) =>
-  result?.scores ??
-  result?.best_variant?.score ??
-  result?.best_variant?.scores ??
-  {};
+const getScores = (result) => result?.scores ?? result?.best_variant?.score ?? result?.best_variant?.scores ?? {};
 
 const getAttentionScore = (result) =>
-  getScores(result)?.attention_coefficient ??
-  result?.best_variant?.attention_coefficient ??
-  0;
+  getScores(result)?.attention_coefficient ?? result?.best_variant?.attention_coefficient ?? 0;
 
-const getVariants = (result) =>
-  Array.isArray(result?.variants) ? result.variants : [];
+const getVariants = (result) => (Array.isArray(result?.variants) ? result.variants : []);
 
-const getVariantText = (variant) =>
-  variant?.content ?? variant?.text ?? "";
+const getVariantText = (variant) => variant?.content ?? variant?.text ?? "";
 
-const getVariantScores = (variant) =>
-  variant?.score ?? variant?.scores ?? {};
+const getVariantScores = (variant) => variant?.score ?? variant?.scores ?? {};
 
-const getCriticDirectives = (result) =>
-  Array.isArray(result?.critic_directives) ? result.critic_directives : [];
+const getCriticDirectives = (result) => (Array.isArray(result?.critic_directives) ? result.critic_directives : []);
 
-const getIterationHistory = (result) =>
-  Array.isArray(result?.iteration_history) ? result.iteration_history : [];
+const getIterationHistory = (result) => (Array.isArray(result?.iteration_history) ? result.iteration_history : []);
 
-const scoreEntries = (scores) =>
-  Object.entries(scores || {}).filter(([, value]) => typeof value === "number");
+const scoreEntries = (scores) => Object.entries(scores || {}).filter(([, value]) => typeof value === "number");
 
 export default function JobResult() {
   const { jobId } = useParams();
@@ -71,7 +63,7 @@ export default function JobResult() {
             status: data.status || "completed",
             attention_coefficient: getAttentionScore(data),
             best_variant: getBestVariantText(data),
-            completed_at: new Date().toISOString()
+            completed_at: new Date().toISOString(),
           });
         }
       } catch (err) {
@@ -110,8 +102,6 @@ export default function JobResult() {
   const iterationHistory = getIterationHistory(result);
   const resultReady = Boolean(bestText || variants.length || scoreEntries(scores).length);
   const simulation = result?.best_variant?.simulation || result?.simulation || {};
-  const sentiment = simulation?.sentiment || result?.sentiment || {};
-  const emotions = simulation?.emotions || simulation?.emotion || result?.emotion || {};
 
   return (
     <>
@@ -152,11 +142,16 @@ export default function JobResult() {
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Status</p>
-                <Badge className="mt-1 border-slate-300 bg-slate-100/70 text-slate-700">{result?.status || "unknown"}</Badge>
+                <Badge className="mt-1 border-slate-300 bg-slate-100/70 text-slate-700">
+                  {result?.status || "unknown"}
+                </Badge>
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Attention Coefficient</p>
-                <p className="mt-1 text-2xl font-black text-slate-900">{Number(attentionScore || 0).toFixed(2)}</p>
+                <p className="mt-1 flex items-center gap-2 text-2xl font-black text-slate-900">
+                  {Number(attentionScore || 0).toFixed(2)}
+                  {scores?.engine && <EngineBadge engine={scores.engine} />}
+                </p>
               </div>
             </div>
           </Card>
@@ -208,9 +203,13 @@ export default function JobResult() {
                     <div key={variant?.id || index} className="rounded-2xl border border-slate-300/80 bg-white/70 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <h3 className="font-black text-slate-900">Variant {index + 1}</h3>
-                        <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">Iteration {variant?.iteration ?? "n/a"}</Badge>
+                        <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">
+                          Iteration {variant?.iteration ?? "n/a"}
+                        </Badge>
                       </div>
-                      <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-700">{getVariantText(variant) || "No variant content returned."}</p>
+                      <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-700">
+                        {getVariantText(variant) || "No variant content returned."}
+                      </p>
                       {scoreEntries(variantScores).length > 0 && (
                         <div className="mt-3 flex flex-wrap gap-2">
                           {scoreEntries(variantScores).map(([key, value]) => (
@@ -230,40 +229,56 @@ export default function JobResult() {
           </Card>
 
           <Card>
+            <h2 className="text-lg font-black text-slate-950">How the score was produced</h2>
+            <div className="mt-4">
+              <ScoreExplanation scores={scores} />
+            </div>
+          </Card>
+
+          <Card>
             <h2 className="text-lg font-black text-slate-950">Simulation Summary</h2>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              <div className="rounded-2xl border border-slate-300/80 bg-white/70 p-4">
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Sentiment</p>
-                <pre className="mt-2 overflow-auto whitespace-pre-wrap text-xs text-slate-700">{JSON.stringify(sentiment || {}, null, 2)}</pre>
-              </div>
-              <div className="rounded-2xl border border-slate-300/80 bg-white/70 p-4">
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Emotions</p>
-                <pre className="mt-2 overflow-auto whitespace-pre-wrap text-xs text-slate-700">{JSON.stringify(emotions || {}, null, 2)}</pre>
-              </div>
+            <div className="mt-4">
+              <SimulationSummary simulation={simulation} />
             </div>
           </Card>
 
           <Card>
             <h2 className="text-lg font-black text-slate-950">Critic Directives</h2>
-            {criticDirectives.length ? (
-              <div className="mt-4 grid gap-3">
-                {criticDirectives.map((directive, index) => (
-                  <pre key={index} className="overflow-auto rounded-2xl border border-slate-300/80 bg-white/70 p-4 text-xs text-slate-700">{JSON.stringify(directive, null, 2)}</pre>
-                ))}
-              </div>
-            ) : (
-              <p className="mt-3 text-sm font-semibold text-slate-600">No critic feedback available.</p>
-            )}
+            <div className="mt-4">
+              <CriticFeedbackPanel directives={criticDirectives} />
+            </div>
           </Card>
 
           <Card>
             <h2 className="text-lg font-black text-slate-950">Iteration History</h2>
             {iterationHistory.length ? (
-              <div className="mt-4 grid gap-3">
+              <ol className="mt-4 grid gap-3">
                 {iterationHistory.map((item, index) => (
-                  <pre key={index} className="overflow-auto rounded-2xl border border-slate-300/80 bg-white/70 p-4 text-xs text-slate-700">{JSON.stringify(item, null, 2)}</pre>
+                  <li
+                    key={index}
+                    className="rounded-2xl border border-slate-300/80 bg-white/70 p-4 text-sm text-slate-700"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">
+                        Iteration {Number(item.iteration) + 1}
+                      </Badge>
+                      <span className="font-bold">Best {Number(item.best_score).toFixed(2)}</span>
+                      <span className="text-slate-500">
+                        ({Number(item.improvement) >= 0 ? "+" : ""}
+                        {Number(item.improvement).toFixed(2)})
+                      </span>
+                      {item.stop_reason && (
+                        <Badge className="border-amber-300 bg-amber-100/70 text-amber-800">
+                          {labelize(item.stop_reason)}
+                        </Badge>
+                      )}
+                    </div>
+                    {item.selected_variant && (
+                      <p className="mt-2 whitespace-pre-wrap leading-6">{item.selected_variant}</p>
+                    )}
+                  </li>
                 ))}
-              </div>
+              </ol>
             ) : (
               <p className="mt-3 text-sm font-semibold text-slate-600">No iteration history available.</p>
             )}

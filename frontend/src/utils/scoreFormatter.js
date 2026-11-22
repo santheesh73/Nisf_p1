@@ -6,4 +6,7 @@ export const scoreToneClass = (score) => {
   if (value >= 50) return "text-amber-700 bg-amber-100/70 border-amber-300";
   return "text-rose-700 bg-rose-100/70 border-rose-300";
 };
-export const labelize = (value = "") => value.replaceAll("_", " ").replace(/\b\w/g, (char) => char.toUpperCase());
+export const labelize = (value = "") =>
+  String(value ?? "")
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());

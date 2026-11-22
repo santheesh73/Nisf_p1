@@ -9,7 +9,11 @@ export default function EmptyState({ title, message, actionLabel, onAction }) {
       </div>
       <h3 className="text-lg font-bold text-[#343449]">{title}</h3>
       <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-[#777a91]">{message}</p>
-      {actionLabel && <Button className="mt-4" onClick={onAction}>{actionLabel}</Button>}
+      {actionLabel && (
+        <Button className="mt-4" onClick={onAction}>
+          {actionLabel}
+        </Button>
+      )}
     </div>
   );
 }

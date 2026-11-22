@@ -7,7 +7,10 @@ export default function AttentionCoefficient({ value }) {
       <div className="mt-3 text-6xl font-black tracking-tight">{formatScore(value)}</div>
       <div className="mt-1 text-xs">Composite performance signal</div>
       <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-200/80">
-        <div className="h-full rounded-full bg-current transition-all duration-500" style={{ width: `${Math.max(0, Math.min(100, Number(value) || 0))}%` }} />
+        <div
+          className="h-full rounded-full bg-current transition-all duration-500"
+          style={{ width: `${Math.max(0, Math.min(100, Number(value) || 0))}%` }}
+        />
       </div>
     </div>
   );

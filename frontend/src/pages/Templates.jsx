@@ -12,11 +12,12 @@ import { useTemplateStore } from "../store/templateStore";
 import { DEFAULT_TEMPLATES } from "../utils/constants";
 import { labelize } from "../utils/scoreFormatter";
 
-const withDescriptions = (templates) => templates.map((template) => ({
-  ...template,
-  title: template.title || template.name || labelize(template.content_type || template.id),
-  description: template.description || template.prompt || "Starter structure for NISF optimization."
-}));
+const withDescriptions = (templates) =>
+  templates.map((template) => ({
+    ...template,
+    title: template.title || template.name || labelize(template.content_type || template.id),
+    description: template.description || template.prompt || "Starter structure for NISF optimization.",
+  }));
 
 export default function Templates() {
   const navigate = useNavigate();
@@ -60,15 +61,26 @@ export default function Templates() {
       <ErrorMessage message={error} />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {templates.map((template) => (
-          <Card key={template.id || template.content_type} className="group hover:-translate-y-1 hover:border-slate-400 hover:shadow-[0_24px_70px_rgba(52,52,73,0.12)]">
+          <Card
+            key={template.id || template.content_type}
+            className="group hover:-translate-y-1 hover:border-slate-400 hover:shadow-[0_24px_70px_rgba(52,52,73,0.12)]"
+          >
             <div className="mb-4 flex items-center justify-between gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-300/60 bg-gradient-to-br from-[#E5E6E8] to-[#E8E9EC] text-[#4a4b61] shadow-sm"><FileText className="h-5 w-5" /></div>
-              <Badge className="border-slate-300/80 bg-white/70 text-[#777a91]">{labelize(template.platform || "website")}</Badge>
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-300/60 bg-gradient-to-br from-[#E5E6E8] to-[#E8E9EC] text-[#4a4b61] shadow-sm">
+                <FileText className="h-5 w-5" />
+              </div>
+              <Badge className="border-slate-300/80 bg-white/70 text-[#777a91]">
+                {labelize(template.platform || "website")}
+              </Badge>
             </div>
-            <Badge className="border-slate-300/60 bg-gradient-to-br from-[#E5E6E8] to-[#E8E9EC] text-[#4a4b61] shadow-sm"><Sparkles className="h-3.5 w-3.5" /> {labelize(template.content_type || "template")}</Badge>
+            <Badge className="border-slate-300/60 bg-gradient-to-br from-[#E5E6E8] to-[#E8E9EC] text-[#4a4b61] shadow-sm">
+              <Sparkles className="h-3.5 w-3.5" /> {labelize(template.content_type || "template")}
+            </Badge>
             <h2 className="mt-4 text-lg font-black text-slate-950">{template.title}</h2>
             <p className="mt-2 min-h-20 text-sm leading-6 text-slate-500">{template.description}</p>
-            <Button className="group mt-5 w-full" variant="primary" onClick={() => useTemplate(template)}>Use Template <ArrowRight className="h-4 w-4 group-hover:animate-[arrowFly_0.6s_ease-in-out]" /></Button>
+            <Button className="group mt-5 w-full" variant="primary" onClick={() => useTemplate(template)}>
+              Use Template <ArrowRight className="h-4 w-4 group-hover:animate-[arrowFly_0.6s_ease-in-out]" />
+            </Button>
           </Card>
         ))}
       </div>

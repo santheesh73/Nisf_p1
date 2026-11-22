@@ -29,7 +29,8 @@ export function useOptimizeJob() {
       setLoading(true);
       setError("");
       const data = await startTextOptimization(payload);
-      if (!data?.job_id) throw new Error("The backend did not return a job_id. Try again or check the optimize API response.");
+      if (!data?.job_id)
+        throw new Error("The backend did not return a job_id. Try again or check the optimize API response.");
       setCurrentJobId(data.job_id);
       setCurrentJobStatus(data.status || "queued");
       const now = new Date().toISOString();
@@ -43,7 +44,7 @@ export function useOptimizeJob() {
         tone: payload.tone,
         platform: payload.platform,
         created_at: now,
-        updated_at: now
+        updated_at: now,
       });
       navigate(`/jobs/${data.job_id}/progress`);
     } catch (err) {

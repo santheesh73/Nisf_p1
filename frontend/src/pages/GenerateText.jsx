@@ -27,7 +27,7 @@ const initialForm = {
   brand_terms: "AI-powered, smartphone, mobile experience",
   max_iterations: 3,
   target_score: 85,
-  convergence_threshold: 2
+  convergence_threshold: 2,
 };
 
 const getVariantsFromResponse = (result) => (Array.isArray(result?.variants) ? result.variants : []);
@@ -69,7 +69,7 @@ export default function GenerateText() {
       tone: form.tone,
       platform: form.platform,
       variant_count: clampGenerateVariantCount(form.variant_count),
-      brand_terms: parseBrandTerms(form.brand_terms)
+      brand_terms: parseBrandTerms(form.brand_terms),
     };
 
     try {
@@ -96,7 +96,7 @@ export default function GenerateText() {
     if (!variantText) {
       setOptimizationErrorsByVariantId((prev) => ({
         ...prev,
-        [variantKey]: "Could not start optimization for this variant."
+        [variantKey]: "Could not start optimization for this variant.",
       }));
       return;
     }
@@ -111,7 +111,7 @@ export default function GenerateText() {
       target_score: Number(form.target_score || 85),
       convergence_threshold: Number(form.convergence_threshold || 2),
       variant_count: clampOptimizeVariantCount(form.variant_count),
-      brand_terms: parseBrandTerms(form.brand_terms)
+      brand_terms: parseBrandTerms(form.brand_terms),
     });
 
     try {
@@ -124,7 +124,7 @@ export default function GenerateText() {
       if (!jobId) {
         setOptimizationErrorsByVariantId((prev) => ({
           ...prev,
-          [variantKey]: "Optimization did not return a job ID."
+          [variantKey]: "Optimization did not return a job ID.",
         }));
         return;
       }
@@ -140,14 +140,14 @@ export default function GenerateText() {
         tone: form.tone,
         platform: form.platform,
         created_at: now,
-        updated_at: now
+        updated_at: now,
       });
 
       navigate(`/jobs/${jobId}/progress`);
     } catch (err) {
       setOptimizationErrorsByVariantId((prev) => ({
         ...prev,
-        [variantKey]: getOptimizationErrorMessage(err)
+        [variantKey]: getOptimizationErrorMessage(err),
       }));
     } finally {
       setOptimizingByVariantId((prev) => ({ ...prev, [variantKey]: false }));
@@ -158,13 +158,18 @@ export default function GenerateText() {
 
   return (
     <>
-      <PageHeader title="Generate Text" description="Generate backend-compatible NISF variants without starting an optimization job." />
+      <PageHeader
+        title="Generate Text"
+        description="Generate backend-compatible NISF variants without starting an optimization job."
+      />
       <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
         <form onSubmit={submit} className="space-y-6">
           <Card className="space-y-5">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-300/70 bg-slate-100/70 text-slate-700"><Sparkles className="h-5 w-5" /></div>
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-300/70 bg-slate-100/70 text-slate-700">
+                  <Sparkles className="h-5 w-5" />
+                </div>
                 <div>
                   <h2 className="text-lg font-black text-slate-950">Generation Brief</h2>
                   <p className="text-sm text-slate-500">POST /api/v1/generate/text</p>
@@ -175,20 +180,63 @@ export default function GenerateText() {
               </Button>
             </div>
 
-            <Textarea label="Text" value={form.text} onChange={(e) => update("text", e.target.value)} className="min-h-32" />
-            <Textarea label="Brief" value={form.brief} onChange={(e) => update("brief", e.target.value)} className="min-h-28" />
-            <Input label="Brand Terms" helper="Comma-separated here, sent as an array to the backend." value={form.brand_terms} onChange={(e) => update("brand_terms", e.target.value)} />
+            <Textarea
+              label="Text"
+              value={form.text}
+              onChange={(e) => update("text", e.target.value)}
+              className="min-h-32"
+            />
+            <Textarea
+              label="Brief"
+              value={form.brief}
+              onChange={(e) => update("brief", e.target.value)}
+              className="min-h-28"
+            />
+            <Input
+              label="Brand Terms"
+              helper="Comma-separated here, sent as an array to the backend."
+              value={form.brand_terms}
+              onChange={(e) => update("brand_terms", e.target.value)}
+            />
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <Select label="Content Type" options={CONTENT_TYPES} value={form.content_type} onChange={(e) => update("content_type", e.target.value)} />
+              <Select
+                label="Content Type"
+                options={CONTENT_TYPES}
+                value={form.content_type}
+                onChange={(e) => update("content_type", e.target.value)}
+              />
               <Select label="Tone" options={TONES} value={form.tone} onChange={(e) => update("tone", e.target.value)} />
-              <Select label="Platform" options={PLATFORMS} value={form.platform} onChange={(e) => update("platform", e.target.value)} />
-              <Select label="Variant Count" options={["1", "2", "3", "4", "5"]} value={String(form.variant_count)} onChange={(e) => update("variant_count", e.target.value)} />
+              <Select
+                label="Platform"
+                options={PLATFORMS}
+                value={form.platform}
+                onChange={(e) => update("platform", e.target.value)}
+              />
+              <Select
+                label="Variant Count"
+                options={["1", "2", "3", "4", "5"]}
+                value={String(form.variant_count)}
+                onChange={(e) => update("variant_count", e.target.value)}
+              />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <Input label="Max Iterations" type="number" min="1" value={form.max_iterations} onChange={(e) => update("max_iterations", e.target.value)} />
-              <Input label="Target Score" type="number" min="1" max="100" value={form.target_score} onChange={(e) => update("target_score", e.target.value)} />
+              <Input
+                label="Max Iterations"
+                type="number"
+                min="1"
+                value={form.max_iterations}
+                onChange={(e) => update("max_iterations", e.target.value)}
+              />
+              <Input
+                label="Target Score"
+                type="number"
+                min="1"
+                max="100"
+                value={form.target_score}
+                onChange={(e) => update("target_score", e.target.value)}
+              />
             </div>
 
             <ErrorMessage message={error} />
@@ -203,9 +251,15 @@ export default function GenerateText() {
             <>
               <Card>
                 <div className="flex flex-wrap items-center gap-3">
-                  <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">Provider: {result?.provider || "Unknown"}</Badge>
-                  <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">Model: {result?.model || "Unknown"}</Badge>
-                  <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">Variants: {result?.variant_count ?? variants.length}</Badge>
+                  <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">
+                    Provider: {result?.provider || "Unknown"}
+                  </Badge>
+                  <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">
+                    Model: {result?.model || "Unknown"}
+                  </Badge>
+                  <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">
+                    Variants: {result?.variant_count ?? variants.length}
+                  </Badge>
                 </div>
               </Card>
 
@@ -215,11 +269,19 @@ export default function GenerateText() {
                     <Card key={variant?.id || index} className="space-y-4">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <Badge className="border-slate-300 bg-white/70 text-[#54566f]"><FileText className="h-3.5 w-3.5" /> {variant?.id || `variant-${index + 1}`}</Badge>
+                          <Badge className="border-slate-300 bg-white/70 text-[#54566f]">
+                            <FileText className="h-3.5 w-3.5" /> {variant?.id || `variant-${index + 1}`}
+                          </Badge>
                           <div className="mt-3 flex flex-wrap gap-2">
-                            <Badge className="border-slate-300/80 bg-slate-100/70 text-slate-700">{labelize(variant?.metadata?.content_type || "content")}</Badge>
-                            <Badge className="border-slate-300/80 bg-slate-100/70 text-slate-700">{labelize(variant?.metadata?.tone || "tone")}</Badge>
-                            <Badge className="border-slate-300/80 bg-slate-100/70 text-slate-700">{labelize(variant?.metadata?.platform || "platform")}</Badge>
+                            <Badge className="border-slate-300/80 bg-slate-100/70 text-slate-700">
+                              {labelize(variant?.metadata?.content_type || "content")}
+                            </Badge>
+                            <Badge className="border-slate-300/80 bg-slate-100/70 text-slate-700">
+                              {labelize(variant?.metadata?.tone || "tone")}
+                            </Badge>
+                            <Badge className="border-slate-300/80 bg-slate-100/70 text-slate-700">
+                              {labelize(variant?.metadata?.platform || "platform")}
+                            </Badge>
                           </div>
                         </div>
                         <div className="flex flex-wrap gap-2">
@@ -236,12 +298,20 @@ export default function GenerateText() {
                                 ? "Retry Optimize"
                                 : "Optimize"}
                           </Button>
-                          <Button type="button" variant="ghost" className="px-3" title="Copy variant" onClick={() => navigator.clipboard?.writeText(variant?.text || variant?.content || "")}>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            className="px-3"
+                            title="Copy variant"
+                            onClick={() => navigator.clipboard?.writeText(variant?.text || variant?.content || "")}
+                          >
                             <Clipboard className="h-4 w-4" />
                           </Button>
                         </div>
                       </div>
-                      <p className="whitespace-pre-wrap text-base font-semibold leading-7 text-slate-900">{variant?.text || variant?.content || "No text returned for this variant."}</p>
+                      <p className="whitespace-pre-wrap text-base font-semibold leading-7 text-slate-900">
+                        {variant?.text || variant?.content || "No text returned for this variant."}
+                      </p>
                       <ErrorMessage message={optimizationErrorsByVariantId[variant?.id || `variant-${index}`]} />
                     </Card>
                   ))}
@@ -251,7 +321,10 @@ export default function GenerateText() {
               )}
             </>
           ) : (
-            <EmptyState title="Ready to Generate" message="Submit the default brief to generate text variants from the backend." />
+            <EmptyState
+              title="Ready to Generate"
+              message="Submit the default brief to generate text variants from the backend."
+            />
           )}
         </div>
       </div>

@@ -1,10 +1,17 @@
-export default function Input({ label, helper, error, className = "", ...props }) {
+import Field, { describedBy, useFieldIds } from "./Field";
+
+export default function Input({ label, helper, error, className = "", id, required, ...props }) {
+  const ids = useFieldIds(id);
   return (
-    <label className="block">
-      {label && <span className="mb-2 block text-xs font-semibold text-[#4d4f68]">{label}</span>}
-      <input className={`w-full rounded-xl border border-slate-300/80 bg-[#fbfcf8] px-4 py-3 text-sm text-[#343449] shadow-sm outline-none transition-all placeholder:text-slate-400 hover:border-slate-400 focus:border-slate-400 focus:ring-4 focus:ring-slate-400/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 ${className}`} {...props} />
-      {helper && !error && <span className="mt-2 block text-xs leading-5 text-[#777a91]">{helper}</span>}
-      {error && <span className="mt-1.5 block text-xs font-medium text-rose-600">{error}</span>}
-    </label>
+    <Field ids={ids} label={label} helper={helper} error={error} required={required}>
+      <input
+        id={ids.id}
+        required={required}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(ids, helper, error)}
+        className={`w-full rounded-xl border border-slate-300/80 bg-[#fbfcf8] px-4 py-3 text-sm text-[#343449] shadow-sm outline-none transition-all placeholder:text-slate-400 hover:border-slate-400 focus:border-slate-400 focus:ring-4 focus:ring-slate-400/20 focus-visible:ring-4 focus-visible:ring-slate-400/30 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 aria-[invalid=true]:border-rose-400 ${className}`}
+        {...props}
+      />
+    </Field>
   );
 }

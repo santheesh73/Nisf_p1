@@ -7,11 +7,15 @@ export default function ScoreComparisonChart({ variants = [] }) {
       name: `V${index + 1}`,
       attention: scores.attention_coefficient || scores.composite || variant.attention_coefficient || 0,
       clarity: scores.clarity || 0,
-      engagement: scores.engagement || 0
+      engagement: scores.engagement || 0,
     };
   });
   if (!data.length) {
-    return <div className="flex h-72 items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-white/60 text-sm font-semibold text-[#777a91]">Variant comparison data will appear after optimization.</div>;
+    return (
+      <div className="flex h-72 items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-white/60 text-sm font-semibold text-[#777a91]">
+        Variant comparison data will appear after optimization.
+      </div>
+    );
   }
   return (
     <div className="h-72 w-full">

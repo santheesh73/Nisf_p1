@@ -5,7 +5,7 @@ React/Vite frontend for NISF Text Engine v1.
 ## Setup
 
 ```powershell
-cd frontend/FRONTEND1/FRONTEND/FRONTEND/frontend
+cd frontend
 npm install
 npm run dev -- --port 5173
 ```

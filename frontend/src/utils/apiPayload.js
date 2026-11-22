@@ -1,13 +1,14 @@
 export const parseBrandTerms = (value) =>
   value
-    ? value.split(",").map((term) => term.trim()).filter(Boolean)
+    ? value
+        .split(",")
+        .map((term) => term.trim())
+        .filter(Boolean)
     : [];
 
-export const clampGenerateVariantCount = (value) =>
-  Math.min(Math.max(Number(value || 5), 1), 5);
+export const clampGenerateVariantCount = (value) => Math.min(Math.max(Number(value || 5), 1), 5);
 
-export const clampOptimizeVariantCount = (value) =>
-  Math.min(Math.max(Number(value || 5), 3), 5);
+export const clampOptimizeVariantCount = (value) => Math.min(Math.max(Number(value || 5), 3), 5);
 
 export const clampVariantCount = clampGenerateVariantCount;
 
@@ -23,8 +24,7 @@ export const getAttentionScore = (result) =>
   result?.best_variant?.scores?.attention_coefficient ??
   0;
 
-export const getVariants = (result) =>
-  Array.isArray(result?.variants) ? result.variants : [];
+export const getVariants = (result) => (Array.isArray(result?.variants) ? result.variants : []);
 
 export const getCriticDirectives = (result) =>
   Array.isArray(result?.critic_directives) ? result.critic_directives : [];

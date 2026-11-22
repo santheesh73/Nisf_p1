@@ -24,7 +24,7 @@ export const addJobToHistory = (job) => {
 export const updateJobInHistory = (jobId, updates) => {
   const jobs = getJobHistory();
   const next = jobs.map((job) =>
-    job.job_id === jobId ? { ...job, ...updates, updated_at: new Date().toISOString() } : job
+    job.job_id === jobId ? { ...job, ...updates, updated_at: new Date().toISOString() } : job,
   );
   saveJobHistory(next);
 };

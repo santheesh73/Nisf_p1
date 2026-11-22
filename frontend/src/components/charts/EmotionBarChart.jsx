@@ -9,7 +9,11 @@ export default function EmotionBarChart({ emotion = {} }) {
     .filter((item) => item && typeof item === "object")
     .map((item) => ({ name: labelize(item.label || item.name), value: Number(item.score ?? item.value ?? 0) }));
   if (!data.length) {
-    return <div className="flex h-56 items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-white/60 text-sm font-semibold text-[#777a91]">Emotion signals will appear here.</div>;
+    return (
+      <div className="flex h-56 items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-white/60 text-sm font-semibold text-[#777a91]">
+        Emotion signals will appear here.
+      </div>
+    );
   }
   return (
     <div className="h-56 w-full">

@@ -1,30 +1,34 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import * as authApi from "../api/authApi";
+import { setUnauthorizedHandler } from "../api/client";
+import { setCsrfToken } from "../api/csrf";
+import { buildLoginUrl, DEFAULT_AFTER_LOGIN, readNext } from "../utils/returnUrl";
 
 const AuthContext = createContext(null);
+const SESSION_EXPIRED = "Your session expired. Please sign in again.";
 
-const readStoredUser = () => {
-  try {
-    return JSON.parse(window.localStorage.getItem("nisf_user") || "null");
-  } catch {
-    return null;
-  }
-};
-
+// The session is an httpOnly cookie managed by the backend, so nothing secret is kept in JS-visible
+// storage. Only the user profile (in memory) and the CSRF token (in memory) are held here.
 export function AuthProvider({ children }) {
   const navigate = useNavigate();
-  const [token, setToken] = useState(() => window.localStorage.getItem("nisf_access_token"));
-  const [user, setUser] = useState(readStoredUser);
+  const location = useLocation();
+  const locationRef = useRef(location);
+  locationRef.current = location;
+
+  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [authEnabled, setAuthEnabled] = useState(true);
-  const [sessionMessage, setSessionMessage] = useState(() => window.localStorage.getItem("nisf_session_message") || "");
+  const [sessionMessage, setSessionMessage] = useState("");
 
-  const persistSession = useCallback((authPayload) => {
-    window.localStorage.setItem("nisf_access_token", authPayload.access_token);
-    window.localStorage.setItem("nisf_user", JSON.stringify(authPayload.user));
-    setToken(authPayload.access_token);
-    setUser(authPayload.user);
+  const applySession = useCallback((payload) => {
+    setCsrfToken(payload.csrf_token);
+    setUser(payload.user ?? payload);
+  }, []);
+
+  const clearSession = useCallback(() => {
+    setCsrfToken(null);
+    setUser(null);
   }, []);
 
   const loadCurrentUser = useCallback(async () => {
@@ -32,64 +36,55 @@ export function AuthProvider({ children }) {
     try {
       const config = await authApi.getAuthConfig();
       setAuthEnabled(config.auth_enabled);
-      const storedToken = window.localStorage.getItem("nisf_access_token");
-      if (config.auth_enabled && !storedToken) {
-        setToken(null);
-        setUser(null);
-        return;
-      }
       const me = await authApi.getMe();
-      setUser(me);
-      window.localStorage.setItem("nisf_user", JSON.stringify(me));
+      setCsrfToken(me.csrf_token);
+      setUser({ id: me.id, email: me.email, name: me.name });
     } catch {
-      setUser(null);
+      clearSession(); // not signed in (401) or backend unreachable
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [clearSession]);
 
   useEffect(() => {
     loadCurrentUser();
   }, [loadCurrentUser]);
 
+  // Any 401 from a protected API call: drop the session and go to /login?next=<where I was>.
   useEffect(() => {
-    if (sessionMessage) {
-      window.localStorage.removeItem("nisf_session_message");
+    setUnauthorizedHandler(() => {
+      clearSession();
+      setSessionMessage(SESSION_EXPIRED);
+      navigate(buildLoginUrl(locationRef.current), { replace: true });
+    });
+    return () => setUnauthorizedHandler(null);
+  }, [clearSession, navigate]);
+
+  const completeLogin = useCallback(
+    (response) => {
+      applySession(response);
+      setSessionMessage("");
+      navigate(readNext(locationRef.current.search) || DEFAULT_AFTER_LOGIN, { replace: true });
+    },
+    [applySession, navigate],
+  );
+
+  const login = useCallback(async (payload) => completeLogin(await authApi.login(payload)), [completeLogin]);
+  const register = useCallback(async (payload) => completeLogin(await authApi.register(payload)), [completeLogin]);
+
+  const logout = useCallback(async () => {
+    try {
+      await authApi.logout(); // clears the httpOnly cookies server-side
+    } catch {
+      // Even if the call fails, forget the local session.
     }
-  }, [sessionMessage]);
-
-  const login = useCallback(
-    async (payload) => {
-      const response = await authApi.login(payload);
-      persistSession(response);
-      setSessionMessage("");
-      navigate("/generate/text", { replace: true });
-    },
-    [navigate, persistSession]
-  );
-
-  const register = useCallback(
-    async (payload) => {
-      const response = await authApi.register(payload);
-      persistSession(response);
-      setSessionMessage("");
-      navigate("/generate/text", { replace: true });
-    },
-    [navigate, persistSession]
-  );
-
-  const logout = useCallback(() => {
-    window.localStorage.removeItem("nisf_access_token");
-    window.localStorage.removeItem("nisf_user");
-    setToken(null);
-    setUser(null);
+    clearSession();
     navigate("/login", { replace: true });
-  }, [navigate]);
+  }, [clearSession, navigate]);
 
   const value = useMemo(
     () => ({
       user,
-      token,
       authEnabled,
       sessionMessage,
       loading,
@@ -100,7 +95,7 @@ export function AuthProvider({ children }) {
       loadCurrentUser,
       clearSessionMessage: () => setSessionMessage(""),
     }),
-    [authEnabled, loadCurrentUser, loading, login, logout, register, sessionMessage, token, user]
+    [authEnabled, loadCurrentUser, loading, login, logout, register, sessionMessage, user],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
