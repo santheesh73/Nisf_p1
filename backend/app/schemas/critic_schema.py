@@ -1,4 +1,6 @@
-from pydantic import BaseModel
+from typing import Literal
+
+from pydantic import BaseModel, Field
 
 
 class CriticDirectiveSchema(BaseModel):
@@ -7,3 +9,4 @@ class CriticDirectiveSchema(BaseModel):
     rewrite_instruction: str
     priority: int
     risk_level: str
+    source: Literal["llm", "heuristic"] = Field(default="heuristic", description="Which engine wrote this directive.")

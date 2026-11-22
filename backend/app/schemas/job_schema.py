@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.schemas.critic_schema import CriticDirectiveSchema
 from app.schemas.score_schema import ScoreBreakdown
@@ -9,6 +9,16 @@ class JobStatusResponse(BaseModel):
     job_id: str
     status: str
     error: str | None = None
+    iteration: int = 0
+    total_iterations: int = 0
+    percent: float = 0.0
+    stage: str | None = None
+
+
+class JobCancelResponse(BaseModel):
+    job_id: str
+    status: str
+    cancel_requested: bool = True
 
 
 class IterationHistoryItem(BaseModel):
@@ -25,6 +35,6 @@ class JobResultResponse(BaseModel):
     best_variant: VariantOut | None
     variants: list[VariantOut]
     scores: ScoreBreakdown | None = None
-    critic_directives: list[CriticDirectiveSchema] = []
+    critic_directives: list[CriticDirectiveSchema] = Field(default_factory=list)
     iteration_history: list[dict]
     error: str | None = None

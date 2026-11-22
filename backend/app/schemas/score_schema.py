@@ -1,14 +1,31 @@
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
+
+from app.core.constants import MAX_BRAND_TERM_CHARS, MAX_BRAND_TERMS, MAX_LABEL_CHARS, MAX_TEXT_CHARS
+
+ScoreEngine = Literal["hybrid", "heuristic"]
 
 
 class ScoreRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    text: str = Field(min_length=1, max_length=12000)
-    content_type: str = "marketing"
-    tone: str = "clear"
-    platform: str = "web"
-    brand_terms: list[str] = Field(default_factory=list)
+    text: str = Field(min_length=1, max_length=MAX_TEXT_CHARS)
+    content_type: str = Field(default="marketing", max_length=MAX_LABEL_CHARS)
+    tone: str = Field(default="clear", max_length=MAX_LABEL_CHARS)
+    platform: str = Field(default="web", max_length=MAX_LABEL_CHARS)
+    brand_terms: list[str] = Field(default_factory=list, max_length=MAX_BRAND_TERMS)
+
+
+class DimensionDetail(BaseModel):
+    """How one dimension score was produced, so the UI can explain it."""
+
+    score: float
+    heuristic_score: float
+    judge_score: float | None = None
+    engine: ScoreEngine = "heuristic"
+    rationale: str | None = None
+    evidence: str | None = None
 
 
 class ScoreBreakdown(BaseModel):
@@ -20,3 +37,9 @@ class ScoreBreakdown(BaseModel):
     brand_fit: float
     safety: float
     attention_coefficient: float
+    engine: ScoreEngine = "heuristic"  # "hybrid" = LLM judge blended with heuristics
+    judge_model: str | None = None
+    details: dict[str, DimensionDetail] = Field(default_factory=dict)
+
+
+__all__ = ["MAX_BRAND_TERM_CHARS", "DimensionDetail", "ScoreBreakdown", "ScoreEngine", "ScoreRequest"]

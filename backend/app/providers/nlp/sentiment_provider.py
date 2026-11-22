@@ -1,35 +1,28 @@
+from app.providers.nlp.heuristics import heuristic_sentiment
+from app.providers.nlp.transformer_registry import get_pipeline
+
+MAX_CHARS = 512
+
+
 class SentimentProvider:
+    """Transformer sentiment when available; otherwise the labelled heuristic. Reports its engine."""
+
     def __init__(self, model_name: str | None = None) -> None:
         self.model_name = model_name
-        self._pipeline = None
-        import os
-
-        try:
-            from transformers import pipeline
-
-            if model_name and os.getenv("ENABLE_TRANSFORMERS", "false").lower() == "true":
-                self._pipeline = pipeline("sentiment-analysis", model=model_name)
-        except Exception:
-            self._pipeline = None
 
     def analyze(self, text: str) -> dict:
-        if self._pipeline:
-            raw = self._pipeline(text[:512])[0]
-            label = raw["label"].lower()
-            if label in {"pos", "positive"}:
-                label = "positive"
-            elif label in {"neg", "negative"}:
-                label = "negative"
-            else:
-                label = "neutral"
-            return {"label": label, "confidence": round(float(raw["score"]), 3)}
-        positive = {"boost", "smart", "clear", "faster", "confidence", "discover", "win", "growth"}
-        negative = {"risk", "fail", "slow", "confusing", "waste", "problem"}
-        lowered = text.lower()
-        pos = sum(word in lowered for word in positive)
-        neg = sum(word in lowered for word in negative)
-        if pos > neg:
-            return {"label": "positive", "confidence": min(0.95, 0.55 + pos * 0.08)}
-        if neg > pos:
-            return {"label": "negative", "confidence": min(0.95, 0.55 + neg * 0.08)}
-        return {"label": "neutral", "confidence": 0.62}
+        pipe = get_pipeline("sentiment-analysis", self.model_name or "")
+        if pipe is not None:
+            try:
+                raw = pipe(text[:MAX_CHARS])[0]
+                label = str(raw["label"]).lower()
+                if label in {"pos", "positive", "label_2"}:
+                    label = "positive"
+                elif label in {"neg", "negative", "label_0"}:
+                    label = "negative"
+                else:
+                    label = "neutral"
+                return {"label": label, "confidence": round(float(raw["score"]), 3), "engine": "transformer"}
+            except Exception:
+                pass  # fall through to the heuristic rather than failing the request
+        return heuristic_sentiment(text)

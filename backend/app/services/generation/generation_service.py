@@ -2,7 +2,7 @@ from app.providers.llm import get_llm_provider
 from app.providers.llm.local_provider import LocalLLMProvider
 from app.schemas.critic_schema import CriticDirectiveSchema
 from app.core.config import get_settings
-from app.services.generation.prompt_builder import PromptBuilder
+from app.prompts.prompt_builder import PromptBuilder
 from app.utils.text_quality import instagram_persuasive_quality_bonus, has_placeholder_text, polish_marketing_copy, quality_penalty
 from app.services.safety import SafetyService
 
@@ -11,7 +11,7 @@ class GenerationService:
     def __init__(self) -> None:
         self.provider = get_llm_provider()
         self.prompt_builder = PromptBuilder()
-        self.safety = SafetyService()
+        self.safety = SafetyService(provider=self.provider)
         self._last_provider_name = self.provider.name
         self._last_model_name = self._configured_model_name(self.provider.name)
 
@@ -45,20 +45,17 @@ class GenerationService:
         brand_terms: list[str] | None = None,
         directives: list[CriticDirectiveSchema] | None = None,
     ) -> list[str]:
+        # Untrusted input is sanitised once here; providers wrap it in delimited data blocks.
         source = self.safety.sanitize_input(self.prompt_builder.build_source(text, brief))
-        provider_source = source
-        if self.provider.name != "local":
-            provider_source = self.prompt_builder.build_generation_prompt(
-                source_text=source,
-                content_type=content_type,
-                tone=tone,
-                platform=platform,
-                count=count,
-                brand_terms=brand_terms,
-                directives=directives,
+        brand_terms = [self.safety.sanitize_input(term) for term in brand_terms or []] or None
+        directives = [
+            directive.model_copy(
+                update={"rewrite_instruction": self.safety.sanitize_input(directive.rewrite_instruction)}
             )
+            for directive in directives or []
+        ] or None
         raw_variants = self.provider.generate_variants(
-            source_text=provider_source,
+            source_text=source,
             content_type=content_type,
             tone=tone,
             platform=platform,
@@ -78,7 +75,12 @@ class GenerationService:
                 platform=platform,
                 brand_terms=brand_terms,
             )
-            if copy and not has_placeholder_text(copy) and copy not in cleaned:
+            if (
+                copy
+                and not has_placeholder_text(copy)
+                and copy not in cleaned
+                and self.safety.check_output(copy)["safe"]  # post-generation moderation
+            ):
                 cleaned.append(copy)
         if self.provider.name != "local" and self._needs_quality_floor(content_type, tone, platform, brand_terms):
             local_candidates = LocalLLMProvider().generate_variants(

@@ -8,3 +8,6 @@ class EmotionService:
 
     def analyze(self, text: str) -> dict[str, float]:
         return self.provider.analyze(text)
+
+    def analyze_with_engine(self, text: str) -> tuple[dict[str, float], str]:
+        return self.provider.analyze_with_engine(text)

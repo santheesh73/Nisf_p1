@@ -48,7 +48,7 @@ class LocalLLMProvider(CopyStyleMixin, BaseLLMProvider):
         return self._dedupe(variants)[:count]
 
     def generate_critic_feedback(
-        self, text: str, scores: dict[str, float]
+        self, text: str, scores: dict[str, float], rationales: dict[str, str] | None = None
     ) -> list[CriticDirectiveSchema]:
         directives: list[CriticDirectiveSchema] = []
         for priority, (dimension, score) in enumerate(

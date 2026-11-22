@@ -1,31 +1,25 @@
+from app.providers.nlp.heuristics import EMOTION_LABELS, heuristic_emotions
+from app.providers.nlp.transformer_registry import get_pipeline
+
+MAX_CHARS = 512
+
+
 class EmotionProvider:
-    labels = ["joy", "anger", "fear", "sadness", "disgust", "surprise", "neutral"]
+    labels = EMOTION_LABELS
 
     def __init__(self, model_name: str | None = None) -> None:
         self.model_name = model_name
-        self._pipeline = None
-        import os
 
-        try:
-            from transformers import pipeline
-
-            if model_name and os.getenv("ENABLE_TRANSFORMERS", "false").lower() == "true":
-                self._pipeline = pipeline("text-classification", model=model_name, top_k=None)
-        except Exception:
-            self._pipeline = None
+    def analyze_with_engine(self, text: str) -> tuple[dict[str, float], str]:
+        pipe = get_pipeline("text-classification", self.model_name or "", top_k=None)
+        if pipe is not None:
+            try:
+                raw = pipe(text[:MAX_CHARS])[0]
+                scores = {item["label"].lower(): round(float(item["score"]), 3) for item in raw}
+                return {label: scores.get(label, 0.0) for label in self.labels}, "transformer"
+            except Exception:
+                pass
+        return heuristic_emotions(text), "heuristic"
 
     def analyze(self, text: str) -> dict[str, float]:
-        if self._pipeline:
-            raw = self._pipeline(text[:512])[0]
-            scores = {item["label"].lower(): round(float(item["score"]), 3) for item in raw}
-            return {label: scores.get(label, 0.0) for label in self.labels}
-        lowered = text.lower()
-        scores = dict.fromkeys(self.labels, 0.05)
-        if any(word in lowered for word in ["discover", "growth", "smart", "confidence", "win"]):
-            scores["joy"] = 0.48
-        if any(word in lowered for word in ["urgent", "limited", "now", "today"]):
-            scores["surprise"] = 0.25
-        if any(word in lowered for word in ["risk", "fear", "problem"]):
-            scores["fear"] = 0.28
-        scores["neutral"] = max(0.1, 1.0 - sum(v for k, v in scores.items() if k != "neutral"))
-        return {key: round(value, 3) for key, value in scores.items()}
+        return self.analyze_with_engine(text)[0]

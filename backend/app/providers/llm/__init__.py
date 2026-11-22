@@ -2,11 +2,9 @@ import logging
 
 from app.core.config import get_settings
 from app.providers.llm.base_llm_provider import BaseLLMProvider
-from app.providers.llm.gemini_provider import GeminiProvider
 from app.providers.llm.groq_provider import GroqProvider
-from app.providers.llm.huggingface_provider import HuggingFaceProvider
+from app.providers.llm.http_providers import GeminiProvider, HuggingFaceProvider, OpenAIProvider
 from app.providers.llm.local_provider import LocalLLMProvider
-from app.providers.llm.openai_provider import OpenAIProvider
 
 logger = logging.getLogger(__name__)
 
@@ -43,9 +41,13 @@ def get_llm_provider() -> BaseLLMProvider:
         )
         return LocalLLMProvider()
     if provider == "openai" and settings.openai_api_key:
-        return OpenAIProvider()
+        return OpenAIProvider(settings.openai_api_key, settings.openai_model)
     if provider == "gemini" and settings.gemini_api_key:
-        return GeminiProvider()
+        return GeminiProvider(settings.gemini_api_key, settings.gemini_model)
     if provider == "huggingface" and settings.huggingface_api_key:
-        return HuggingFaceProvider()
+        return HuggingFaceProvider(settings.huggingface_api_key, settings.huggingface_text_model)
+    if provider not in {"local", "groq", "openai", "gemini", "huggingface"}:
+        logger.warning("llm_provider_unknown_using_local", extra={"requested_provider": provider})
+    elif not settings.allow_llm_fallback:
+        raise RuntimeError(f"{provider.upper()}_API_KEY is missing and local fallback is disabled.")
     return LocalLLMProvider()

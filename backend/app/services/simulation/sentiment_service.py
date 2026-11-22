@@ -9,4 +9,4 @@ class SentimentService:
 
     def analyze(self, text: str) -> SentimentResult:
         result = self.provider.analyze(text)
-        return SentimentResult(label=result["label"], confidence=result["confidence"])
+        return SentimentResult(label=result["label"], confidence=result["confidence"], engine=result["engine"])
