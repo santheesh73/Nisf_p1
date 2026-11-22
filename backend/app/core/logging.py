@@ -1,49 +1,40 @@
+"""Structured JSON logging with request_id / job_id propagated through contextvars."""
+
 import logging
 import sys
-import time
-import uuid
-from collections.abc import Callable
 
-from fastapi import Request, Response
-from pythonjsonlogger import jsonlogger
+try:  # python-json-logger >= 3.1
+    from pythonjsonlogger.json import JsonFormatter
+except ImportError:  # pragma: no cover - older releases
+    from pythonjsonlogger.jsonlogger import JsonFormatter  # type: ignore[no-redef]
+
+from app.core.context import job_id_var, request_id_var
+
+
+class ContextFilter(logging.Filter):
+    """Inject request_id/job_id from contextvars unless the record already sets them."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if getattr(record, "request_id", None) is None:
+            record.request_id = request_id_var.get()
+        if getattr(record, "job_id", None) is None:
+            record.job_id = job_id_var.get()
+        if not hasattr(record, "stage"):
+            record.stage = None
+        return True
 
 
 def configure_logging(debug: bool = False) -> None:
     handler = logging.StreamHandler(sys.stdout)
-    formatter = jsonlogger.JsonFormatter(
-        "%(asctime)s %(levelname)s %(name)s %(message)s %(request_id)s %(job_id)s %(stage)s"
+    handler.addFilter(ContextFilter())
+    handler.setFormatter(
+        JsonFormatter("%(asctime)s %(levelname)s %(name)s %(message)s %(request_id)s %(job_id)s %(stage)s")
     )
-    handler.setFormatter(formatter)
     root = logging.getLogger()
     root.handlers.clear()
     root.addHandler(handler)
     root.setLevel(logging.DEBUG if debug else logging.INFO)
-
-
-async def request_logging_middleware(request: Request, call_next: Callable) -> Response:
-    request_id = request.headers.get("x-request-id", str(uuid.uuid4()))
-    start = time.perf_counter()
-    logger = logging.getLogger("nisf.request")
-    try:
-        response = await call_next(request)
-    except Exception:
-        logger.exception(
-            "request_failed",
-            extra={"request_id": request_id, "job_id": None, "stage": "http"},
-        )
-        raise
-    elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
-    response.headers["x-request-id"] = request_id
-    logger.info(
-        "request_completed",
-        extra={
-            "request_id": request_id,
-            "job_id": None,
-            "stage": "http",
-            "method": request.method,
-            "path": request.url.path,
-            "status_code": response.status_code,
-            "elapsed_ms": elapsed_ms,
-        },
-    )
-    return response
+    # Driver heartbeat chatter is never useful, even in debug.
+    for noisy in ("pymongo", "pymongo.topology", "pymongo.serverSelection", "pymongo.connection"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+    logging.getLogger("httpx").setLevel(logging.WARNING)

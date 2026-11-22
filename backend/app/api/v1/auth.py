@@ -1,11 +1,34 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from typing import Annotated
 
-from app.core.auth import CurrentUser, create_access_token, get_current_user, hash_password, verify_password
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+
+from app.core.auth import (
+    CurrentUser,
+    clear_auth_cookies,
+    create_access_token,
+    generate_csrf_token,
+    get_current_user,
+    hash_password,
+    needs_rehash,
+    set_auth_cookies,
+    verify_password,
+)
 from app.core.config import get_settings
-from app.schemas.auth_schema import AuthConfigResponse, AuthResponse, AuthUser, LoginRequest, RegisterRequest
+from app.core.rate_limit import protect_endpoint
+from app.schemas.auth_schema import (
+    AuthConfigResponse,
+    AuthResponse,
+    AuthUser,
+    LoginRequest,
+    MeResponse,
+    RegisterRequest,
+)
 from app.services.user_service import UserService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+# Verified against when the email is unknown, so login timing does not reveal which emails exist.
+_DUMMY_HASH = hash_password("timing-equaliser-not-a-real-password")
 
 
 @router.get("/config", response_model=AuthConfigResponse)
@@ -13,46 +36,65 @@ def get_auth_config() -> AuthConfigResponse:
     settings = get_settings()
     return AuthConfigResponse(
         auth_enabled=settings.auth_enabled,
-        local_dev_mode=not settings.auth_enabled and settings.app_env == "local",
+        local_dev_mode=not settings.auth_enabled and not settings.is_production,
     )
 
 
-@router.post("/register", response_model=AuthResponse)
-def register(payload: RegisterRequest) -> AuthResponse:
+@router.post("/register", response_model=AuthResponse, dependencies=[Depends(protect_endpoint("register"))])
+def register(payload: RegisterRequest, response: Response) -> AuthResponse:
     service = UserService()
     if service.get_by_email(payload.email):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="A user with this email already exists.")
     user = service.create_user(
-        email=payload.email,
-        password_hash=hash_password(payload.password),
-        name=payload.name,
+        email=payload.email, password_hash=hash_password(payload.password), name=payload.name
     )
-    token = _issue_token(user["_id"], user["email"])
-    return AuthResponse(user=AuthUser(**service.public_user(user)), access_token=token)
+    return _session_response(service, user, response)
 
 
-@router.post("/login", response_model=AuthResponse)
-def login(payload: LoginRequest) -> AuthResponse:
+@router.post("/login", response_model=AuthResponse, dependencies=[Depends(protect_endpoint("login"))])
+def login(payload: LoginRequest, response: Response) -> AuthResponse:
     service = UserService()
     user = service.get_by_email(payload.email)
-    if user is None or not verify_password(payload.password, user.get("password_hash", "")):
+    stored_hash = (user or {}).get("password_hash", "") or _DUMMY_HASH
+    valid = verify_password(payload.password, stored_hash)
+    if user is None or not valid:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid email or password.")
     if not user.get("is_active", True):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="User account is inactive.")
-    token = _issue_token(user["_id"], user["email"])
-    return AuthResponse(user=AuthUser(**service.public_user(user)), access_token=token)
+    if needs_rehash(user["password_hash"]):
+        service.update_password_hash(user["_id"], hash_password(payload.password))  # pbkdf2 -> bcrypt
+    return _session_response(service, user, response)
 
 
-@router.get("/me", response_model=AuthUser)
-def me(current_user: CurrentUser = Depends(get_current_user)) -> AuthUser:
-    return AuthUser(id=current_user.id, email=current_user.email, name=current_user.name)
+@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
+def logout(response: Response) -> Response:
+    clear_auth_cookies(response)
+    response.status_code = status.HTTP_204_NO_CONTENT
+    return response
 
 
-def _issue_token(user_id: str, email: str) -> str:
-    try:
-        return create_access_token(user_id, email)
-    except RuntimeError as exc:
+@router.get("/me", response_model=MeResponse)
+def me(
+    request: Request,
+    response: Response,
+    current_user: Annotated[CurrentUser, Depends(get_current_user)],
+) -> MeResponse:
+    csrf_token = None
+    settings = get_settings()
+    if request.cookies.get(settings.auth_cookie_name):
+        csrf_token = request.cookies.get(settings.csrf_cookie_name) or generate_csrf_token()
+        set_auth_cookies(response, request.cookies[settings.auth_cookie_name], csrf_token)
+    return MeResponse(id=current_user.id, email=current_user.email, name=current_user.name, csrf_token=csrf_token)
+
+
+def _session_response(service: UserService, user: dict, response: Response) -> AuthResponse:
+    settings = get_settings()
+    if not settings.jwt_secret_key:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Authentication is enabled but JWT_SECRET_KEY is not configured.",
-        ) from exc
+        )
+    token = create_access_token(user["_id"], user["email"])
+    csrf_token = generate_csrf_token()
+    set_auth_cookies(response, token, csrf_token)
+    return AuthResponse(user=AuthUser(**service.public_user(user)), access_token=token, csrf_token=csrf_token)

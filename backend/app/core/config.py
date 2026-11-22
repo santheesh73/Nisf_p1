@@ -1,27 +1,60 @@
-from functools import lru_cache
+"""Single typed Settings class for the whole backend."""
+
 import json
+import logging
+import secrets
+from functools import lru_cache
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic_settings.sources.types import NoDecode
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+from app.core.constants import DEFAULT_SCORE_WEIGHTS, JWT_ALGORITHM_ALLOWLIST
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 ENV_FILE = BACKEND_ROOT / ".env"
 UNEXPECTED_ENV_FILES = [BACKEND_ROOT / "app" / ".env"]
 
+AppEnv = Literal["local", "test", "production"]
+JobExecutionMode = Literal["auto", "celery", "inprocess"]
+
+logger = logging.getLogger(__name__)
+
+
+def _parse_list(value):
+    """Accept JSON list syntax or a comma-separated string."""
+    if isinstance(value, str):
+        stripped = value.strip()
+        if stripped.startswith("["):
+            try:
+                parsed = json.loads(stripped)
+            except json.JSONDecodeError as exc:
+                raise ValueError(
+                    'Value must be valid JSON list syntax like ["a","b"] or a comma-separated string.'
+                ) from exc
+            if not isinstance(parsed, list):
+                raise ValueError("JSON value must be a list of strings.")
+            return [str(item).strip() for item in parsed if str(item).strip()]
+        return [item.strip() for item in stripped.split(",") if item.strip()]
+    return value
+
 
 class Settings(BaseSettings):
+    # --- App -----------------------------------------------------------------------------
     app_name: str = "NISF Backend"
-    app_env: str = "local"
+    app_env: AppEnv = "local"
     debug: bool = True
-    database_url: str = "postgresql+psycopg://nisf:nisf@localhost:5432/nisf"
+
+    # --- Datastores / queue --------------------------------------------------------------
     mongodb_url: str = "mongodb://localhost:27017"
     mongodb_db_name: str = "nisf"
     redis_url: str = "redis://localhost:6379/0"
     celery_broker_url: str = "redis://localhost:6379/1"
     celery_result_backend: str = "redis://localhost:6379/2"
+    job_retention_days: int = Field(default=90, ge=1)
+
+    # --- HTTP ----------------------------------------------------------------------------
     allowed_origins: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: [
             "http://localhost:5173",
@@ -30,9 +63,12 @@ class Settings(BaseSettings):
             "http://127.0.0.1:5173",
             "http://127.0.0.1:5174",
             "http://127.0.0.1:3000",
-            "https://your-frontend-domain.com",
         ]
     )
+    max_request_bytes: int = Field(default=20_000, ge=1)
+    trusted_proxies: Annotated[list[str], NoDecode] = Field(default_factory=list)
+
+    # --- LLM providers -------------------------------------------------------------------
     llm_provider: str = "local"
     groq_api_key: str | None = None
     openai_api_key: str | None = None
@@ -43,55 +79,93 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-1.5-flash"
     huggingface_text_model: str = "mistralai/Mistral-7B-Instruct-v0.3"
     local_model: str = "nisf-deterministic-local"
+    allow_llm_fallback: bool | None = None
+    llm_call_timeout_seconds: float = Field(default=20.0, gt=0)
+    llm_max_retries: int = Field(default=1, ge=0, le=5)
+
+    # --- Simulation (transformers) -------------------------------------------------------
     sentiment_model: str = "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
     emotion_model: str = "j-hartmann/emotion-english-distilroberta-base"
-    groq_timeout_seconds: float = 20.0
-    groq_max_retries: int = 1
-    allow_llm_fallback: bool | None = None
-    max_request_bytes: int = 20000
+    # None = auto (use transformers when installed), True = require, False = heuristics only.
+    enable_transformers: bool | None = None
+
+    # --- Scoring -------------------------------------------------------------------------
+    score_weights: Annotated[dict[str, float], NoDecode] = Field(
+        default_factory=lambda: dict(DEFAULT_SCORE_WEIGHTS)
+    )
+    enable_llm_judge: bool = True
+    judge_blend_weight: float = Field(default=0.7, ge=0.0, le=1.0)  # judge share; rest = heuristic
+    judge_rubric_version: str = "v1"
+    judge_cache_ttl_seconds: int = Field(default=86_400, ge=0)
+    enable_llm_moderation: bool = False
+
+    # --- Optimisation runtime ------------------------------------------------------------
+    job_execution_mode: JobExecutionMode = "auto"
+    job_timeout_seconds: float = Field(default=300.0, gt=0)
+    progress_write_interval_seconds: float = Field(default=0.5, ge=0)
+    idempotency_ttl_seconds: int = Field(default=86_400, ge=60)
+
+    # --- Rate limiting -------------------------------------------------------------------
+    rate_limit_enabled: bool = True
+    rate_limit_window_seconds: int = Field(default=3600, ge=1)
+    auth_rate_limit_attempts: int = Field(default=10, ge=1)
+    auth_rate_limit_window_seconds: int = Field(default=300, ge=1)
+
+    # --- Auth ----------------------------------------------------------------------------
     jwt_secret_key: str | None = None
     jwt_algorithm: str = "HS256"
-    jwt_access_token_expire_minutes: int = 1440
+    jwt_access_token_expire_minutes: int = Field(default=1440, ge=1)
     auth_enabled: bool = True
+    auth_cookie_name: str = "nisf_access"
+    csrf_cookie_name: str = "nisf_csrf"
+    cookie_secure: bool | None = None  # None = True in production, False otherwise
+    cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    cookie_domain: str | None = None
 
-    @field_validator("allowed_origins", mode="before")
+    @field_validator("allowed_origins", "trusted_proxies", mode="before")
     @classmethod
-    def split_allowed_origins(cls, value):
+    def _split_lists(cls, value):
+        return _parse_list(value)
+
+    @field_validator("score_weights", mode="before")
+    @classmethod
+    def _parse_weights(cls, value):
         if isinstance(value, str):
-            stripped = value.strip()
-            if stripped.startswith("["):
-                try:
-                    parsed = json.loads(stripped)
-                except json.JSONDecodeError as exc:
-                    raise ValueError(
-                        "ALLOWED_ORIGINS must be valid JSON list syntax like "
-                        '["https://your-frontend-domain.com"] or a comma-separated string.'
-                    ) from exc
-                if isinstance(parsed, list):
-                    return [str(origin).strip() for origin in parsed if str(origin).strip()]
-                raise ValueError(
-                    "ALLOWED_ORIGINS JSON value must be a list of origin strings."
-                )
-            return [origin.strip() for origin in value.split(",") if origin.strip()]
+            try:
+                return json.loads(value)
+            except json.JSONDecodeError as exc:
+                raise ValueError('SCORE_WEIGHTS must be JSON like {"clarity": 0.2, ...}.') from exc
         return value
+
+    @field_validator("score_weights")
+    @classmethod
+    def _validate_weights(cls, value: dict[str, float]) -> dict[str, float]:
+        unknown = set(value) - set(DEFAULT_SCORE_WEIGHTS)
+        if unknown:
+            raise ValueError(f"Unknown score dimensions in SCORE_WEIGHTS: {sorted(unknown)}")
+        merged = {**DEFAULT_SCORE_WEIGHTS, **value}
+        if any(weight < 0 for weight in merged.values()):
+            raise ValueError("SCORE_WEIGHTS must be non-negative.")
+        total = sum(merged.values())
+        if abs(total - 1.0) > 0.01:
+            raise ValueError(f"SCORE_WEIGHTS must sum to 1.0 (got {total:.3f}).")
+        return merged
 
     @field_validator("app_env", "llm_provider", mode="before")
     @classmethod
-    def normalize_lowercase_settings(cls, value):
-        if isinstance(value, str):
-            return value.strip().lower()
-        return value
+    def _lowercase(cls, value):
+        return value.strip().lower() if isinstance(value, str) else value
 
-    @field_validator("app_env")
+    @field_validator("jwt_algorithm")
     @classmethod
-    def validate_app_env(cls, value: str) -> str:
-        if value not in {"local", "production"}:
-            raise ValueError("APP_ENV must be either 'local' or 'production'.")
+    def _validate_algorithm(cls, value: str) -> str:
+        if value not in JWT_ALGORITHM_ALLOWLIST:
+            raise ValueError(f"JWT_ALGORITHM must be one of {sorted(JWT_ALGORITHM_ALLOWLIST)}.")
         return value
 
     @field_validator("debug", mode="before")
     @classmethod
-    def parse_debug(cls, value):
+    def _parse_debug(cls, value):
         if isinstance(value, str):
             normalized = value.strip().lower()
             if normalized in {"release", "prod", "production", "false", "0", "no", "off"}:
@@ -101,19 +175,37 @@ class Settings(BaseSettings):
         return value
 
     @model_validator(mode="after")
-    def validate_production_settings(self):
+    def _validate_environment(self):
         if self.allow_llm_fallback is None:
-            self.allow_llm_fallback = self.app_env == "local"
+            self.allow_llm_fallback = self.app_env != "production"
+        if "*" in self.allowed_origins:
+            raise ValueError("ALLOWED_ORIGINS must list explicit origins (credentials are enabled).")
         if self.app_env == "production":
             if self.debug:
                 raise ValueError("DEBUG=false is required when APP_ENV=production.")
-            if self.llm_provider == "groq" and not self.groq_api_key:
-                raise ValueError("GROQ_API_KEY is required when APP_ENV=production and LLM_PROVIDER=groq.")
-            if self.auth_enabled and not self.jwt_secret_key:
-                raise ValueError("JWT_SECRET_KEY is required when APP_ENV=production and AUTH_ENABLED=true.")
             if not self.auth_enabled:
                 raise ValueError("AUTH_ENABLED=false is unsafe and not allowed when APP_ENV=production.")
+            if not self.jwt_secret_key:
+                raise ValueError("JWT_SECRET_KEY is required when APP_ENV=production.")
+            if len(self.jwt_secret_key) < 32:
+                raise ValueError("JWT_SECRET_KEY must be at least 32 characters in production.")
+            if self.llm_provider == "groq" and not self.groq_api_key:
+                raise ValueError("GROQ_API_KEY is required when APP_ENV=production and LLM_PROVIDER=groq.")
+        elif self.auth_enabled and not self.jwt_secret_key:
+            self.jwt_secret_key = secrets.token_urlsafe(48)
+            logger.warning(
+                "jwt_secret_key_generated",
+                extra={"reason": "JWT_SECRET_KEY unset in non-production; tokens will not survive a restart"},
+            )
         return self
+
+    @property
+    def is_production(self) -> bool:
+        return self.app_env == "production"
+
+    @property
+    def cookies_secure(self) -> bool:
+        return self.is_production if self.cookie_secure is None else self.cookie_secure
 
     model_config = SettingsConfigDict(
         env_file=ENV_FILE,

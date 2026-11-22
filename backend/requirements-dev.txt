@@ -1,0 +1,10 @@
+-r requirements.txt
+pytest==9.0.3
+pytest-asyncio==1.5.0
+pytest-cov==7.1.0
+mongomock==4.3.0
+mongomock-motor==0.0.36
+fakeredis==2.40.0
+ruff==0.17.6
+mypy==2.4.1
+coverage[toml]==7.17.4

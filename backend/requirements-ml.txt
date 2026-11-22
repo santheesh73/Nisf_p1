@@ -1,0 +1,5 @@
+# Optional: real transformer sentiment/emotion models. Large download (torch).
+# Install with: pip install -r requirements.txt -r requirements-ml.txt
+-r requirements.txt
+torch==2.11.0
+transformers==5.7.0
