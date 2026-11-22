@@ -33,3 +33,12 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Logs and local artifacts
+*.log
+*.err.log
+logs/
+.mypy_cache/
+.ruff_cache/
+.coverage.*
+coverage/
