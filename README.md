@@ -1,3 +1,183 @@
+# NISF — Neuro-Iterative Synthesis Framework
+
+**NISF is an iterative marketing-copy optimizer.** Paste a draft or a brief and NISF generates several variants, checks them for safety, simulates audience sentiment and emotion, scores each on seven dimensions with a hybrid LLM-judge + heuristic scorer, keeps the best, and feeds prioritised critic directives into the next round until the copy hits your target score or stops improving.
+
+![Optimization result](docs/screenshots/result.png)
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Source copy + brief] --> B[Generate variants]
+    B --> C[Safety check]
+    C --> D[Simulate sentiment and emotion]
+    D --> E[Score: LLM judge + heuristics]
+    E --> F[Select best variant]
+    F --> G[Critic directives]
+    G -->|target not reached and still improving| B
+    F -->|target reached, converged, or max iterations| H[Result + rationale]
+```
+
+Every score and simulation result states which **engine** produced it (`hybrid`/`heuristic` for scores, `transformer`/`heuristic` for simulation), and the critic is an LLM whenever a model is configured (rule-based directives are only the fallback).
+
+## Features
+
+- Async jobs: `POST /optimize` returns `202` + `job_id` immediately; real per-iteration progress, cancellation, per-job timeout, idempotency keys.
+- Hybrid explainable scoring with per-dimension rationale and evidence quotes; keyword-stuffing resistant.
+- Safety: word-boundary moderation with a marketing-idiom allowlist, optional LLM moderation, prompt-injection filtering, and delimited `<user_data>` blocks in every prompt.
+- Providers: Groq, OpenAI, Gemini, Hugging Face, and a deterministic offline provider (no API keys needed).
+- Security: bcrypt, JWT in an httpOnly `SameSite=Lax` cookie with CSRF protection, per-user rate limiting, body-size limits, ownership checks, a single error envelope.
+- React SPA: lazy-loaded pages, accessible forms, live progress, engine badges, global error boundary, 401 → login → back to the original page.
+
+## Tech stack
+
+FastAPI · MongoDB (pymongo/motor) · Redis · Celery · Pydantic v2 · bcrypt/PyJWT · React 18 · Vite · Tailwind · Zustand · Recharts · Vitest · Docker/nginx.
+
+## Scoring
+
+| Dimension | Weight |
+|---|---|
+| clarity | 0.20 |
+| engagement | 0.25 |
+| emotional_resonance | 0.20 |
+| readability | 0.15 |
+| originality | 0.10 |
+| brand_fit | 0.05 |
+| safety | 0.05 |
+
+The weighted sum is the **attention coefficient**. Weights are configurable via `SCORE_WEIGHTS`.
+
+**Hybrid scorer.** A fast heuristic layer (word-boundary matching, stemming, diminishing returns, a shared stuffing penalty) is always computed. When a real LLM is configured, a judge scores each variant once (temperature 0, strict JSON validated by Pydantic: score 0–100, one-sentence rationale, evidence quote, anchored rubric tailored to content type/tone/platform). Each dimension is `0.7 × judge + 0.3 × heuristic` by default (`JUDGE_BLEND_WEIGHT`). Invalid JSON is retried once, then the heuristic is used; results are cached in Redis by `hash(text + params + rubric_version)`. See [docs/architecture.md](docs/architecture.md).
+
+## Screenshots
+
+![Result page](docs/screenshots/result.png)
+*Result page: best variant, per-dimension engine badges, judge rationale, simulation, critic directives.*
+
+Placeholders for more captures (add PNGs to `docs/screenshots/`): `optimize.png` (optimize form), `progress.png` (live per-iteration progress), `history.png` (job history).
+
+## Quick start
+
+### Docker (everything: mongo, redis, API, worker, UI)
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:5173, register, and run an optimization. No API keys are needed (deterministic local provider). Optionally `cp .env.example .env` to add keys.
+
+### Manual
+
+```bash
+# backend
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt   # add -r requirements-ml.txt for transformers
+cp .env.example .env
+uvicorn app.main:app --reload --port 8000
+```
+
+```bash
+# worker (optional locally: jobs fall back to in-process execution)
+cd backend && celery -A app.workers.celery_app.celery_app worker --loglevel=INFO
+```
+
+```bash
+# frontend
+cd frontend && npm ci && npm run dev
+```
+
+MongoDB and Redis must be running (`docker compose up mongodb redis`). `make help` lists shortcuts (`install`, `dev`, `test`, `lint`, `format`, `eval`, `docker-up`, `docker-down`).
+
+## Environment variables
+
+Full, commented lists: [`backend/.env.example`](backend/.env.example), [`.env.example`](.env.example), [`frontend/.env.example`](frontend/.env.example).
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `APP_ENV` | `local` | `local` \| `test` \| `production` |
+| `JWT_SECRET_KEY` | random (local) | Required, ≥32 chars, in production |
+| `MONGODB_URL` / `REDIS_URL` | localhost | Datastores |
+| `CELERY_BROKER_URL` | redis db 1 | Job queue |
+| `JOB_EXECUTION_MODE` | `auto` | `auto` \| `celery` \| `inprocess` |
+| `JOB_TIMEOUT_SECONDS` | `300` | Per-job limit |
+| `LLM_PROVIDER` | `local` | `local` \| `groq` \| `openai` \| `gemini` \| `huggingface` |
+| `GROQ_API_KEY` etc. | – | Provider keys |
+| `LLM_CALL_TIMEOUT_SECONDS` | `20` | Per-LLM-call timeout |
+| `ENABLE_LLM_JUDGE` / `JUDGE_BLEND_WEIGHT` | `true` / `0.7` | LLM-as-judge scoring |
+| `SCORE_WEIGHTS` | see above | JSON, must sum to 1 |
+| `ENABLE_TRANSFORMERS` | auto | Transformer sentiment/emotion when installed |
+| `ENABLE_LLM_MODERATION` | `false` | Extra LLM moderation pass |
+| `ALLOWED_ORIGINS` | localhost:5173… | Explicit CORS origins |
+| `TRUSTED_PROXIES` | empty | Proxies allowed to set `X-Forwarded-For` |
+| `RATE_LIMIT_ENABLED`, `AUTH_RATE_LIMIT_ATTEMPTS` | `true`, `10` | Rate limiting |
+| `MAX_REQUEST_BYTES` | `20000` | Request body limit |
+| `JOB_RETENTION_DAYS` | `90` | Mongo TTL for jobs |
+| `VITE_API_BASE_URL` | empty | Same-origin API (keep empty) |
+
+## API
+
+All under `/api/v1`; errors are `{"error": {"code", "message", "request_id"}}`.
+
+| Method & path | Description |
+|---|---|
+| `POST /auth/register`, `POST /auth/login`, `POST /auth/logout` | Session (cookie) + bearer token |
+| `GET /auth/me`, `GET /auth/config` | Current user (+CSRF token), auth mode |
+| `POST /optimize` | Start a job → `202 {job_id}` (`Idempotency-Key` supported) |
+| `GET /jobs/{id}/status` | Status + `iteration`, `total_iterations`, `percent`, `stage` |
+| `GET /jobs/{id}/result` | Variants, scores (with engines/rationales), directives, history |
+| `POST /jobs/{id}/cancel` | Cancel a queued/running job |
+| `POST /score` | Score one text |
+| `POST /generate/text` | Generate variants (`Idempotency-Key` supported) |
+| `GET /history`, `POST /feedback`, `GET /templates` | History, performance feedback, templates |
+| `GET /health/live`, `GET /health/ready` (also `/health`) | Liveness; readiness per dependency |
+
+## Testing
+
+```bash
+cd backend
+pytest --cov=app/services --cov=app/core --cov-fail-under=80   # unit + integration + e2e (mongomock/fakeredis)
+NISF_TEST_MONGO_URL=mongodb://localhost:27017 pytest -m mongo   # real-MongoDB suite
+ruff check . && ruff format --check . && mypy app
+python -m eval.run_eval                                         # regenerate eval/REPORT.md
+cd ../frontend && npm run lint && npm run test && npm run build
+```
+
+## Evaluation
+
+`backend/eval/` holds 39 hand-rated copy samples, a Spearman-correlation report and a keyword-stuffing attack. Latest offline run (details and caveats in [`backend/eval/REPORT.md`](backend/eval/REPORT.md)):
+
+| Scorer | Spearman ρ vs. ratings | Mean change under stuffing attack |
+|---|---|---|
+| legacy heuristics (pre-hardening) | −0.21 | +7.2 (rewarded stuffing) |
+| hardened heuristics | 0.56 | −47.8 |
+| hybrid (judge + heuristics) | 0.71 | −54.0 |
+
+> The offline judge is a deterministic rubric proxy, **not an LLM**, and the ratings are the author's subjective labels. Run `python -m eval.run_eval --judge configured` with an API key to measure a real model.
+
+## Project structure
+
+```
+.
+├── backend/
+│   ├── app/{api,core,db,pipelines,prompts,providers,repositories,schemas,services,utils,workers,tests}
+│   ├── eval/                 # dataset, proxy judge, Spearman report
+│   ├── requirements{,-dev,-ml}.txt
+│   └── Dockerfile
+├── frontend/                 # React + Vite SPA (Vitest, ESLint, Prettier, nginx image)
+├── docs/{architecture,auth,operations,decisions}.md, screenshots/
+├── docker-compose.yml        # mongo, redis, backend, worker, frontend
+├── DEPLOYMENT.md             # provider-agnostic readiness notes
+└── Makefile
+```
+
+## Roadmap
+
+- Streaming progress (SSE) instead of polling; refresh tokens.
+- Real-LLM eval runs tracked over time; larger rated dataset.
+- Image/audio/video pipelines (interfaces already stubbed).
+- Per-workspace brand voice profiles and A/B result import.
+
 
 ---
 

@@ -1,88 +1,24 @@
-# NISF Deployment Guide
+# Deployment readiness notes
 
-## Recommended Stack
+Provider-agnostic. NISF ships container images and a local `docker-compose.yml`; choosing a host and deploying is up to you.
 
-- Frontend: Vercel or Netlify
-- Backend: Render, Railway, Fly.io, AWS, Azure, or GCP
-- MongoDB: MongoDB Atlas
-- Redis: Upstash, Redis Cloud, or another managed Redis
+## Components
 
-## Environment Variables
+MongoDB 7 · Redis 7 · API (`backend/Dockerfile`, port 8000, `HEALTHCHECK /health/live`) · Celery worker (same image,
+`celery -A app.workers.celery_app.celery_app worker`) · SPA behind nginx (`frontend/Dockerfile`, proxies `/api` to `BACKEND_URL`).
 
-Backend:
+## Production checklist
 
-- `APP_ENV`
-- `DEBUG`
-- `MONGODB_URL`
-- `MONGODB_DB_NAME`
-- `REDIS_URL`
-- `CELERY_BROKER_URL`
-- `CELERY_RESULT_BACKEND`
-- `LLM_PROVIDER`
-- `GROQ_API_KEY`
-- `GROQ_MODEL`
-- `ALLOW_LLM_FALLBACK`
-- `GROQ_TIMEOUT_SECONDS`
-- `GROQ_MAX_RETRIES`
-- `ALLOWED_ORIGINS`
-- `MAX_REQUEST_BYTES`
+- `APP_ENV=production`, `DEBUG=false`, `AUTH_ENABLED=true`, a random `JWT_SECRET_KEY` (≥ 32 chars; `openssl rand -hex 32`).
+- Serve the SPA and API from the **same site** over HTTPS (cookies are `Secure` + `SameSite=Lax`); set `ALLOWED_ORIGINS` to explicit origins.
+- Set `TRUSTED_PROXIES` to your load balancer/ingress ranges so rate limiting sees real client IPs.
+- Run at least one worker; `JOB_EXECUTION_MODE=celery` (the API returns 503 if the broker is down).
+- Choose an LLM provider key (`LLM_PROVIDER` + key) to enable the LLM judge and critic; otherwise heuristics are used and labelled.
+- Optional: build with `--build-arg WITH_ML=true` for transformer sentiment/emotion.
+- Probe `/health/ready` (readiness) and `/health/live` (liveness).
+- Back up MongoDB (`mongodump` or managed backups); jobs expire via TTL after `JOB_RETENTION_DAYS`.
+- Rotate secrets by redeploying with new values; never put secrets in `VITE_*` variables.
 
-Frontend:
+## Smoke test
 
-- `VITE_API_BASE_URL`
-
-## Deploy Order
-
-1. Deploy MongoDB.
-2. Deploy Redis.
-3. Deploy backend.
-4. Deploy frontend.
-
-## Local Run
-
-Backend:
-
-```powershell
-cd backend
-.\venv\Scripts\Activate.ps1
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-
-Frontend:
-
-```powershell
-cd frontend/FRONTEND1/FRONTEND/FRONTEND/frontend
-npm install
-npm run dev -- --port 5173
-```
-
-## Smoke Tests After Deploy
-
-- `GET /health`
-- `GET /api/v1/health`
-- `POST /api/v1/generate/text`
-- `POST /api/v1/score`
-- `POST /api/v1/optimize`
-- `GET /api/v1/jobs/{job_id}/status`
-- `GET /api/v1/jobs/{job_id}/result`
-- `GET /api/v1/history`
-- `GET /api/v1/templates`
-- `POST /api/v1/feedback`
-
-## Secret Rotation
-
-- Rotate `GROQ_API_KEY` in your provider dashboard and deployment platform.
-- Redeploy backend after secret changes.
-- Never expose backend secrets in frontend environment variables.
-
-## Backup and Restore
-
-- Prefer MongoDB Atlas backups in production.
-- For self-managed MongoDB, schedule `mongodump`.
-- Test `mongorestore` regularly in a non-production environment.
-
-## Rollback Plan
-
-- Keep the previous backend image/build available.
-- Revert frontend deployment to the previous successful build.
-- Restore MongoDB from the latest clean backup only when data corruption is confirmed.
+`/health/ready` → register → `POST /api/v1/optimize` (expect `202`) → poll `/jobs/{id}/status` → `/jobs/{id}/result`.

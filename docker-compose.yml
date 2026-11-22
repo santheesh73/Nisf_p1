@@ -1,51 +1,113 @@
+# Local development stack: MongoDB, Redis, API, Celery worker, SPA (nginx).
+#   cp .env.example .env     # optional: only needed to add API keys / override defaults
+#   docker compose up --build
+# Works out of the box with the deterministic local LLM provider and no API keys.
+
+x-backend-env: &backend-env
+  APP_ENV: ${APP_ENV:-local}
+  DEBUG: ${DEBUG:-false}
+  MONGODB_URL: mongodb://mongodb:27017
+  MONGODB_DB_NAME: ${MONGODB_DB_NAME:-nisf}
+  REDIS_URL: redis://redis:6379/0
+  CELERY_BROKER_URL: redis://redis:6379/1
+  CELERY_RESULT_BACKEND: redis://redis:6379/2
+  JOB_EXECUTION_MODE: celery
+  LLM_PROVIDER: ${LLM_PROVIDER:-local}
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  HUGGINGFACE_API_KEY: ${HUGGINGFACE_API_KEY:-}
+  JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
+  ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+  TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.16.0.0/12}
+  ENABLE_TRANSFORMERS: ${ENABLE_TRANSFORMERS:-false}
+
 services:
   mongodb:
     image: mongo:7
-    container_name: nisf-mongodb
+    restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     volumes:
       - nisf_mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval \"db.adminCommand('ping').ok\" | grep -q 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
   redis:
     image: redis:7
-    container_name: nisf-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - nisf_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
 
   backend:
     build:
       context: ./backend
-    container_name: nisf-backend
+      args:
+        WITH_ML: ${WITH_ML:-false}
+    image: nisf-backend:local
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment: *backend-env
     depends_on:
-      - mongodb
-      - redis
-    environment:
-      APP_ENV: local
-      DEBUG: "true"
-      MONGODB_URL: mongodb://mongodb:27017
-      MONGODB_DB_NAME: nisf
-      REDIS_URL: redis://redis:6379/0
-      CELERY_BROKER_URL: redis://redis:6379/1
-      CELERY_RESULT_BACKEND: redis://redis:6379/2
-      ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
-      LLM_PROVIDER: ${LLM_PROVIDER:-local}
-      GROQ_API_KEY: ${GROQ_API_KEY:-}
-      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
-      LOCAL_MODEL: nisf-deterministic-local
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
+    # The Dockerfile HEALTHCHECK probes /health/live; compose waits on it below.
+
+  worker:
+    image: nisf-backend:local
+    restart: unless-stopped
+    command: ["celery", "-A", "app.workers.celery_app.celery_app", "worker", "--loglevel=INFO", "--concurrency=2"]
+    env_file:
+      - path: .env
+        required: false
+    environment: *backend-env
+    depends_on:
+      backend:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.workers.celery_app.celery_app inspect ping -d celery@$$HOSTNAME -t 5 | grep -q pong"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 
   frontend:
     build:
-      context: ./frontend/FRONTEND1/FRONTEND/FRONTEND/frontend
-    container_name: nisf-frontend
-    depends_on:
-      - backend
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    image: nisf-frontend:local
+    restart: unless-stopped
     environment:
-      VITE_API_BASE_URL: http://127.0.0.1:8000
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
     ports:
-      - "5173:80"
+      - "127.0.0.1:5173:80"
 
 volumes:
   nisf_mongodb_data:
+  nisf_redis_data:
