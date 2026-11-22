@@ -155,5 +155,7 @@ def test_stuffing_penalty_signals():
 
 
 def test_stuffing_never_lowers_the_safety_dimension():
+    from app.utils.text_quality import quality_penalty
+
     safety = ScoringService(use_judge=False).score_text(STUFFED).safety
-    assert safety == 100
+    assert safety == max(0.0, 100 - quality_penalty(STUFFED))  # only the quality gate applies, not stuffing
