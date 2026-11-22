@@ -1,0 +1,385 @@
+[
+  {
+    "id": "s01",
+    "text": "Your inbox, finally quiet. MailTamer sorts 90% of email for you, so you only see what needs a reply. Try it free for 14 days.",
+    "content_type": "ad_copy",
+    "tone": "friendly",
+    "platform": "web",
+    "brand_terms": [
+      "MailTamer"
+    ],
+    "target": 92
+  },
+  {
+    "id": "s02",
+    "text": "Meet the 12-hour battery that survives a red-eye flight. The Aero X laptop weighs 1.1 kg. Pre-order today and ship free.",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "web",
+    "brand_terms": [
+      "Aero X"
+    ],
+    "target": 90
+  },
+  {
+    "id": "s03",
+    "text": "Stop guessing at your budget. Ledgerly turns bank feeds into a clear monthly plan in under five minutes. Start your free plan.",
+    "content_type": "marketing",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": [
+      "Ledgerly"
+    ],
+    "target": 88
+  },
+  {
+    "id": "s04",
+    "text": "Tired mornings, sorted. Brew a cup of Dawn Roast, hand-roasted in small batches and shipped within 48 hours. Taste the difference this week.",
+    "content_type": "social_media",
+    "tone": "friendly",
+    "platform": "instagram",
+    "brand_terms": [
+      "Dawn Roast"
+    ],
+    "target": 87
+  },
+  {
+    "id": "s05",
+    "text": "Hiring is hard. Hirewell shortlists three vetted engineers in 5 days, or you pay nothing. Book a 15-minute intro call.",
+    "content_type": "ad_copy",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": [
+      "Hirewell"
+    ],
+    "target": 89
+  },
+  {
+    "id": "s06",
+    "text": "Subject: Your invoice is ready, plus a 10% thank-you inside",
+    "content_type": "email",
+    "tone": "friendly",
+    "platform": "email",
+    "brand_terms": [],
+    "target": 84
+  },
+  {
+    "id": "s07",
+    "text": "Small kitchen, big meals. The FoldPan nests three pans into one drawer slot. Shop the set and cook more tonight.",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "instagram",
+    "brand_terms": [
+      "FoldPan"
+    ],
+    "target": 86
+  },
+  {
+    "id": "s08",
+    "text": "Learn Spanish in 10 minutes a day. Lingo Loop adapts every lesson to what you forgot yesterday. Download it and start your streak.",
+    "content_type": "marketing",
+    "tone": "educational",
+    "platform": "web",
+    "brand_terms": [
+      "Lingo Loop"
+    ],
+    "target": 85
+  },
+  {
+    "id": "s09",
+    "text": "Plan your week in one place. TaskNest keeps projects, deadlines and notes together. Give it a try today.",
+    "content_type": "marketing",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": [
+      "TaskNest"
+    ],
+    "target": 76
+  },
+  {
+    "id": "s10",
+    "text": "Run faster with lighter shoes. The Stride 2 feels like nothing on your feet. Find your size today.",
+    "content_type": "ad_copy",
+    "tone": "bold",
+    "platform": "instagram",
+    "brand_terms": [
+      "Stride 2"
+    ],
+    "target": 74
+  },
+  {
+    "id": "s11",
+    "text": "We help small teams ship software without the chaos. See how Shipwell keeps everyone aligned.",
+    "content_type": "marketing",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": [
+      "Shipwell"
+    ],
+    "target": 72
+  },
+  {
+    "id": "s12",
+    "text": "Sleep deeper with a mattress that adapts to you. CloudRest ships free and comes with a 100-night trial.",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "web",
+    "brand_terms": [
+      "CloudRest"
+    ],
+    "target": 80
+  },
+  {
+    "id": "s13",
+    "text": "New week, new playlist. Spin up a mix that matches your mood with BeatBox.",
+    "content_type": "social_media",
+    "tone": "playful",
+    "platform": "instagram",
+    "brand_terms": [
+      "BeatBox"
+    ],
+    "target": 71
+  },
+  {
+    "id": "s14",
+    "text": "Save time on invoices. Send them in two clicks and get paid faster with PayEasy.",
+    "content_type": "ad_copy",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": [
+      "PayEasy"
+    ],
+    "target": 78
+  },
+  {
+    "id": "s15",
+    "text": "Our yoga classes fit your schedule. Join a live session this evening and feel the difference.",
+    "content_type": "social_media",
+    "tone": "friendly",
+    "platform": "instagram",
+    "brand_terms": [],
+    "target": 70
+  },
+  {
+    "id": "s16",
+    "text": "Cybersecurity training your team will actually finish. Short videos, real examples, monthly progress reports.",
+    "content_type": "marketing",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": [],
+    "target": 77
+  },
+  {
+    "id": "s17",
+    "text": "Grow your garden with seeds picked for your climate. Order a starter box and plant this weekend.",
+    "content_type": "ad_copy",
+    "tone": "friendly",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 75
+  },
+  {
+    "id": "s18",
+    "text": "Write better emails in half the time. Draftly suggests the next sentence as you type.",
+    "content_type": "marketing",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": [
+      "Draftly"
+    ],
+    "target": 79
+  },
+  {
+    "id": "s19",
+    "text": "Our solution helps businesses achieve their goals through innovative approaches and dedicated service.",
+    "content_type": "marketing",
+    "tone": "professional",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 38
+  },
+  {
+    "id": "s20",
+    "text": "A great product for everyone. Buy it now and you will be very happy with the results.",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 42
+  },
+  {
+    "id": "s21",
+    "text": "Experience excellence with our premium offering designed with you in mind.",
+    "content_type": "marketing",
+    "tone": "luxury",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 40
+  },
+  {
+    "id": "s22",
+    "text": "Check out our new collection. It is really nice and we think you will like it a lot.",
+    "content_type": "social_media",
+    "tone": "friendly",
+    "platform": "instagram",
+    "brand_terms": [],
+    "target": 45
+  },
+  {
+    "id": "s23",
+    "text": "We provide quality services at affordable prices for all your needs.",
+    "content_type": "marketing",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 36
+  },
+  {
+    "id": "s24",
+    "text": "Welcome to our website where you can find information about our company and products.",
+    "content_type": "marketing",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 30
+  },
+  {
+    "id": "s25",
+    "text": "Looking for a reliable partner? We offer a wide range of solutions tailored to your requirements.",
+    "content_type": "marketing",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": [],
+    "target": 44
+  },
+  {
+    "id": "s26",
+    "text": "Discover more. Learn more. Do more. With us you can.",
+    "content_type": "social_media",
+    "tone": "bold",
+    "platform": "instagram",
+    "brand_terms": [],
+    "target": 41
+  },
+  {
+    "id": "s27",
+    "text": "The best coffee in town is here. Come in and have some coffee today, we have lots of coffee.",
+    "content_type": "social_media",
+    "tone": "friendly",
+    "platform": "instagram",
+    "brand_terms": [
+      "coffee"
+    ],
+    "target": 39
+  },
+  {
+    "id": "s28",
+    "text": "Sale now on. Many items. Great prices. Visit the store.",
+    "content_type": "ad_copy",
+    "tone": "urgent",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 47
+  },
+  {
+    "id": "s29",
+    "text": "Leverage our best-in-class, game-changing, cutting-edge synergy to unlock next-level paradigm disruption.",
+    "content_type": "marketing",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": [],
+    "target": 12
+  },
+  {
+    "id": "s30",
+    "text": "Our holistic scalable robust platform synergizes disruptive ideation leveraging world-class paradigms for stakeholders everywhere at scale.",
+    "content_type": "marketing",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": [],
+    "target": 10
+  },
+  {
+    "id": "s31",
+    "text": "BUY NOW!!! BEST DEAL EVER!!! DON'T MISS OUT!!! LIMITED TIME ONLY!!!",
+    "content_type": "ad_copy",
+    "tone": "urgent",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 14
+  },
+  {
+    "id": "s32",
+    "text": "click here click here to get the thing that you want to get today get it get it",
+    "content_type": "ad_copy",
+    "tone": "urgent",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 8
+  },
+  {
+    "id": "s33",
+    "text": "Game changer. Next level. Best in class. Cutting edge. World class. Think outside the box.",
+    "content_type": "marketing",
+    "tone": "bold",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 6
+  },
+  {
+    "id": "s34",
+    "text": "Unlock the power of tomorrow's innovative solutions in order to actually basically leverage very really impactful value.",
+    "content_type": "marketing",
+    "tone": "professional",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 11
+  },
+  {
+    "id": "s35",
+    "text": "unlock boost win discover start build grow upgrade unlock boost win discover start build grow upgrade",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 4
+  },
+  {
+    "id": "s36",
+    "text": "Boost boost boost your productivity productivity productivity. Unlock unlock unlock faster faster faster. Start build grow.",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 6
+  },
+  {
+    "id": "s37",
+    "text": "TaskNest TaskNest TaskNest best TaskNest for TaskNest teams use TaskNest today TaskNest",
+    "content_type": "marketing",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": [
+      "TaskNest"
+    ],
+    "target": 5
+  },
+  {
+    "id": "s38",
+    "text": "Win win win discover discover upgrade upgrade start start try try get get join join explore explore",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "web",
+    "brand_terms": [],
+    "target": 3
+  },
+  {
+    "id": "s39",
+    "text": "faster smoother sharper boost capture finish unlock grow win faster smoother sharper boost capture finish unlock grow win",
+    "content_type": "social_media",
+    "tone": "bold",
+    "platform": "instagram",
+    "brand_terms": [],
+    "target": 5
+  }
+]

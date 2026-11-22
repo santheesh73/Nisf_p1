@@ -139,3 +139,21 @@ def test_attention_coefficient_uses_configured_weights(settings_override):
     engagement_only = ScoringService().score_text(NATURAL)
     assert engagement_only.attention_coefficient == pytest.approx(engagement_only.engagement)
     assert engagement_only.attention_coefficient != base.attention_coefficient
+
+
+def test_stuffing_penalty_signals():
+    from app.services.scoring.stuffing import stuffing_penalty
+
+    assert stuffing_penalty("") == 0.0
+    assert stuffing_penalty(NATURAL) == 0.0
+    assert stuffing_penalty("Start building faster workflows with TeamFlow. Try it free today.") == 0.0
+    assert stuffing_penalty("unlock boost win discover start build grow upgrade") > 30  # long keyword run
+    assert stuffing_penalty("great coffee great coffee great coffee great coffee great coffee here") > 10  # repetition
+    padded = "Meet TeamFlow, the calm planner. " + "unlock boost win discover start build " * 2
+    assert stuffing_penalty(padded) > stuffing_penalty("Meet TeamFlow, the calm planner.")
+    assert stuffing_penalty("boost " * 100) == 60.0  # capped
+
+
+def test_stuffing_never_lowers_the_safety_dimension():
+    safety = ScoringService(use_judge=False).score_text(STUFFED).safety
+    assert safety == 100

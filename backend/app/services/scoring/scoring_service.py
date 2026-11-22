@@ -13,6 +13,7 @@ from app.services.scoring.llm_judge_scorer import JudgeResult, LLMJudgeScorer
 from app.services.scoring.originality_scorer import OriginalityScorer
 from app.services.scoring.readability_scorer import ReadabilityScorer
 from app.services.scoring.safety_scorer import SafetyScorer
+from app.services.scoring.stuffing import stuffing_penalty
 from app.utils.text_quality import quality_penalty
 from app.utils.text_utils import clamp
 
@@ -66,6 +67,7 @@ class ScoringService:
             judged = self.judge.judge(text, content_type, tone, platform, brand_terms)
 
         weight = get_settings().judge_blend_weight
+        stuffing = stuffing_penalty(text, brand_terms)
         penalty = quality_penalty(
             text, brand_terms=brand_terms, content_type=content_type, tone=tone, platform=platform
         )
@@ -75,7 +77,8 @@ class ScoringService:
             base = heuristic[name]
             judgement = judged.dimensions[name] if judged else None
             blended = clamp(weight * judgement.score + (1 - weight) * base) if judgement else base
-            final = clamp(blended - penalty) if penalty else blended
+            # Stuffing says nothing about whether the copy is unsafe, so safety is exempt from it.
+            final = clamp(blended - penalty - (0.0 if name == "safety" else stuffing))
             dimensions[name] = final
             details[name] = DimensionDetail(
                 score=final,
