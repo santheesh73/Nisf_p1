@@ -1,0 +1,4942 @@
+{
+ "local_provider": [
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "clear",
+   "variants": [
+    "AI analytics platform helps you do more with less effort. Discover the smarter way today.",
+    "Use AI analytics platform for small teams in a simple, reliable way. Discover the smarter way today.",
+    "Explore AI analytics platform for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "AI analytics platform keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Meet AI analytics platform, a smoother way to get through a full day. Discover the smarter way today.",
+    "AI analytics platform makes small teams feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try AI analytics platform when you want small teams without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with AI analytics platform. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "AI analytics platform brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Discover AI analytics platform crafted for premium design, effortless productivity, and small teams. Experience it today.",
+    "Elevate each moment with AI analytics platform made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to AI analytics platform built for small teams. Upgrade now.",
+    "Get AI analytics platform today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, AI analytics platform helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "AI analytics platform makes small teams feel easier, quicker, and more natural. Tap to explore today.",
+    "Try AI analytics platform when you want small teams without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with AI analytics platform. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "AI analytics platform brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Discover AI analytics platform crafted for premium design, effortless productivity, and small teams. Experience it today.",
+    "Elevate each moment with AI analytics platform made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with AI analytics platform, designed for small teams. Tap to explore today.",
+    "Choose AI analytics platform for faster days, sharper moments, and small teams. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to AI analytics platform. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to AI analytics platform built for small teams. Upgrade now.",
+    "Get AI analytics platform today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, AI analytics platform helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with AI analytics platform built for small teams. Tap to explore today.",
+    "Step up to AI analytics platform and move through the day with small teams. Tap to explore today.",
+    "Own every moment with AI analytics platform that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "AI analytics platform makes small teams feel easier, quicker, and more natural. Tap to explore today.",
+    "Try AI analytics platform when you want small teams without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with AI analytics platform. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "AI analytics platform brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Discover AI analytics platform crafted for premium design, effortless productivity, and small teams. Experience it today.",
+    "Elevate each moment with AI analytics platform made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to AI analytics platform built for small teams. Upgrade now.",
+    "Get AI analytics platform today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, AI analytics platform helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet AI analytics platform, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. AI analytics platform makes small teams feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try AI analytics platform when you want small teams without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with AI analytics platform. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. AI analytics platform brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover AI analytics platform crafted for premium design, effortless productivity, and small teams. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with AI analytics platform made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. AI analytics platform brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on AI analytics platform for small teams without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore AI analytics platform for reliable performance, practical productivity, and small teams. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with AI analytics platform and small teams. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to AI analytics platform built for small teams. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get AI analytics platform today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, AI analytics platform helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "clear",
+   "variants": [
+    "Smartphone helps you do more with less effort. Discover the smarter way today.",
+    "Use Smartphone for small teams in a simple, reliable way. Discover the smarter way today.",
+    "Explore Smartphone for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "Smartphone keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Meet Smartphone, a smoother way to get through a full day. Discover the smarter way today.",
+    "Smartphone makes small teams feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try Smartphone when you want AI analytics platform and small teams without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "Smartphone brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and AI analytics platform and small teams. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to Smartphone built for small teams. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Smartphone makes small teams feel easier, quicker, and more natural. Tap to explore today.",
+    "Try Smartphone when you want AI analytics platform and small teams without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Smartphone brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and AI analytics platform and small teams. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with Smartphone, designed for small teams. Tap to explore today.",
+    "Choose Smartphone for faster days, sharper moments, and AI analytics platform and small teams. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to Smartphone built for small teams. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with Smartphone built for small teams. Tap to explore today.",
+    "Step up to Smartphone and move through the day with AI analytics platform and small teams. Tap to explore today.",
+    "Own every moment with Smartphone that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Smartphone makes small teams feel easier, quicker, and more natural. Tap to explore today.",
+    "Try Smartphone when you want AI analytics platform and small teams without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Smartphone brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and AI analytics platform and small teams. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to Smartphone built for small teams. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet Smartphone, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Smartphone makes small teams feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try Smartphone when you want AI analytics platform and small teams without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with Smartphone. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. Smartphone brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover Smartphone crafted for premium design, effortless productivity, and AI analytics platform and small teams. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Smartphone brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on Smartphone for small teams without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore Smartphone for reliable performance, practical productivity, and AI analytics platform and small teams. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with Smartphone and AI analytics platform. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to Smartphone built for small teams. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "clear",
+   "variants": [
+    "NISF, and analytics helps you do more with less effort. Discover the smarter way today.",
+    "Use NISF, and analytics for small teams in a simple, reliable way. Discover the smarter way today.",
+    "Explore NISF, and analytics for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "NISF, and analytics keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Meet NISF, and analytics, a smoother way to get through a full day. Discover the smarter way today.",
+    "NISF, and analytics makes small teams feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try NISF, and analytics when you want AI analytics platform and small teams without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "NISF, and analytics brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and AI analytics platform and small teams. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for small teams. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "NISF, and analytics makes small teams feel easier, quicker, and more natural. Tap to explore today.",
+    "Try NISF, and analytics when you want AI analytics platform and small teams without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "NISF, and analytics brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and AI analytics platform and small teams. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with NISF, and analytics, designed for small teams. Tap to explore today.",
+    "Choose NISF, and analytics for faster days, sharper moments, and AI analytics platform and small teams. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for small teams. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with NISF, and analytics built for small teams. Tap to explore today.",
+    "Step up to NISF, and analytics and move through the day with AI analytics platform and small teams. Tap to explore today.",
+    "Own every moment with NISF, and analytics that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "NISF, and analytics makes small teams feel easier, quicker, and more natural. Tap to explore today.",
+    "Try NISF, and analytics when you want AI analytics platform and small teams without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "NISF, and analytics brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and AI analytics platform and small teams. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for small teams. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet NISF, and analytics, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. NISF, and analytics makes small teams feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try NISF, and analytics when you want AI analytics platform and small teams without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. NISF, and analytics brings small teams together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover NISF, and analytics crafted for premium design, effortless productivity, and AI analytics platform and small teams. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. NISF, and analytics brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on NISF, and analytics for small teams without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore NISF, and analytics for reliable performance, practical productivity, and AI analytics platform and small teams. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with NISF, and analytics and AI analytics platform. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Launch our AI analytics platform for small teams.",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to NISF, and analytics built for small teams. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "clear",
+   "variants": [
+    "Smartphone helps you do more with less effort. Discover the smarter way today.",
+    "Use smartphone for great camera, battery, and busy professionals in a simple, reliable way. Discover the smarter way today.",
+    "Explore smartphone for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "Smartphone keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Meet smartphone, a smoother way to get through a full day. Discover the smarter way today.",
+    "smartphone makes great camera, battery, and busy professionals feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try smartphone when you want battery and busy professionals without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with smartphone. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "Smartphone brings great camera, battery, and busy professionals together in an elegant everyday upgrade. Experience it today.",
+    "Discover smartphone crafted for premium design, effortless productivity, and battery and busy professionals. Experience it today.",
+    "Elevate each moment with smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to smartphone built for great camera, battery, and busy professionals. Upgrade now.",
+    "Get smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "smartphone makes great camera, battery, and busy professionals feel easier, quicker, and more natural. Tap to explore today.",
+    "Try smartphone when you want battery and busy professionals without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Smartphone brings great camera, battery, and busy professionals together in an elegant everyday upgrade. Experience it today.",
+    "Discover smartphone crafted for premium design, effortless productivity, and battery and busy professionals. Experience it today.",
+    "Elevate each moment with smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with smartphone, designed for great camera, battery, and busy professionals. Tap to explore today.",
+    "Choose smartphone for faster days, sharper moments, and battery and busy professionals. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to smartphone built for great camera, battery, and busy professionals. Upgrade now.",
+    "Get smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with smartphone built for great camera, battery, and busy professionals. Tap to explore today.",
+    "Step up to smartphone and move through the day with battery and busy professionals. Tap to explore today.",
+    "Own every moment with smartphone that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "smartphone makes great camera, battery, and busy professionals feel easier, quicker, and more natural. Tap to explore today.",
+    "Try smartphone when you want battery and busy professionals without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Smartphone brings great camera, battery, and busy professionals together in an elegant everyday upgrade. Experience it today.",
+    "Discover smartphone crafted for premium design, effortless productivity, and battery and busy professionals. Experience it today.",
+    "Elevate each moment with smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to smartphone built for great camera, battery, and busy professionals. Upgrade now.",
+    "Get smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet smartphone, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. smartphone makes great camera, battery, and busy professionals feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try smartphone when you want battery and busy professionals without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with smartphone. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. Smartphone brings great camera, battery, and busy professionals together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover smartphone crafted for premium design, effortless productivity, and battery and busy professionals. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Smartphone brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on smartphone for great camera, battery, and busy professionals without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore smartphone for reliable performance, practical productivity, and battery and busy professionals. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with smartphone and Promote and busy professionals. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to smartphone built for great camera, battery, and busy professionals. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "clear",
+   "variants": [
+    "Smartphone helps you do more with less effort. Discover the smarter way today.",
+    "Use Smartphone for great camera, battery, and busy professionals in a simple, reliable way. Discover the smarter way today.",
+    "Explore Smartphone for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "Smartphone keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Meet Smartphone, a smoother way to get through a full day. Discover the smarter way today.",
+    "Smartphone makes great camera, battery, and busy professionals feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try Smartphone when you want battery and busy professionals without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "Smartphone brings great camera, battery, and busy professionals together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and battery and busy professionals. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to Smartphone built for great camera, battery, and busy professionals. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Smartphone makes great camera, battery, and busy professionals feel easier, quicker, and more natural. Tap to explore today.",
+    "Try Smartphone when you want battery and busy professionals without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Smartphone brings great camera, battery, and busy professionals together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and battery and busy professionals. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with Smartphone, designed for great camera, battery, and busy professionals. Tap to explore today.",
+    "Choose Smartphone for faster days, sharper moments, and battery and busy professionals. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to Smartphone built for great camera, battery, and busy professionals. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with Smartphone built for great camera, battery, and busy professionals. Tap to explore today.",
+    "Step up to Smartphone and move through the day with battery and busy professionals. Tap to explore today.",
+    "Own every moment with Smartphone that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Smartphone makes great camera, battery, and busy professionals feel easier, quicker, and more natural. Tap to explore today.",
+    "Try Smartphone when you want battery and busy professionals without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Smartphone brings great camera, battery, and busy professionals together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and battery and busy professionals. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to Smartphone built for great camera, battery, and busy professionals. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet Smartphone, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Smartphone makes great camera, battery, and busy professionals feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try Smartphone when you want battery and busy professionals without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with Smartphone. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. Smartphone brings great camera, battery, and busy professionals together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover Smartphone crafted for premium design, effortless productivity, and battery and busy professionals. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Smartphone brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on Smartphone for great camera, battery, and busy professionals without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore Smartphone for reliable performance, practical productivity, and battery and busy professionals. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with Smartphone and Promote and busy professionals. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to Smartphone built for great camera, battery, and busy professionals. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "clear",
+   "variants": [
+    "NISF, and analytics helps you do more with less effort. Discover the smarter way today.",
+    "Use NISF, and analytics for smartphone, great camera, and battery in a simple, reliable way. Discover the smarter way today.",
+    "Explore NISF, and analytics for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "NISF, and analytics keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Meet NISF, and analytics, a smoother way to get through a full day. Discover the smarter way today.",
+    "NISF, and analytics makes smartphone, great camera, and battery feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try NISF, and analytics when you want great camera, battery, and busy professionals without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "NISF, and analytics brings smartphone, great camera, and battery together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and great camera, battery, and busy professionals. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for smartphone, great camera, and battery. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "NISF, and analytics makes smartphone, great camera, and battery feel easier, quicker, and more natural. Tap to explore today.",
+    "Try NISF, and analytics when you want great camera, battery, and busy professionals without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "NISF, and analytics brings smartphone, great camera, and battery together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and great camera, battery, and busy professionals. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with NISF, and analytics, designed for smartphone, great camera, and battery. Tap to explore today.",
+    "Choose NISF, and analytics for faster days, sharper moments, and great camera, battery, and busy professionals. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for smartphone, great camera, and battery. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with NISF, and analytics built for smartphone, great camera, and battery. Tap to explore today.",
+    "Step up to NISF, and analytics and move through the day with great camera, battery, and busy professionals. Tap to explore today.",
+    "Own every moment with NISF, and analytics that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "NISF, and analytics makes smartphone, great camera, and battery feel easier, quicker, and more natural. Tap to explore today.",
+    "Try NISF, and analytics when you want great camera, battery, and busy professionals without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "NISF, and analytics brings smartphone, great camera, and battery together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and great camera, battery, and busy professionals. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for smartphone, great camera, and battery. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet NISF, and analytics, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. NISF, and analytics makes smartphone, great camera, and battery feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try NISF, and analytics when you want great camera, battery, and busy professionals without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. NISF, and analytics brings smartphone, great camera, and battery together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover NISF, and analytics crafted for premium design, effortless productivity, and great camera, battery, and busy professionals. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. NISF, and analytics brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on NISF, and analytics for smartphone, great camera, and battery without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore NISF, and analytics for reliable performance, practical productivity, and great camera, battery, and busy professionals. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with NISF, and analytics and Promote, battery, and busy professionals. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Promote a smartphone with great camera and battery for busy professionals",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to NISF, and analytics built for smartphone, great camera, and battery. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "clear",
+   "variants": [
+    "Eco - friendly water bottle helps you do more with less effort. Discover the smarter way today.",
+    "Use eco - friendly water bottle for hikers in a simple, reliable way. Discover the smarter way today.",
+    "Explore eco - friendly water bottle for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "Eco - friendly water bottle keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Meet eco - friendly water bottle, a smoother way to get through a full day. Discover the smarter way today.",
+    "eco - friendly water bottle makes hikers feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try eco - friendly water bottle when you want hikers without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with eco - friendly water bottle. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "Eco - friendly water bottle brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Discover eco - friendly water bottle crafted for premium design, effortless productivity, and hikers. Experience it today.",
+    "Elevate each moment with eco - friendly water bottle made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to eco - friendly water bottle built for hikers. Upgrade now.",
+    "Get eco - friendly water bottle today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, eco - friendly water bottle helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "eco - friendly water bottle makes hikers feel easier, quicker, and more natural. Tap to explore today.",
+    "Try eco - friendly water bottle when you want hikers without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with eco - friendly water bottle. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Eco - friendly water bottle brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Discover eco - friendly water bottle crafted for premium design, effortless productivity, and hikers. Experience it today.",
+    "Elevate each moment with eco - friendly water bottle made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with eco - friendly water bottle, designed for hikers. Tap to explore today.",
+    "Choose eco - friendly water bottle for faster days, sharper moments, and hikers. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to eco - friendly water bottle. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to eco - friendly water bottle built for hikers. Upgrade now.",
+    "Get eco - friendly water bottle today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, eco - friendly water bottle helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with eco - friendly water bottle built for hikers. Tap to explore today.",
+    "Step up to eco - friendly water bottle and move through the day with hikers. Tap to explore today.",
+    "Own every moment with eco - friendly water bottle that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "eco - friendly water bottle makes hikers feel easier, quicker, and more natural. Tap to explore today.",
+    "Try eco - friendly water bottle when you want hikers without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with eco - friendly water bottle. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Eco - friendly water bottle brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Discover eco - friendly water bottle crafted for premium design, effortless productivity, and hikers. Experience it today.",
+    "Elevate each moment with eco - friendly water bottle made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to eco - friendly water bottle built for hikers. Upgrade now.",
+    "Get eco - friendly water bottle today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, eco - friendly water bottle helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet eco - friendly water bottle, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. eco - friendly water bottle makes hikers feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try eco - friendly water bottle when you want hikers without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with eco - friendly water bottle. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. Eco - friendly water bottle brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover eco - friendly water bottle crafted for premium design, effortless productivity, and hikers. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with eco - friendly water bottle made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Eco - friendly water bottle brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on eco - friendly water bottle for hikers without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore eco - friendly water bottle for reliable performance, practical productivity, and hikers. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with eco - friendly water bottle and hikers. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to eco - friendly water bottle built for hikers. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get eco - friendly water bottle today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, eco - friendly water bottle helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "clear",
+   "variants": [
+    "Smartphone helps you do more with less effort. Discover the smarter way today.",
+    "Use Smartphone for hikers in a simple, reliable way. Discover the smarter way today.",
+    "Explore Smartphone for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "Smartphone keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Meet Smartphone, a smoother way to get through a full day. Discover the smarter way today.",
+    "Smartphone makes hikers feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try Smartphone when you want eco - friendly water bottle and hikers without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "Smartphone brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and eco - friendly water bottle and hikers. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to Smartphone built for hikers. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Smartphone makes hikers feel easier, quicker, and more natural. Tap to explore today.",
+    "Try Smartphone when you want eco - friendly water bottle and hikers without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Smartphone brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and eco - friendly water bottle and hikers. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with Smartphone, designed for hikers. Tap to explore today.",
+    "Choose Smartphone for faster days, sharper moments, and eco - friendly water bottle and hikers. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to Smartphone built for hikers. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with Smartphone built for hikers. Tap to explore today.",
+    "Step up to Smartphone and move through the day with eco - friendly water bottle and hikers. Tap to explore today.",
+    "Own every moment with Smartphone that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Smartphone makes hikers feel easier, quicker, and more natural. Tap to explore today.",
+    "Try Smartphone when you want eco - friendly water bottle and hikers without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Smartphone brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and eco - friendly water bottle and hikers. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to Smartphone built for hikers. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet Smartphone, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Smartphone makes hikers feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try Smartphone when you want eco - friendly water bottle and hikers without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with Smartphone. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. Smartphone brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover Smartphone crafted for premium design, effortless productivity, and eco - friendly water bottle and hikers. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Smartphone brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on Smartphone for hikers without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore Smartphone for reliable performance, practical productivity, and eco - friendly water bottle and hikers. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with Smartphone and eco - friendly water bottle. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to Smartphone built for hikers. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "clear",
+   "variants": [
+    "NISF, and analytics helps you do more with less effort. Discover the smarter way today.",
+    "Use NISF, and analytics for hikers in a simple, reliable way. Discover the smarter way today.",
+    "Explore NISF, and analytics for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "NISF, and analytics keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Meet NISF, and analytics, a smoother way to get through a full day. Discover the smarter way today.",
+    "NISF, and analytics makes hikers feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try NISF, and analytics when you want eco - friendly water bottle and hikers without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "NISF, and analytics brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and eco - friendly water bottle and hikers. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for hikers. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "NISF, and analytics makes hikers feel easier, quicker, and more natural. Tap to explore today.",
+    "Try NISF, and analytics when you want eco - friendly water bottle and hikers without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "NISF, and analytics brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and eco - friendly water bottle and hikers. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with NISF, and analytics, designed for hikers. Tap to explore today.",
+    "Choose NISF, and analytics for faster days, sharper moments, and eco - friendly water bottle and hikers. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for hikers. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with NISF, and analytics built for hikers. Tap to explore today.",
+    "Step up to NISF, and analytics and move through the day with eco - friendly water bottle and hikers. Tap to explore today.",
+    "Own every moment with NISF, and analytics that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "NISF, and analytics makes hikers feel easier, quicker, and more natural. Tap to explore today.",
+    "Try NISF, and analytics when you want eco - friendly water bottle and hikers without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "NISF, and analytics brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and eco - friendly water bottle and hikers. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for hikers. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet NISF, and analytics, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. NISF, and analytics makes hikers feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try NISF, and analytics when you want eco - friendly water bottle and hikers without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. NISF, and analytics brings hikers together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover NISF, and analytics crafted for premium design, effortless productivity, and eco - friendly water bottle and hikers. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. NISF, and analytics brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on NISF, and analytics for hikers without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore NISF, and analytics for reliable performance, practical productivity, and eco - friendly water bottle and hikers. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with NISF, and analytics and eco - friendly water bottle. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Campaign brief: eco-friendly water bottle for hikers",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to NISF, and analytics built for hikers. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "clear",
+   "variants": [
+    "Short helps you do more with less effort. Discover the smarter way today.",
+    "Use Short for Short in a simple, reliable way. Discover the smarter way today.",
+    "Explore Short for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "Short keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Meet Short, a smoother way to get through a full day. Discover the smarter way today.",
+    "Short makes Short feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try Short when you want Short without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with Short. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "Short brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Discover Short crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Elevate each moment with Short made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to Short built for Short. Upgrade now.",
+    "Get Short today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Short helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Short makes Short feel easier, quicker, and more natural. Tap to explore today.",
+    "Try Short when you want Short without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with Short. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Short brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Discover Short crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Elevate each moment with Short made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with Short, designed for Short. Tap to explore today.",
+    "Choose Short for faster days, sharper moments, and Short. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to Short. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to Short built for Short. Upgrade now.",
+    "Get Short today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Short helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with Short built for Short. Tap to explore today.",
+    "Step up to Short and move through the day with Short. Tap to explore today.",
+    "Own every moment with Short that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Short makes Short feel easier, quicker, and more natural. Tap to explore today.",
+    "Try Short when you want Short without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with Short. Tap to explore today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Short brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Discover Short crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Elevate each moment with Short made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to Short built for Short. Upgrade now.",
+    "Get Short today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Short helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet Short, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Short makes Short feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try Short when you want Short without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with Short. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. Short brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover Short crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with Short made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Short brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on Short for Short without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore Short for reliable performance, practical productivity.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with Short and Short. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": null,
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to Short built for Short. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get Short today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, Short helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "clear",
+   "variants": [
+    "Smartphone helps you do more with less effort. Discover the smarter way today.",
+    "Use Smartphone for Short in a simple, reliable way. Discover the smarter way today.",
+    "Explore Smartphone for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "Smartphone keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Meet Smartphone, a smoother way to get through a full day. Discover the smarter way today.",
+    "Smartphone makes Short feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try Smartphone when you want Short without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "Smartphone brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to Smartphone built for Short. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Smartphone makes Short feel easier, quicker, and more natural. Tap to explore today.",
+    "Try Smartphone when you want Short without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Smartphone brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with Smartphone, designed for Short. Tap to explore today.",
+    "Choose Smartphone for faster days, sharper moments, and Short. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to Smartphone built for Short. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with Smartphone built for Short. Tap to explore today.",
+    "Step up to Smartphone and move through the day with Short. Tap to explore today.",
+    "Own every moment with Smartphone that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Smartphone makes Short feel easier, quicker, and more natural. Tap to explore today.",
+    "Try Smartphone when you want Short without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with Smartphone. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "Smartphone brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Discover Smartphone crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to Smartphone built for Short. Upgrade now.",
+    "Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet Smartphone, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Smartphone makes Short feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try Smartphone when you want Short without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with Smartphone. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. Smartphone brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover Smartphone crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with Smartphone made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Smartphone brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on Smartphone for Short without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore Smartphone for reliable performance, practical productivity, and Short. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with Smartphone and Short. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": [
+    "Smartphone"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to Smartphone built for Short. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get Smartphone today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, Smartphone helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "clear",
+   "variants": [
+    "NISF, and analytics helps you do more with less effort. Discover the smarter way today.",
+    "Use NISF, and analytics for Short in a simple, reliable way. Discover the smarter way today.",
+    "Explore NISF, and analytics for smoother work, sharper moments, and easier everyday use. Discover the smarter way today.",
+    "NISF, and analytics keeps daily tasks simple, fast, and easy to manage. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Meet NISF, and analytics, a smoother way to get through a full day. Discover the smarter way today.",
+    "NISF, and analytics makes Short feel easier, quicker, and more natural. Discover the smarter way today.",
+    "Try NISF, and analytics when you want Short without the extra effort. Discover the smarter way today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Discover the smarter way today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Experience intelligent performance with a refined edge. Experience it today.",
+    "NISF, and analytics brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "marketing",
+   "platform": "web",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Do not wait for a smoother day. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for Short. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "NISF, and analytics makes Short feel easier, quicker, and more natural. Tap to explore today.",
+    "Try NISF, and analytics when you want Short without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "NISF, and analytics brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "persuasive",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Upgrade the way you work, create, and stay connected with NISF, and analytics, designed for Short. Tap to explore today.",
+    "Choose NISF, and analytics for faster days, sharper moments, and Short. Tap to explore today.",
+    "Move through work, content, and everyday tasks with more speed and control thanks to NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "ad_copy",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for Short. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "bold",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "Power every scroll, shot, and task with NISF, and analytics built for Short. Tap to explore today.",
+    "Step up to NISF, and analytics and move through the day with Short. Tap to explore today.",
+    "Own every moment with NISF, and analytics that keeps pace with ambition. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Your day moves fast. Your phone should too. Tap to explore today.",
+    "NISF, and analytics makes Short feel easier, quicker, and more natural. Tap to explore today.",
+    "Try NISF, and analytics when you want Short without the extra effort. Tap to explore today.",
+    "Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. Tap to explore today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Your day moves fast. Your phone should too. Experience it today.",
+    "NISF, and analytics brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Discover NISF, and analytics crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "social_media",
+   "platform": "instagram",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Your day moves fast. Your phone should too. Upgrade now.",
+    "Upgrade now to NISF, and analytics built for Short. Upgrade now.",
+    "Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "friendly",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Meet NISF, and analytics, a smoother way to get through a full day. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. NISF, and analytics makes Short feel easier, quicker, and more natural. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Try NISF, and analytics when you want Short without the extra effort. See how it can work for your team.",
+    "Subject: A smarter upgrade for your day. Bring more ease to work, photos, browsing, and everything between with NISF, and analytics. See how it can work for your team."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "luxury",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Experience intelligent performance with a refined edge. Experience it today.",
+    "Subject: A smarter upgrade for your day. NISF, and analytics brings Short together in an elegant everyday upgrade. Experience it today.",
+    "Subject: A smarter upgrade for your day. Discover NISF, and analytics crafted for premium design, effortless productivity, and Short. Experience it today.",
+    "Subject: A smarter upgrade for your day. Elevate each moment with NISF, and analytics made for modern ambition. Experience it today."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "professional",
+   "variants": [
+    "Subject: A smarter upgrade for your day. NISF, and analytics brings a more dependable way to handle busy days. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Count on NISF, and analytics for Short without adding friction to the day. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Explore NISF, and analytics for reliable performance, practical productivity, and Short. Explore the upgrade.",
+    "Subject: A smarter upgrade for your day. Bring more control and consistency to every day with NISF, and analytics and Short. Explore the upgrade."
+   ]
+  },
+  {
+   "brand": [
+    "NISF",
+    "analytics"
+   ],
+   "ct": "email",
+   "platform": "linkedin",
+   "source": "Short",
+   "tone": "urgent",
+   "variants": [
+    "Subject: A smarter upgrade for your day. Do not wait for a smoother day. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Upgrade now to NISF, and analytics built for Short. Upgrade now.",
+    "Subject: A smarter upgrade for your day. Get NISF, and analytics today and move faster through work, creation, and connection. Upgrade now.",
+    "Subject: A smarter upgrade for your day. When every minute counts, NISF, and analytics helps you stay ready. Upgrade now."
+   ]
+  }
+ ],
+ "text_quality": [
+  {
+   "brand_only": [
+    {
+     "brand": null,
+     "has_product_or_service": true
+    },
+    {
+     "brand": [
+      "Smartphone"
+     ],
+     "has_product_or_service": true
+    },
+    {
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "has_product_or_service": true
+    }
+   ],
+   "ctx": [
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 45.0,
+     "polish": "Introducing our new smartphone."
+    },
+    {
+     "bonus": 10.0,
+     "brand": null,
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 69.0,
+     "polish": "Introducing our new smartphone."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 45.0,
+     "polish": "Introducing our new smartphone."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 45.0,
+     "polish": "Introducing our new smartphone."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 45.0,
+     "polish": "Introducing our new smartphone."
+    },
+    {
+     "bonus": 10.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 69.0,
+     "polish": "From work mode to weekend shots, move faster with our smartphone built for sharp photos, smooth scrolling, and effortless everyday productivity. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 45.0,
+     "polish": "From work mode to weekend shots, move faster with our smartphone built for sharp photos, smooth scrolling, and effortless everyday productivity. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 45.0,
+     "polish": "Introducing our new smartphone."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 57.0,
+     "polish": "Introducing our new smartphone."
+    },
+    {
+     "bonus": 10.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 81.0,
+     "polish": "Introducing our new smartphone."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 57.0,
+     "polish": "Introducing our new smartphone."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 57.0,
+     "polish": "Introducing our new smartphone."
+    }
+   ],
+   "simple": {
+    "awkward_phrase_hits": 0,
+    "clean_final_copy": "Introducing our new smartphone.",
+    "has_awkward_phrases": false,
+    "has_broken_sentence_structure": false,
+    "has_concrete_benefit": false,
+    "has_internal_notes": true,
+    "has_placeholder_text": false,
+    "has_repeated_phrases": false,
+    "has_unclear_cta": false,
+    "repeated_phrase_count": 0
+   },
+   "text": "Introducing our new smartphone. Refined focus: improve engagement. [critic note: shorten] Tap to explore today!"
+  },
+  {
+   "brand_only": [
+    {
+     "brand": null,
+     "has_product_or_service": true
+    },
+    {
+     "brand": [
+      "Smartphone"
+     ],
+     "has_product_or_service": true
+    },
+    {
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "has_product_or_service": true
+    }
+   ],
+   "ctx": [
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    },
+    {
+     "bonus": 36.5,
+     "brand": null,
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    },
+    {
+     "bonus": 36.5,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos, finish tasks faster, and enjoy a smoother mobile experience with our smartphone built for everyday momentum. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 12.0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    },
+    {
+     "bonus": 36.5,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 12.0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 12.0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 12.0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+    }
+   ],
+   "simple": {
+    "awkward_phrase_hits": 0,
+    "clean_final_copy": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today.",
+    "has_awkward_phrases": false,
+    "has_broken_sentence_structure": false,
+    "has_concrete_benefit": true,
+    "has_internal_notes": false,
+    "has_placeholder_text": false,
+    "has_repeated_phrases": false,
+    "has_unclear_cta": false,
+    "repeated_phrase_count": 0
+   },
+   "text": "Your day moves fast. Your phone should too. Capture sharper photos and multitask smoothly with Smartphone. Tap to explore today."
+  },
+  {
+   "brand_only": [
+    {
+     "brand": null,
+     "has_product_or_service": false
+    },
+    {
+     "brand": [
+      "Smartphone"
+     ],
+     "has_product_or_service": false
+    },
+    {
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "has_product_or_service": false
+    }
+   ],
+   "ctx": [
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 60.0,
+     "polish": "placeholder text here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 100,
+     "polish": "placeholder text here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 78.0,
+     "polish": "placeholder text here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 60.0,
+     "polish": "placeholder text here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 66.0,
+     "polish": "placeholder text here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 100,
+     "polish": "Upgrade every scroll, shot, and task with our smartphone built for sharper photos, smoother days, and faster productivity. Tap to discover your smarter mobile experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 84.0,
+     "polish": "Upgrade every scroll, shot, and task with our smartphone built for sharper photos, smoother days, and faster productivity. Tap to discover your smarter mobile experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 66.0,
+     "polish": "placeholder text here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 72.0,
+     "polish": "placeholder text here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 100,
+     "polish": "placeholder text here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 90.0,
+     "polish": "placeholder text here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 72.0,
+     "polish": "placeholder text here."
+    }
+   ],
+   "simple": {
+    "awkward_phrase_hits": 0,
+    "clean_final_copy": "placeholder text here.",
+    "has_awkward_phrases": false,
+    "has_broken_sentence_structure": false,
+    "has_concrete_benefit": false,
+    "has_internal_notes": false,
+    "has_placeholder_text": true,
+    "has_repeated_phrases": false,
+    "has_unclear_cta": true,
+    "repeated_phrase_count": 0
+   },
+   "text": "Lorem ipsum placeholder text here"
+  },
+  {
+   "brand_only": [
+    {
+     "brand": null,
+     "has_product_or_service": false
+    },
+    {
+     "brand": [
+      "Smartphone"
+     ],
+     "has_product_or_service": false
+    },
+    {
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "has_product_or_service": false
+    }
+   ],
+   "ctx": [
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 24.0,
+     "polish": "Boost boost boost your productivity with smooth experience smooth experience."
+    },
+    {
+     "bonus": 2.5,
+     "brand": null,
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 90.0,
+     "polish": "Boost boost boost your productivity with smooth experience smooth experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 42.0,
+     "polish": "Boost boost boost your productivity with smooth experience smooth experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 24.0,
+     "polish": "Boost boost boost your productivity with smooth experience smooth experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 30.0,
+     "polish": "Boost boost boost your productivity with smooth experience smooth experience."
+    },
+    {
+     "bonus": 2.5,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 96.0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos, finish tasks faster, and enjoy a smoother mobile experience with our smartphone built for everyday momentum. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 48.0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos, finish tasks faster, and enjoy a smoother mobile experience with our smartphone built for everyday momentum. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 30.0,
+     "polish": "Boost boost boost your productivity with smooth experience smooth experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 36.0,
+     "polish": "Boost boost boost your productivity with smooth experience smooth experience."
+    },
+    {
+     "bonus": 2.5,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 100,
+     "polish": "Boost boost boost your productivity with smooth experience smooth experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 54.0,
+     "polish": "Boost boost boost your productivity with smooth experience smooth experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 36.0,
+     "polish": "Boost boost boost your productivity with smooth experience smooth experience."
+    }
+   ],
+   "simple": {
+    "awkward_phrase_hits": 0,
+    "clean_final_copy": "Boost boost boost your productivity with smooth experience smooth experience.",
+    "has_awkward_phrases": false,
+    "has_broken_sentence_structure": false,
+    "has_concrete_benefit": true,
+    "has_internal_notes": false,
+    "has_placeholder_text": false,
+    "has_repeated_phrases": true,
+    "has_unclear_cta": true,
+    "repeated_phrase_count": 2
+   },
+   "text": "Boost boost boost your productivity with seamless experience seamless experience"
+  },
+  {
+   "brand_only": [
+    {
+     "brand": null,
+     "has_product_or_service": false
+    },
+    {
+     "brand": [
+      "Smartphone"
+     ],
+     "has_product_or_service": false
+    },
+    {
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "has_product_or_service": false
+    }
+   ],
+   "ctx": [
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 8.0,
+     "polish": "A faster everyday use. create with less friction with practical upgrade."
+    },
+    {
+     "bonus": 2.5,
+     "brand": null,
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 74.0,
+     "polish": "A faster everyday use. create with less friction with practical upgrade."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 26.0,
+     "polish": "A faster everyday use. create with less friction with practical upgrade."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 8.0,
+     "polish": "A faster everyday use. create with less friction with practical upgrade."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 14.0,
+     "polish": "A faster everyday use. create with less friction with practical upgrade."
+    },
+    {
+     "bonus": 2.5,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 80.0,
+     "polish": "Upgrade every scroll, shot, and task with our smartphone built for sharper photos, smoother days, and faster productivity. Tap to discover your smarter mobile experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 32.0,
+     "polish": "Upgrade every scroll, shot, and task with our smartphone built for sharper photos, smoother days, and faster productivity. Tap to discover your smarter mobile experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 14.0,
+     "polish": "A faster everyday use. create with less friction with practical upgrade."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 20.0,
+     "polish": "A faster everyday use. create with less friction with practical upgrade."
+    },
+    {
+     "bonus": 2.5,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 86.0,
+     "polish": "A faster everyday use. create with less friction with practical upgrade."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 38.0,
+     "polish": "A faster everyday use. create with less friction with practical upgrade."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 20.0,
+     "polish": "A faster everyday use. create with less friction with practical upgrade."
+    }
+   ],
+   "simple": {
+    "awkward_phrase_hits": 0,
+    "clean_final_copy": "A faster everyday use. create with less friction with practical upgrade.",
+    "has_awkward_phrases": false,
+    "has_broken_sentence_structure": false,
+    "has_concrete_benefit": true,
+    "has_internal_notes": false,
+    "has_placeholder_text": false,
+    "has_repeated_phrases": false,
+    "has_unclear_cta": true,
+    "repeated_phrase_count": 0
+   },
+   "text": "A smarter way to interact. Create and innovate with innovative solution."
+  },
+  {
+   "brand_only": [
+    {
+     "brand": null,
+     "has_product_or_service": false
+    },
+    {
+     "brand": [
+      "Smartphone"
+     ],
+     "has_product_or_service": false
+    },
+    {
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "has_product_or_service": false
+    }
+   ],
+   "ctx": [
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 20.0,
+     "polish": "Get started now."
+    },
+    {
+     "bonus": 6.0,
+     "brand": null,
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 68.0,
+     "polish": "Get started now."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 20.0,
+     "polish": "Get started now."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 20.0,
+     "polish": "Get started now."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 26.0,
+     "polish": "Get started now."
+    },
+    {
+     "bonus": 6.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 74.0,
+     "polish": "For every task, shot, and scroll, choose our smartphone built for faster tasks, smooth scrolling, and sharp photos. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 26.0,
+     "polish": "For every task, shot, and scroll, choose our smartphone built for faster tasks, smooth scrolling, and sharp photos. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 26.0,
+     "polish": "Get started now."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 32.0,
+     "polish": "Get started now."
+    },
+    {
+     "bonus": 6.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 80.0,
+     "polish": "Get started now."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 32.0,
+     "polish": "Get started now."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 32.0,
+     "polish": "Get started now."
+    }
+   ],
+   "simple": {
+    "awkward_phrase_hits": 0,
+    "clean_final_copy": "Get started now.",
+    "has_awkward_phrases": false,
+    "has_broken_sentence_structure": false,
+    "has_concrete_benefit": false,
+    "has_internal_notes": false,
+    "has_placeholder_text": false,
+    "has_repeated_phrases": false,
+    "has_unclear_cta": false,
+    "repeated_phrase_count": 0
+   },
+   "text": "Get started now"
+  },
+  {
+   "brand_only": [
+    {
+     "brand": null,
+     "has_product_or_service": false
+    },
+    {
+     "brand": [
+      "Smartphone"
+     ],
+     "has_product_or_service": false
+    },
+    {
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "has_product_or_service": false
+    }
+   ],
+   "ctx": [
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 20.0,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 100,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 38.0,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 20.0,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 26.0,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 100,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 44.0,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 26.0,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 32.0,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 100,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 50.0,
+     "polish": ""
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 32.0,
+     "polish": ""
+    }
+   ],
+   "simple": {
+    "awkward_phrase_hits": 0,
+    "clean_final_copy": "",
+    "has_awkward_phrases": false,
+    "has_broken_sentence_structure": false,
+    "has_concrete_benefit": false,
+    "has_internal_notes": false,
+    "has_placeholder_text": false,
+    "has_repeated_phrases": false,
+    "has_unclear_cta": true,
+    "repeated_phrase_count": 0
+   },
+   "text": ""
+  },
+  {
+   "brand_only": [
+    {
+     "brand": null,
+     "has_product_or_service": true
+    },
+    {
+     "brand": [
+      "Smartphone"
+     ],
+     "has_product_or_service": true
+    },
+    {
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "has_product_or_service": true
+    }
+   ],
+   "ctx": [
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today."
+    },
+    {
+     "bonus": 10.5,
+     "brand": null,
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 42.0,
+     "polish": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 18.0,
+     "polish": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 6.0,
+     "polish": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today."
+    },
+    {
+     "bonus": 10.5,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 48.0,
+     "polish": "Capture sharper photos, finish tasks faster, and enjoy smoother scrolling with our smartphone. Tap to discover your smarter mobile experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 24.0,
+     "polish": "Capture sharper photos, finish tasks faster, and enjoy smoother scrolling with our smartphone. Tap to discover your smarter mobile experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 6.0,
+     "polish": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 6.0,
+     "polish": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today."
+    },
+    {
+     "bonus": 10.5,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 48.0,
+     "polish": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 24.0,
+     "polish": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 6.0,
+     "polish": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today."
+    }
+   ],
+   "simple": {
+    "awkward_phrase_hits": 0,
+    "clean_final_copy": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today.",
+    "has_awkward_phrases": false,
+    "has_broken_sentence_structure": false,
+    "has_concrete_benefit": true,
+    "has_internal_notes": false,
+    "has_placeholder_text": false,
+    "has_repeated_phrases": false,
+    "has_unclear_cta": true,
+    "repeated_phrase_count": 0
+   },
+   "text": "Upgrade your workflow with the AI analytics platform for small teams and see results faster than ever before today"
+  },
+  {
+   "brand_only": [
+    {
+     "brand": null,
+     "has_product_or_service": true
+    },
+    {
+     "brand": [
+      "Smartphone"
+     ],
+     "has_product_or_service": true
+    },
+    {
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "has_product_or_service": true
+    }
+   ],
+   "ctx": [
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 16.0,
+     "polish": "Discover a worth the upgrade, advanced product!! Click here."
+    },
+    {
+     "bonus": 4.0,
+     "brand": null,
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 82.0,
+     "polish": "Discover a worth the upgrade, advanced product!! Click here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 34.0,
+     "polish": "Discover a worth the upgrade, advanced product!! Click here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 16.0,
+     "polish": "Discover a worth the upgrade, advanced product!! Click here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 22.0,
+     "polish": "Discover a worth the upgrade, advanced product!! Click here."
+    },
+    {
+     "bonus": 4.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 88.0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos, finish tasks faster, and enjoy a smoother mobile experience with our smartphone built for everyday momentum. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 40.0,
+     "polish": "Your day moves fast. Your phone should too. Capture sharper photos, finish tasks faster, and enjoy a smoother mobile experience with our smartphone built for everyday momentum. Tap to explore today."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 22.0,
+     "polish": "Discover a worth the upgrade, advanced product!! Click here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 28.0,
+     "polish": "Discover a worth the upgrade, advanced product!! Click here."
+    },
+    {
+     "bonus": 4.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 94.0,
+     "polish": "Discover a worth the upgrade, advanced product!! Click here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": true,
+     "natural": false,
+     "penalty": 46.0,
+     "polish": "Discover a worth the upgrade, advanced product!! Click here."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 28.0,
+     "polish": "Discover a worth the upgrade, advanced product!! Click here."
+    }
+   ],
+   "simple": {
+    "awkward_phrase_hits": 0,
+    "clean_final_copy": "Discover a worth the upgrade, advanced product!! Click here.",
+    "has_awkward_phrases": false,
+    "has_broken_sentence_structure": false,
+    "has_concrete_benefit": false,
+    "has_internal_notes": false,
+    "has_placeholder_text": false,
+    "has_repeated_phrases": true,
+    "has_unclear_cta": true,
+    "repeated_phrase_count": 1
+   },
+   "text": "Discover a game-changing, cutting-edge product!!  Click here.. click here"
+  },
+  {
+   "brand_only": [
+    {
+     "brand": null,
+     "has_product_or_service": true
+    },
+    {
+     "brand": [
+      "Smartphone"
+     ],
+     "has_product_or_service": true
+    },
+    {
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "has_product_or_service": true
+    }
+   ],
+   "ctx": [
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more."
+    },
+    {
+     "bonus": 12.5,
+     "brand": null,
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more."
+    },
+    {
+     "bonus": 0.0,
+     "brand": null,
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more."
+    },
+    {
+     "bonus": 12.5,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Upgrade every scroll, shot, and task with our smartphone built for sharper photos, smoother days, and faster productivity. Tap to discover your smarter mobile experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Upgrade every scroll, shot, and task with our smartphone built for sharper photos, smoother days, and faster productivity. Tap to discover your smarter mobile experience."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "Smartphone"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 0,
+     "polish": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "marketing",
+      "clear",
+      "web"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 12.0,
+     "polish": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more."
+    },
+    {
+     "bonus": 12.5,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "ad_copy",
+      "persuasive",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 12.0,
+     "polish": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "social_media",
+      "bold",
+      "instagram"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 12.0,
+     "polish": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more."
+    },
+    {
+     "bonus": 0.0,
+     "brand": [
+      "NISF",
+      "analytics"
+     ],
+     "ctx": [
+      "email",
+      "professional",
+      "linkedin"
+     ],
+     "dirty": false,
+     "natural": true,
+     "penalty": 12.0,
+     "polish": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more."
+    }
+   ],
+   "simple": {
+    "awkward_phrase_hits": 0,
+    "clean_final_copy": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more.",
+    "has_awkward_phrases": false,
+    "has_broken_sentence_structure": false,
+    "has_concrete_benefit": true,
+    "has_internal_notes": false,
+    "has_placeholder_text": false,
+    "has_repeated_phrases": false,
+    "has_unclear_cta": false,
+    "repeated_phrase_count": 0
+   },
+   "text": "Smartphone smartphone built for you with an faster camera and the the battery that lasts. Learn more"
+  }
+ ]
+}
