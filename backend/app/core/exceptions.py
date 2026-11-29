@@ -37,6 +37,11 @@ class UnsafeContentError(NISFError):
     code = "unsafe_content"
 
 
+class UnsupportedLanguageError(NISFError):
+    status_code = 422
+    code = "unsupported_language"
+
+
 class ConflictError(NISFError):
     status_code = 409
     code = "conflict"

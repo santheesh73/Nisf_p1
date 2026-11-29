@@ -16,7 +16,11 @@ class CriticService:
         self.fallback = DirectiveBuilder()
 
     def critique(self, text: str, score: ScoreBreakdown) -> list[CriticDirectiveSchema]:
-        scores = score.model_dump(exclude={"details", "engine", "judge_model"})
+        scores = {
+            name: float(value)
+            for name, value in score.model_dump().items()
+            if isinstance(value, int | float) and not isinstance(value, bool)
+        }
         rationales = {name: detail.rationale for name, detail in score.details.items() if detail.rationale}
         try:
             directives = self.provider.generate_critic_feedback(text, scores, rationales)

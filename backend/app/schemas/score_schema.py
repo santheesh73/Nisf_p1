@@ -40,6 +40,7 @@ class ScoreBreakdown(BaseModel):
     engine: ScoreEngine = "heuristic"  # "hybrid" = LLM judge blended with heuristics
     judge_model: str | None = None
     details: dict[str, DimensionDetail] = Field(default_factory=dict)
+    warnings: list[str] = Field(default_factory=list)
 
 
 __all__ = ["MAX_BRAND_TERM_CHARS", "DimensionDetail", "ScoreBreakdown", "ScoreEngine", "ScoreRequest"]

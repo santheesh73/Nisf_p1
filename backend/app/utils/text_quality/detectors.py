@@ -24,7 +24,7 @@ def has_placeholder_text(text: str) -> bool:
 
 
 def repeated_phrase_count(text: str) -> int:
-    tokens = re.findall(r"[a-z0-9'-]+", (text or "").lower())
+    tokens = re.findall(r"(?:[^\W_]|['-])+", (text or "").lower())
     repeats = 0
     for size in (2, 3, 4):
         seen: set[tuple[str, ...]] = set()
@@ -75,13 +75,13 @@ def has_product_or_service(text: str, brand_terms: list[str] | None = None) -> b
     lowered = (text or "").lower()
     if any(term.strip().lower() in lowered for term in brand_terms or [] if term.strip()):
         return True
-    tokens = set(re.findall(r"[a-z0-9'-]+", lowered))
+    tokens = set(re.findall(r"(?:[^\W_]|['-])+", lowered))
     return bool(tokens.intersection(PRODUCT_TERMS))
 
 
 def has_concrete_benefit(text: str) -> bool:
     lowered = (text or "").lower()
-    tokens = set(re.findall(r"[a-z0-9'-]+", lowered))
+    tokens = set(re.findall(r"(?:[^\W_]|['-])+", lowered))
     return bool(tokens.intersection(CONCRETE_BENEFIT_TERMS))
 
 

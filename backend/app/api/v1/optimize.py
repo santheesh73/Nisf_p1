@@ -8,7 +8,9 @@ from app.core.auth import CurrentUser, get_current_user
 from app.core.constants import JobStatus
 from app.core.exceptions import ServiceUnavailableError
 from app.core.rate_limit import protect_endpoint
+from app.providers.llm import get_llm_provider
 from app.schemas.optimize_schema import OptimizeRequest, OptimizeResponse
+from app.services.generation.generation_service import ensure_language_supported
 from app.services.idempotency_service import IdempotencyService
 from app.services.job_dispatcher import choose_executor, dispatch_job
 from app.services.job_service import JobService
@@ -31,6 +33,7 @@ def create_optimization_job(
     idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None,
 ) -> OptimizeResponse:
     """Enqueue an optimization and return ``202`` with a ``job_id`` immediately."""
+    ensure_language_supported(get_llm_provider().name, payload.text, payload.brief)  # fail fast, before any job exists
     user_id = None if current_user.is_dev else current_user.id
 
     def _create() -> dict:

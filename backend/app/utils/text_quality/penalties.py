@@ -27,7 +27,7 @@ def quality_penalty(
 ) -> float:
     penalty = 0.0
     lowered = (text or "").lower()
-    words = re.findall(r"[a-z0-9'-]+", lowered)
+    words = re.findall(r"(?:[^\W_]|['-])+", lowered)
     normalized_type = (content_type or "marketing").lower()
     normalized_platform = (platform or "web").lower()
     normalized_tone = (tone or "clear").lower()

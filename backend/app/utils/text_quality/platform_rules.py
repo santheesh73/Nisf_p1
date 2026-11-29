@@ -37,7 +37,7 @@ def instagram_persuasive_quality_bonus(
         return 0.0
 
     lowered = (text or "").lower()
-    tokens = set(re.findall(r"[a-z0-9'-]+", lowered))
+    tokens = set(re.findall(r"(?:[^\W_]|['-])+", lowered))
     bonus = 0.0
 
     if has_product_or_service(text, brand_terms):
@@ -50,7 +50,7 @@ def instagram_persuasive_quality_bonus(
         bonus += 12
     if not has_unclear_cta(text):
         bonus += 6
-    if 18 <= len(re.findall(r"[a-z0-9'-]+", lowered)) <= 34:
+    if 18 <= len(re.findall(r"(?:[^\W_]|['-])+", lowered)) <= 34:
         bonus += 4
     if any(hook in lowered for hook in LOW_ASPIRATION_HOOKS):
         bonus -= 8

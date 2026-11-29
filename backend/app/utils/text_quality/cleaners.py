@@ -143,7 +143,7 @@ def _remove_duplicate_clauses(text: str) -> str:
     seen_stems: set[str] = set()
     seen_tokens: set[str] = set()
     for clause in clauses:
-        tokens = re.findall(r"[a-z0-9'-]+", clause.lower())
+        tokens = re.findall(r"(?:[^\W_]|['-])+", clause.lower())
         meaningful = [token for token in tokens if token not in {"a", "an", "and", "or", "the", "to", "of", "your"}]
         stem = " ".join(tokens[:3])
         short_stem = " ".join(tokens[:2])
@@ -168,7 +168,7 @@ def _remove_duplicate_sentences(text: str) -> str:
     result: list[str] = []
     seen: set[str] = set()
     for piece in pieces:
-        key = re.sub(r"[^a-z0-9]+", " ", piece.lower()).strip()
+        key = re.sub(r"[\W_]+", " ", piece.lower()).strip()
         if key and key not in seen:
             result.append(piece)
             seen.add(key)
@@ -183,7 +183,7 @@ def _remove_repeated_opening_phrases(text: str) -> str:
     seen_phrases: set[str] = set()
     cleaned: list[str] = []
     for sentence in sentences:
-        phrase = " ".join(re.findall(r"[a-z0-9'-]+", sentence.lower())[:3])
+        phrase = " ".join(re.findall(r"(?:[^\W_]|['-])+", sentence.lower())[:3])
         if phrase and phrase in seen_phrases:
             continue
         cleaned.append(sentence)

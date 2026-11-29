@@ -17,7 +17,7 @@ class LocalProviderData:
         "educational",
         "clear",
     }
-    TOKEN_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9'-]*")
+    TOKEN_PATTERN = re.compile(r"[^\W\d_](?:[^\W_]|['-])*")
     PRODUCT_TERMS = {
         "app",
         "course",

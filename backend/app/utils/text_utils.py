@@ -1,6 +1,6 @@
 import re
 
-_WORD = re.compile(r"[A-Za-z0-9']+")
+_WORD = re.compile(r"(?:[^\W_]|')+")
 _SENTENCE_END = re.compile(r"[.!?]+")
 _VOWEL_GROUPS = re.compile(r"[aeiouy]+")
 

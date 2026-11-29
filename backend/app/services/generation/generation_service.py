@@ -1,15 +1,31 @@
 from app.core.config import get_settings
+from app.core.exceptions import UnsupportedLanguageError
 from app.prompts.prompt_builder import PromptBuilder
 from app.providers.llm import get_llm_provider
 from app.providers.llm.local_provider import LocalLLMProvider
 from app.schemas.critic_schema import CriticDirectiveSchema
 from app.services.safety import SafetyService
+from app.utils.language import is_probably_english
 from app.utils.text_quality import (
     has_placeholder_text,
     instagram_persuasive_quality_bonus,
     polish_marketing_copy,
     quality_penalty,
 )
+
+OFFLINE_LANGUAGE_MESSAGE = (
+    "The offline template provider only writes English copy, and this text looks non-English. "
+    "Configure an LLM provider (LLM_PROVIDER plus an API key) to optimize copy in other languages."
+)
+
+
+def ensure_language_supported(provider_name: str, *texts: str | None) -> None:
+    """Refuse non-English input when only the English-only offline provider is available."""
+    if provider_name != "local":
+        return
+    combined = " ".join(text for text in texts if text)
+    if combined and not is_probably_english(combined):
+        raise UnsupportedLanguageError(OFFLINE_LANGUAGE_MESSAGE)
 
 
 class GenerationService:
@@ -50,6 +66,7 @@ class GenerationService:
         brand_terms: list[str] | None = None,
         directives: list[CriticDirectiveSchema] | None = None,
     ) -> list[str]:
+        ensure_language_supported(self.provider.name, text, brief)
         # Untrusted input is sanitised once here; providers wrap it in delimited data blocks.
         source = self.safety.sanitize_input(self.prompt_builder.build_source(text, brief))
         brand_terms = [self.safety.sanitize_input(term) for term in brand_terms or []] or None

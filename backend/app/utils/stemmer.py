@@ -8,7 +8,7 @@ _SUFFIXES = (
     ("ies", "y"), ("sses", "ss"), ("ings", ""), ("ing", ""), ("edly", ""), ("ed", ""), ("ly", ""),
     ("ers", ""), ("er", ""), ("est", ""), ("es", ""), ("s", ""),
 )  # fmt: skip
-_TOKEN = re.compile(r"[a-z0-9']+")
+_TOKEN = re.compile(r"(?:[^\W_]|')+")
 _MIN_STEM = 3
 
 

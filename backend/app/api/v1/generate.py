@@ -3,9 +3,11 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Header, Response
 
 from app.core.auth import CurrentUser, get_current_user
+from app.core.notices import OFFLINE_PROVIDER_NOTICE
 from app.core.rate_limit import protect_endpoint
+from app.providers.llm import get_llm_provider
 from app.schemas.generate_schema import GenerateTextRequest, GenerateTextResponse, GenerateVariant
-from app.services.generation.generation_service import GenerationService
+from app.services.generation.generation_service import GenerationService, ensure_language_supported
 from app.services.idempotency_service import IdempotencyService
 
 router = APIRouter(prefix="/generate", tags=["generate"])
@@ -22,6 +24,8 @@ def generate_text(
     current_user: Annotated[CurrentUser, Depends(get_current_user)],
     idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None,
 ) -> GenerateTextResponse:
+    ensure_language_supported(get_llm_provider().name, request.text, request.brief)  # fail fast, before any job exists
+
     def _generate() -> dict:
         service = GenerationService()
         generated = service.generate_variants(
@@ -50,6 +54,7 @@ def generate_text(
             model=service.model_name,
             variant_count=len(variants),
             variants=variants,
+            notices=[OFFLINE_PROVIDER_NOTICE] if service.provider_name == "local" else [],
         ).model_dump()
 
     if idempotency_key:
