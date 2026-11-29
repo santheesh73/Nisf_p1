@@ -4,6 +4,7 @@ import logging
 import threading
 import time
 import uuid
+from datetime import UTC, datetime
 from typing import Any
 
 from app.core.config import get_settings
@@ -11,7 +12,7 @@ from app.core.constants import TERMINAL_JOB_STATUSES, JobStatus
 from app.core.exceptions import NotFoundError
 from app.repositories.jobs import JobRepository
 from app.schemas.optimize_schema import OptimizeRequest
-from app.utils.time_utils import utc_now_iso
+from app.utils.time_utils import utc_now, utc_now_iso
 
 logger = logging.getLogger(__name__)
 
@@ -24,6 +25,21 @@ STAGE_FRACTION = {
     JobStatus.CRITICIZING: 0.9,
 }
 _TERMINAL_VALUES = [status.value for status in TERMINAL_JOB_STATUSES]
+
+STALE_RUNNING_MESSAGE = "The job stopped responding (the worker may have crashed or restarted). Please start it again."
+STALE_QUEUED_MESSAGE = "No worker picked this job up in time. Check that a worker is running and try again."
+
+
+def _as_utc(value: object) -> datetime | None:
+    if isinstance(value, datetime):
+        return value if value.tzinfo else value.replace(tzinfo=UTC)
+    if isinstance(value, str):
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+    return None
 
 
 class JobService:
@@ -63,6 +79,7 @@ class JobService:
                 "stage": JobStatus.QUEUED.value,
             },
             "cancel_requested": False,
+            "heartbeat_at": None,
             "variants": [],
             "critic_directives": [],
             "iteration_history": [],
@@ -80,10 +97,10 @@ class JobService:
         return self.repo.get(job_id)
 
     def get_job_for_user(self, job_id: str, user_id: str | None) -> dict:
-        return self.repo.get(job_id, user_id)
+        return self.fail_if_stale(self.repo.get(job_id, user_id))
 
     def get_job_status(self, job_id: str, user_id: str | None = None) -> dict:
-        doc = self.repo.get(job_id, user_id)
+        doc = self.fail_if_stale(self.repo.get(job_id, user_id))
         progress = doc.get("progress") or {}
         done = doc["status"] == JobStatus.COMPLETED.value
         return {
@@ -103,7 +120,7 @@ class JobService:
     def update_job_status(self, job_id: str, status: JobStatus | str, error: str | None = None) -> None:
         """Set status. Terminal states are never overwritten by late stage updates."""
         value = status.value if isinstance(status, JobStatus) else status
-        fields: dict = {"status": value, "progress.stage": value}
+        fields: dict = {"status": value, "progress.stage": value, "heartbeat_at": utc_now()}
         if error is not None:
             fields["error_message"] = error
         if value == JobStatus.COMPLETED.value:
@@ -123,6 +140,7 @@ class JobService:
             job_id,
             {
                 "status": stage,
+                "heartbeat_at": utc_now(),
                 "progress": {
                     "iteration": iteration,
                     "total_iterations": total_iterations,
@@ -135,6 +153,42 @@ class JobService:
 
     def mark_failed(self, job_id: str, error: str) -> None:
         self.update_job_status(job_id, JobStatus.FAILED, error=error)
+
+    # -- stale-job detection -----------------------------------------------------------
+    def stale_reason(self, doc: dict) -> str | None:
+        """Why an unfinished job should be considered dead, or None if it may still be alive."""
+        status_value = doc.get("status")
+        if status_value in _TERMINAL_VALUES:
+            return None
+        settings = get_settings()
+        now = utc_now()
+        if status_value == JobStatus.QUEUED.value:
+            created = _as_utc(doc.get("created_at"))
+            if created and (now - created).total_seconds() > settings.queued_job_timeout_seconds:
+                return STALE_QUEUED_MESSAGE
+            return None
+        last_seen = _as_utc(doc.get("heartbeat_at")) or _as_utc(doc.get("updated_at")) or _as_utc(doc.get("created_at"))
+        limit = settings.job_timeout_seconds + settings.stale_job_grace_seconds
+        if last_seen and (now - last_seen).total_seconds() > limit:
+            return STALE_RUNNING_MESSAGE
+        return None
+
+    def fail_if_stale(self, doc: dict) -> dict:
+        reason = self.stale_reason(doc)
+        if reason is None:
+            return doc
+        self.mark_failed(doc["_id"], reason)
+        logger.warning("stale_job_marked_failed", extra={"job_id": doc["_id"], "previous_status": doc.get("status")})
+        return {**doc, "status": JobStatus.FAILED.value, "error_message": reason}
+
+    def fail_stale_jobs(self) -> int:
+        """Sweep every unfinished job; returns how many were marked failed (run at startup)."""
+        failed = 0
+        for doc in self.repo.find_unfinished(_TERMINAL_VALUES):
+            if self.stale_reason(doc):
+                self.fail_if_stale(doc)
+                failed += 1
+        return failed
 
     # -- cancellation ----------------------------------------------------------------
     def request_cancel(self, job_id: str, user_id: str | None) -> dict:

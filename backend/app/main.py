@@ -39,8 +39,21 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         logger.warning("unexpected_env_files_detected", extra={"paths": unexpected_env_files})
     await connect_mongo()
     await ensure_mongo_indexes()
+    _sweep_stale_jobs()
     yield
     await close_mongo()
+
+
+def _sweep_stale_jobs() -> None:
+    """Fail jobs orphaned by a crash/restart so clients stop polling them. Never blocks startup."""
+    from app.services.job_service import JobService
+
+    try:
+        failed = JobService().fail_stale_jobs()
+        if failed:
+            logger.warning("startup_stale_jobs_failed", extra={"count": failed})
+    except Exception as exc:
+        logger.warning("startup_stale_job_sweep_failed", extra={"error": str(exc)})
 
 
 app = FastAPI(

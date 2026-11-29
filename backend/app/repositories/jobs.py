@@ -44,5 +44,9 @@ class JobRepository(BaseRepository):
         doc = self.collection.find_one({"_id": job_id}, {"cancel_requested": 1, "status": 1})
         return bool(doc and (doc.get("cancel_requested") or doc.get("status") == "cancelled"))
 
+    def find_unfinished(self, terminal_statuses: list[str]) -> list[dict]:
+        projection = {"status": 1, "heartbeat_at": 1, "created_at": 1, "updated_at": 1}
+        return list(self.collection.find({"status": {"$nin": terminal_statuses}}, projection))
+
     def list_recent(self, query: dict, limit: int) -> list[dict]:
         return list(self.collection.find(query).sort("created_at", -1).limit(limit))
