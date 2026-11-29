@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NoticeBanner from "../components/common/NoticeBanner";
 import { Clipboard, FileText, Send, Sparkles, Wand2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Badge from "../components/common/Badge";
@@ -249,6 +250,7 @@ export default function GenerateText() {
         <div className="space-y-6">
           {result ? (
             <>
+              <NoticeBanner notices={result?.notices} />
               <Card>
                 <div className="flex flex-wrap items-center gap-3">
                   <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">

@@ -59,7 +59,7 @@ export default function Register() {
             autoComplete="new-password"
             minLength={8}
             maxLength={72}
-            helper="8-72 characters."
+            helper="8-72 characters. Avoid common passwords and your name or email."
             value={form.password}
             onChange={update}
             required

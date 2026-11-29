@@ -1,4 +1,5 @@
 import EngineBadge from "../common/EngineBadge";
+import NoticeBanner from "../common/NoticeBanner";
 import { formatScore, labelize } from "../../utils/scoreFormatter";
 
 const DIMENSIONS = [
@@ -19,6 +20,7 @@ export default function ScoreExplanation({ scores }) {
 
   return (
     <div className="space-y-4">
+      <NoticeBanner notices={scores?.warnings} />
       <p className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
         {engine ? <EngineBadge engine={engine} prefix="Scoring" /> : null}
         {engine === "hybrid"

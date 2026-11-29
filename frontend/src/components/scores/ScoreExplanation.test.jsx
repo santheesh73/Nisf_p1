@@ -73,3 +73,20 @@ describe("engine transparency", () => {
     expect(screen.getByText("No Critic Feedback")).toBeInTheDocument();
   });
 });
+
+describe("degraded-mode notices", () => {
+  it("shows scoring warnings (e.g. non-English copy)", () => {
+    render(
+      <ScoreExplanation
+        scores={{ engine: "heuristic", details: {}, warnings: ["Heuristic scores are calibrated for English"] }}
+      />,
+    );
+    expect(screen.getByRole("note")).toHaveTextContent("calibrated for English");
+  });
+
+  it("renders nothing when there are no notices", async () => {
+    const { default: NoticeBanner } = await import("../common/NoticeBanner");
+    const { container } = render(<NoticeBanner notices={[]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});

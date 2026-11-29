@@ -8,6 +8,7 @@ import PageHeader from "../components/common/PageHeader";
 import { getJobResult } from "../api/jobsApi";
 import CriticFeedbackPanel from "../components/critic/CriticFeedbackPanel";
 import EngineBadge from "../components/common/EngineBadge";
+import NoticeBanner from "../components/common/NoticeBanner";
 import ScoreExplanation from "../components/scores/ScoreExplanation";
 import SimulationSummary from "../components/simulation/SimulationSummary";
 import { labelize } from "../utils/scoreFormatter";
@@ -134,6 +135,7 @@ export default function JobResult() {
 
       {!loading && !error && result && resultReady && (
         <div className="space-y-6">
+          <NoticeBanner notices={result?.notices} />
           <Card>
             <div className="grid gap-4 md:grid-cols-3">
               <div>
