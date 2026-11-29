@@ -22,3 +22,19 @@ Short ADR-style records for choices made while hardening NISF.
 11. **Torch is optional.** `requirements-ml.txt`/`WITH_ML=true`; transformers are used automatically when installed, otherwise labelled heuristics.
 12. **Idempotency reserves the key first.** Concurrent duplicates get `409` instead of creating two jobs.
 13. **Direct dependencies only in `requirements.txt`** (exact pins); transitive packages are resolved by pip.
+14. **Production refuses to start without its unique indexes.** Duplicate emails and duplicate idempotent jobs depend on them;
+    `/health/ready` also reports missing ones. Local mode only logs.
+15. **Stale jobs are detected lazily, not by a scheduler.** Status/result reads and a startup sweep fail jobs with no heartbeat for
+    `JOB_TIMEOUT_SECONDS + STALE_JOB_GRACE_SECONDS` (or queued longer than `QUEUED_JOB_TIMEOUT_SECONDS`). No extra process needed.
+16. **The offline provider refuses non-English copy (422 `unsupported_language`)** instead of producing mixed-language templates;
+    heuristic scores of non-English copy carry a warning. Tokenisers are Unicode-aware.
+17. **Offline demo mode is labelled** on job results and generation responses (`notices`), so template output is never mistaken
+    for LLM optimisation.
+18. **Per-token revocation via a `jti` denylist in MongoDB** (TTL = token expiry). Durable across restarts; one indexed lookup
+    per authenticated request. Tokens issued before this change (no `jti`) are rejected once.
+19. **Password policy = length + blocklist + no name/email + optional HIBP k-anonymity check** (NIST 800-63B), no composition rules.
+20. **Registration still answers 409 for an existing email**, with a non-committal message and equalised timing. Fully hiding account
+    existence needs an email-verification flow (out of scope: no mail infrastructure).
+21. **Rate limits fail closed in production when Redis is down** (503 + Retry-After) rather than silently multiplying limits per replica.
+22. **Only the top-K variants per iteration are judged** (`JUDGE_TOP_K=2`), and selection happens among judged variants, since hybrid and
+    heuristic-only numbers are not comparable. Bounds judge calls to roughly `iterations x (K + 1)`.

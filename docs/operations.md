@@ -22,6 +22,19 @@ returned unless `DEBUG=true`.
 ## Jobs
 
 Per-job timeout (`JOB_TIMEOUT_SECONDS`), cancel endpoint, progress throttling, TTL cleanup (`JOB_RETENTION_DAYS`).
+Every progress/status write refreshes `heartbeat_at`. A running job silent for longer than `JOB_TIMEOUT_SECONDS +
+STALE_JOB_GRACE_SECONDS`, or a queued job older than `QUEUED_JOB_TIMEOUT_SECONDS`, is marked failed when it is next read and
+by a sweep at API startup, so a crashed worker never leaves clients polling forever.
+
+## Startup
+
+In production the API refuses to start if the unique indexes (users.email, idempotency keys) cannot be created.
+`/health/ready` reports `missing_unique_indexes` if they are ever dropped.
+
+## Rate limiting without Redis
+
+`RATE_LIMIT_REQUIRE_REDIS` (default: on in production) returns `503` on limited endpoints while Redis is unreachable instead of
+falling back to per-process counters.
 
 ## Monitoring suggestions
 

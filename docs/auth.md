@@ -14,4 +14,10 @@
 - **Brute force:** `/auth/login` and `/auth/register` are rate-limited per client IP (`AUTH_RATE_LIMIT_*`); unknown emails
   cost the same bcrypt work as known ones.
 - **Ownership:** jobs, history and feedback are scoped to the owning `user_id`; foreign ids return `404`.
+- **Logout revokes server-side:** every token carries a `jti`; `/auth/logout` puts it on a MongoDB denylist (TTL = token expiry), so a
+  copied token stops working immediately. Other sessions of the same user stay valid.
+- **Password policy:** 8-72 bytes, not a common password, not repeated/sequential characters, not containing your name or email;
+  optional breached-password check (`PASSWORD_BREACH_CHECK=true`, k-anonymity, fails open).
+- **Registration:** an existing email still gets a `409` (with a non-committal message and equalised timing). Fully hiding whether an
+  account exists would need email verification.
 - **Local development:** `AUTH_ENABLED=false` is allowed only outside production.

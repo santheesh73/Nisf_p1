@@ -26,7 +26,8 @@ Every score and simulation result states which **engine** produced it (`hybrid`/
 - Hybrid explainable scoring with per-dimension rationale and evidence quotes; keyword-stuffing resistant.
 - Safety: word-boundary moderation with a marketing-idiom allowlist, optional LLM moderation, prompt-injection filtering, and delimited `<user_data>` blocks in every prompt.
 - Providers: Groq, OpenAI, Gemini, Hugging Face, and a deterministic offline provider (no API keys needed).
-- Security: bcrypt, JWT in an httpOnly `SameSite=Lax` cookie with CSRF protection, per-user rate limiting, body-size limits, ownership checks, a single error envelope.
+- Security: bcrypt with a password policy, JWT in an httpOnly `SameSite=Lax` cookie with CSRF protection and server-side revocation on logout, per-user rate limiting, body-size limits, ownership checks, a single error envelope.
+- Honest degraded modes: offline demo results are labelled, non-English copy is refused by the English-only offline generator, and orphaned jobs are failed instead of polling forever.
 - React SPA: lazy-loaded pages, accessible forms, live progress, engine badges, global error boundary, 401 → login → back to the original page.
 
 ## Tech stack
@@ -111,6 +112,10 @@ Full, commented lists: [`backend/.env.example`](backend/.env.example), [`.env.ex
 | `ALLOWED_ORIGINS` | localhost:5173… | Explicit CORS origins |
 | `TRUSTED_PROXIES` | empty | Proxies allowed to set `X-Forwarded-For` |
 | `RATE_LIMIT_ENABLED`, `AUTH_RATE_LIMIT_ATTEMPTS` | `true`, `10` | Rate limiting |
+| `RATE_LIMIT_REQUIRE_REDIS` | on in production | 503 instead of per-process limits when Redis is down |
+| `JUDGE_TOP_K` | `2` | Variants per iteration sent to the LLM judge (0 = all) |
+| `STALE_JOB_GRACE_SECONDS`, `QUEUED_JOB_TIMEOUT_SECONDS` | `120`, `1800` | When orphaned jobs are marked failed |
+| `PASSWORD_BREACH_CHECK` | `false` | Breached-password check on register (k-anonymity) |
 | `MAX_REQUEST_BYTES` | `20000` | Request body limit |
 | `JOB_RETENTION_DAYS` | `90` | Mongo TTL for jobs |
 | `VITE_API_BASE_URL` | empty | Same-origin API (keep empty) |
