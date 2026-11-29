@@ -14,13 +14,21 @@ logger = logging.getLogger(__name__)
 
 
 def _check_mongo() -> dict[str, Any]:
+    from app.db.indexes import missing_critical_indexes
     from app.db.mongo import get_sync_database
 
     try:
-        get_sync_database().command("ping")
-        return {"status": "ok"}
+        database = get_sync_database()
+        database.command("ping")
     except Exception as exc:
         return {"status": "down", "error": type(exc).__name__}
+    try:
+        missing = missing_critical_indexes(database)
+    except Exception as exc:
+        return {"status": "degraded", "error": type(exc).__name__}
+    if missing:
+        return {"status": "degraded", "missing_unique_indexes": missing}
+    return {"status": "ok"}
 
 
 def _check_redis() -> dict[str, Any]:
@@ -82,10 +90,17 @@ def ready(response: Response) -> dict:
         "llm": _check_llm(),
     }
     required = ["mongo"] + (["redis", "celery"] if settings.is_production else [])
-    ok = all(
-        checks[name]["status"] == "ok" or (name == "celery" and checks[name]["status"] == "degraded")
-        for name in required
-    )
+
+    def acceptable(name: str) -> bool:
+        status_value = checks[name]["status"]
+        if status_value == "ok":
+            return True
+        if status_value != "degraded":
+            return False
+        # A busy/missing worker is tolerable; missing unique indexes only outside production.
+        return name == "celery" or (name == "mongo" and not settings.is_production)
+
+    ok = all(acceptable(name) for name in required)
     if not ok:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     overall = "ok" if all(c["status"] == "ok" for c in checks.values()) else ("degraded" if ok else "down")
