@@ -5,7 +5,8 @@ import hashlib
 import hmac
 import logging
 import secrets
-from datetime import timedelta
+import uuid
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import bcrypt
@@ -15,6 +16,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.core.config import get_settings
 from app.core.constants import PASSWORD_MAX_BYTES
+from app.repositories.revoked_tokens import RevokedTokenRepository
 from app.services.user_service import UserService
 from app.utils.time_utils import utc_now
 
@@ -95,6 +97,7 @@ def create_access_token(user_id: str, email: str) -> str:
         "email": email,
         "iat": now,
         "exp": now + timedelta(minutes=settings.jwt_access_token_expire_minutes),
+        "jti": uuid.uuid4().hex,  # lets logout revoke this specific token server-side
     }
     return jwt.encode(payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
 
@@ -108,13 +111,32 @@ def decode_access_token(token: str) -> dict[str, Any]:
             token,
             settings.jwt_secret_key,
             algorithms=[settings.jwt_algorithm],  # allowlist: never trust the token header
-            options={"require": ["exp", "sub"]},
+            options={"require": ["exp", "sub", "jti"]},
         )
     except jwt.PyJWTError as exc:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired token.") from exc
     if not isinstance(payload.get("sub"), str) or not payload["sub"]:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token payload.")
     return payload
+
+
+def revoke_token(token: str | None) -> bool:
+    """Add a token's jti to the denylist until it would have expired anyway. Returns True if revoked."""
+    if not token:
+        return False
+    try:
+        payload = decode_access_token(token)
+    except HTTPException:
+        return False  # already invalid/expired: nothing to revoke
+    RevokedTokenRepository().revoke(payload["jti"], datetime.fromtimestamp(payload["exp"], tz=UTC))
+    return True
+
+
+def request_token(request: Request) -> str | None:
+    header = request.headers.get("authorization", "")
+    if header.lower().startswith("bearer "):
+        return header[7:].strip() or None
+    return request.cookies.get(get_settings().auth_cookie_name)
 
 
 # --------------------------------------------------------------------------------------
@@ -192,6 +214,8 @@ def get_current_user(
     if token is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required.")
     payload = decode_access_token(token)
+    if RevokedTokenRepository().is_revoked(payload["jti"]):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session has been signed out.")
     if from_cookie:
         _enforce_csrf(request)
     user = UserService().get_by_id(payload["sub"])

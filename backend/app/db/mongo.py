@@ -36,6 +36,7 @@ FEEDBACK_METRICS = "feedback_metrics"
 MODEL_REGISTRY = "model_registry"
 USERS = "users"
 IDEMPOTENCY_KEYS = "idempotency_keys"
+REVOKED_TOKENS = "revoked_tokens"
 
 # ---------------------------------------------------------------------------
 # Async helpers (FastAPI lifespan)

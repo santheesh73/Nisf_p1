@@ -10,10 +10,13 @@ from app.core.auth import (
     get_current_user,
     hash_password,
     needs_rehash,
+    request_token,
+    revoke_token,
     set_auth_cookies,
     verify_password,
 )
 from app.core.config import get_settings
+from app.core.password_policy import check_password_strength
 from app.core.rate_limit import protect_endpoint
 from app.schemas.auth_schema import (
     AuthConfigResponse,
@@ -23,9 +26,12 @@ from app.schemas.auth_schema import (
     MeResponse,
     RegisterRequest,
 )
-from app.services.user_service import UserService
+from app.services.user_service import DuplicateEmailError, UserService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+# Deliberately non-specific. Fully hiding whether an email is registered needs an email-verification flow.
+REGISTER_CONFLICT_MESSAGE = "We couldn't create an account with these details. If you already have one, sign in."
 
 # Verified against when the email is unknown, so login timing does not reveal which emails exist.
 _DUMMY_HASH = hash_password("timing-equaliser-not-a-real-password")
@@ -42,10 +48,16 @@ def get_auth_config() -> AuthConfigResponse:
 
 @router.post("/register", response_model=AuthResponse, dependencies=[Depends(protect_endpoint("register"))])
 def register(payload: RegisterRequest, response: Response) -> AuthResponse:
+    check_password_strength(payload.password, payload.email, payload.name)
     service = UserService()
+    # Hash before the existence check so "email taken" and "created" cost the same time.
+    password_hash = hash_password(payload.password)
     if service.get_by_email(payload.email):
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="A user with this email already exists.")
-    user = service.create_user(email=payload.email, password_hash=hash_password(payload.password), name=payload.name)
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=REGISTER_CONFLICT_MESSAGE)
+    try:
+        user = service.create_user(email=payload.email, password_hash=password_hash, name=payload.name)
+    except DuplicateEmailError as exc:  # lost a race with a concurrent registration
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=REGISTER_CONFLICT_MESSAGE) from exc
     return _session_response(service, user, response)
 
 
@@ -65,7 +77,9 @@ def login(payload: LoginRequest, response: Response) -> AuthResponse:
 
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
-def logout(response: Response) -> Response:
+def logout(request: Request, response: Response) -> Response:
+    """Revoke the presented token server-side (bearer or cookie) and clear the session cookies."""
+    revoke_token(request_token(request))
     clear_auth_cookies(response)
     response.status_code = status.HTTP_204_NO_CONTENT
     return response
