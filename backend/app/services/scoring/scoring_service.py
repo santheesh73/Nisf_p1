@@ -14,6 +14,7 @@ from app.services.scoring.originality_scorer import OriginalityScorer
 from app.services.scoring.readability_scorer import ReadabilityScorer
 from app.services.scoring.safety_scorer import SafetyScorer
 from app.services.scoring.stuffing import stuffing_penalty
+from app.utils.language import ENGLISH_ONLY_WARNING, is_probably_english
 from app.utils.text_quality import quality_penalty
 from app.utils.text_utils import clamp
 
@@ -60,10 +61,11 @@ class ScoringService:
         platform: str = "web",
         emotions: dict[str, float] | None = None,
         brand_terms: list[str] | None = None,
+        use_judge: bool = True,
     ) -> ScoreBreakdown:
         heuristic = self.heuristic_scores(text, tone, emotions, brand_terms)
         judged: JudgeResult | None = None
-        if self.judge is not None:
+        if self.judge is not None and use_judge:
             judged = self.judge.judge(text, content_type, tone, platform, brand_terms)
 
         weight = get_settings().judge_blend_weight
@@ -93,4 +95,5 @@ class ScoringService:
             details=details,
             engine=ENGINE_HYBRID if judged else ENGINE_HEURISTIC,
             judge_model=judged.model if judged else None,
+            warnings=[] if judged or is_probably_english(text) else [ENGLISH_ONLY_WARNING],
         )

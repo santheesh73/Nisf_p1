@@ -1,6 +1,6 @@
 # Scoring evaluation report
 
-_Generated 2026-11-22 by `python -m eval.run_eval` (seeded, deterministic)._
+_Generated 2026-11-29 by `python -m eval.run_eval` (seeded, deterministic)._
 
 ## What was measured
 

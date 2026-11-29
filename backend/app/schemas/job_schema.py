@@ -38,3 +38,5 @@ class JobResultResponse(BaseModel):
     critic_directives: list[CriticDirectiveSchema] = Field(default_factory=list)
     iteration_history: list[dict]
     error: str | None = None
+    provider: str | None = None  # provider that actually produced the variants
+    notices: list[str] = Field(default_factory=list)

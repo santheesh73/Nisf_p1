@@ -2,6 +2,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from app.core.config import get_settings
 from app.core.constants import MIN_SAFE_SAFETY_SCORE, JobStatus
 from app.core.exceptions import JobCancelledError, JobTimeoutError
 from app.schemas.critic_schema import CriticDirectiveSchema
@@ -101,6 +102,7 @@ class OptimizationController:
                     platform=request.platform,
                     emotions=simulation.emotions,
                     brand_terms=request.brand_terms,
+                    use_judge=self._judge_every_variant(),
                 )
                 variant = VariantOut(
                     id=variant_id,
@@ -122,8 +124,9 @@ class OptimizationController:
                 iteration_variants.append(variant)
                 all_variants.append(variant)
 
+            candidates = self._judge_shortlist(iteration_variants, request)
             iteration_best = self.selector.select(
-                iteration_variants,
+                candidates,
                 request.brand_terms,
                 request.content_type,
                 request.tone,
@@ -207,6 +210,39 @@ class OptimizationController:
             "tone": request.tone,
             "platform": request.platform,
         }
+
+    def _judge_every_variant(self) -> bool:
+        return self.scoring.judge is not None and get_settings().judge_top_k == 0
+
+    def _judge_shortlist(self, variants: list[VariantOut], request: OptimizeRequest) -> list[VariantOut]:
+        """Send only the top-K variants (by heuristic score) to the LLM judge to bound cost.
+
+        Returns the variants selection should consider: the judged shortlist when the judge produced
+        hybrid scores (hybrid and heuristic numbers are not comparable), otherwise all variants.
+        """
+        top_k = get_settings().judge_top_k
+        if self.scoring.judge is None or top_k == 0:
+            return variants
+        ranked = sorted(
+            (v for v in variants if v.score is not None),
+            key=lambda v: v.score.attention_coefficient if v.score else 0.0,
+            reverse=True,
+        )
+        judged: list[VariantOut] = []
+        for variant in ranked[:top_k]:
+            score = self.scoring.score_text(
+                variant.content,
+                content_type=request.content_type,
+                tone=request.tone,
+                platform=request.platform,
+                emotions=variant.simulation.emotions if variant.simulation else None,
+                brand_terms=request.brand_terms,
+            )
+            variant.score = score
+            variant.is_safe = variant.is_safe and score.safety >= MIN_SAFE_SAFETY_SCORE
+            if score.engine == "hybrid":
+                judged.append(variant)
+        return judged or variants
 
     def _selection_score(self, variant: VariantOut, request: OptimizeRequest) -> float:
         if not variant.score:

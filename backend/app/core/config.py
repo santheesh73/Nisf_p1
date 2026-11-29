@@ -95,16 +95,25 @@ class Settings(BaseSettings):
     judge_blend_weight: float = Field(default=0.7, ge=0.0, le=1.0)  # judge share; rest = heuristic
     judge_rubric_version: str = "v1"
     judge_cache_ttl_seconds: int = Field(default=86_400, ge=0)
+    # Per iteration, only the top-K variants by heuristic score are sent to the LLM judge (0 = judge all).
+    judge_top_k: int = Field(default=2, ge=0, le=10)
     enable_llm_moderation: bool = False
 
     # --- Optimisation runtime ------------------------------------------------------------
     job_execution_mode: JobExecutionMode = "auto"
     job_timeout_seconds: float = Field(default=300.0, gt=0)
     progress_write_interval_seconds: float = Field(default=0.5, ge=0)
+    # A running job with no heartbeat for job_timeout + this grace is presumed dead (worker crash/restart).
+    stale_job_grace_seconds: float = Field(default=120.0, ge=0)
+    # A queued job nobody picked up within this window is failed instead of polling forever.
+    queued_job_timeout_seconds: float = Field(default=1800.0, gt=0)
     idempotency_ttl_seconds: int = Field(default=86_400, ge=60)
 
     # --- Rate limiting -------------------------------------------------------------------
     rate_limit_enabled: bool = True
+    # When Redis is down: True = answer 503 on limited endpoints (shared limits are enforced or nothing is
+    # served); False = fall back to per-process memory. None = True in production, False otherwise.
+    rate_limit_require_redis: bool | None = None
     rate_limit_window_seconds: int = Field(default=3600, ge=1)
     auth_rate_limit_attempts: int = Field(default=10, ge=1)
     auth_rate_limit_window_seconds: int = Field(default=300, ge=1)
@@ -114,6 +123,8 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_access_token_expire_minutes: int = Field(default=1440, ge=1)
     auth_enabled: bool = True
+    # Optional k-anonymity check against the Have I Been Pwned range API (only a 5-char SHA-1 prefix leaves).
+    password_breach_check: bool = False
     auth_cookie_name: str = "nisf_access"
     csrf_cookie_name: str = "nisf_csrf"
     cookie_secure: bool | None = None  # None = True in production, False otherwise
@@ -208,6 +219,10 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.app_env == "production"
+
+    @property
+    def rate_limit_redis_required(self) -> bool:
+        return self.is_production if self.rate_limit_require_redis is None else self.rate_limit_require_redis
 
     @property
     def cookies_secure(self) -> bool:

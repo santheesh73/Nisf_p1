@@ -3,6 +3,7 @@ Result service — builds frontend-compatible result payloads from MongoDB
 optimization job documents and persists pipeline output into the job.
 """
 
+from app.core.notices import OFFLINE_PROVIDER_NOTICE
 from app.repositories.jobs import JobRepository
 from app.schemas.critic_schema import CriticDirectiveSchema
 from app.schemas.job_schema import JobResultResponse
@@ -138,4 +139,13 @@ class ResultService:
             critic_directives=directives,
             iteration_history=job_doc.get("iteration_history", []),
             error=job_doc.get("error_message"),
+            provider=self._provider(variants),
+            notices=[OFFLINE_PROVIDER_NOTICE] if self._provider(variants) == "local" else [],
         )
+
+    @staticmethod
+    def _provider(variants: list[VariantOut]) -> str | None:
+        sources = {variant.source for variant in variants}
+        if not sources:
+            return None
+        return sources.pop() if len(sources) == 1 else "mixed"
