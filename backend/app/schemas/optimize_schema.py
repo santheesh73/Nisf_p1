@@ -14,6 +14,7 @@ from app.core.constants import (
     MIN_ITERATIONS,
     MIN_VARIANTS,
 )
+from app.schemas.text_input import normalize_optional_text, reject_placeholder
 
 
 def clean_brand_terms(terms: list[str]) -> list[str]:
@@ -50,8 +51,12 @@ class OptimizeRequest(BaseModel):
 
     @model_validator(mode="after")
     def require_text_or_brief(self) -> "OptimizeRequest":
-        if not ((self.text or "").strip() or (self.brief or "").strip()):
+        self.text = normalize_optional_text(self.text)
+        self.brief = normalize_optional_text(self.brief)
+        if not (self.text or self.brief):
             raise ValueError("Either text or brief is required")
+        reject_placeholder(self.text, "text")
+        reject_placeholder(self.brief, "brief")
         return self
 
 

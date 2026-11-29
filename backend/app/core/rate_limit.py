@@ -16,7 +16,7 @@ from redis.exceptions import RedisError
 
 from app.core.auth import peek_user_id
 from app.core.config import get_settings
-from app.core.exceptions import RateLimitExceededError
+from app.core.exceptions import RateLimitExceededError, ServiceUnavailableError
 from app.core.net import client_ip
 from app.core.redis_client import get_redis, mark_redis_failed
 
@@ -77,6 +77,14 @@ class RateLimiter:
         key = f"rate_limit:{action}:{self.identity(request, action)}"
         result = self._hit_redis(key, limit, window)
         if result is None:
+            if get_settings().rate_limit_redis_required:
+                # Per-process memory counters would multiply the limit by the number of replicas.
+                logger.error("rate_limit_backend_unavailable", extra={"stage": "http", "action": action})
+                raise ServiceUnavailableError(
+                    "Request limiting is temporarily unavailable. Please retry shortly.",
+                    details={"component": "redis"},
+                    headers={"Retry-After": "5"},
+                )
             result = self._hit_memory(key, limit, window)
         if not result.allowed:
             logger.warning("rate_limit_exceeded", extra={"stage": "http", "action": action, "key": key})

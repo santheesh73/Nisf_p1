@@ -8,17 +8,7 @@ from app.core.constants import (
     MAX_TEXT_CHARS,
 )
 from app.schemas.optimize_schema import clean_brand_terms
-
-PLACEHOLDER_VALUES = {
-    "string",
-    "text",
-    "sample",
-    "example",
-    "placeholder",
-    "your text",
-    "enter text",
-    "lorem ipsum",
-}
+from app.schemas.text_input import normalize_optional_text, reject_placeholder
 
 
 class GenerateTextRequest(BaseModel):
@@ -39,28 +29,13 @@ class GenerateTextRequest(BaseModel):
 
     @model_validator(mode="after")
     def require_text_or_brief(self) -> "GenerateTextRequest":
-        self.text = self._normalize_optional_text(self.text)
-        self.brief = self._normalize_optional_text(self.brief)
+        self.text = normalize_optional_text(self.text)
+        self.brief = normalize_optional_text(self.brief)
         if not (self.text or self.brief):
             raise ValueError("Either text or brief is required")
-        if self.text is not None:
-            self._reject_placeholder(self.text, "text")
-        if self.brief is not None:
-            self._reject_placeholder(self.brief, "brief")
+        reject_placeholder(self.text, "text")
+        reject_placeholder(self.brief, "brief")
         return self
-
-    @staticmethod
-    def _normalize_optional_text(value: str | None) -> str | None:
-        if value is None:
-            return None
-        normalized = " ".join(value.split())
-        return normalized or None
-
-    @staticmethod
-    def _reject_placeholder(value: str, field_name: str) -> None:
-        normalized = value.strip().lower()
-        if normalized in PLACEHOLDER_VALUES:
-            raise ValueError(f"{field_name} must contain real content, not placeholder text")
 
 
 class GenerateVariant(BaseModel):
@@ -74,3 +49,4 @@ class GenerateTextResponse(BaseModel):
     model: str
     variant_count: int
     variants: list[GenerateVariant]
+    notices: list[str] = Field(default_factory=list)
