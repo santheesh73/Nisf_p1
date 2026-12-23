@@ -1,0 +1,452 @@
+[
+  {
+    "id": "d01",
+    "text": "Our bakery makes fresh sourdough every morning. Come and visit us in the town centre.",
+    "brief": "Local bakery; opens 7am; sourdough baked daily",
+    "content_type": "social_media",
+    "tone": "friendly",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d02",
+    "text": "We offer bookkeeping for freelancers. Monthly plans start at $49 and include tax reports.",
+    "brief": "Freelancers who hate admin",
+    "content_type": "ad_copy",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d03",
+    "text": "Join our gym this month. We have new equipment and friendly coaches for beginners.",
+    "brief": "Neighbourhood gym; people who feel nervous about gyms",
+    "content_type": "ad_copy",
+    "tone": "friendly",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d04",
+    "text": "Our app helps you track your spending and save money. Download it for free.",
+    "brief": "Budgeting app; links to bank accounts; free tier",
+    "content_type": "marketing",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d05",
+    "text": "We sell handmade leather wallets. They are durable and come with a 5 year warranty.",
+    "brief": "Gift buyers; made in small batches",
+    "content_type": "ad_copy",
+    "tone": "luxury",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d06",
+    "text": "Book a cleaner online in a few minutes. All our cleaners are vetted and insured.",
+    "brief": "Home cleaning; busy parents",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "google_ads",
+    "brand_terms": []
+  },
+  {
+    "id": "d07",
+    "text": "Learn to play guitar with our online lessons. You can study at your own pace.",
+    "brief": "Adult beginners; 10-minute lessons",
+    "content_type": "marketing",
+    "tone": "friendly",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d08",
+    "text": "Our software helps HR teams manage leave requests in one place instead of spreadsheets.",
+    "brief": "HR managers at 50-500 person companies",
+    "content_type": "social_media",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": []
+  },
+  {
+    "id": "d09",
+    "text": "Try our new cold brew. It is smooth, not too bitter, and available in cans.",
+    "brief": "Launch; 150mg caffeine; oat milk version",
+    "content_type": "social_media",
+    "tone": "playful",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d10",
+    "text": "We repair phones while you wait. Most screens are fixed within an hour.",
+    "brief": "City-centre repair shop",
+    "content_type": "ad_copy",
+    "tone": "clear",
+    "platform": "google_ads",
+    "brand_terms": []
+  },
+  {
+    "id": "d11",
+    "text": "Our meal kits come with everything you need to cook dinner in 20 minutes.",
+    "brief": "Couples who work late; skip any week",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d12",
+    "text": "This webinar explains how to prepare your company for a security audit. Register now.",
+    "brief": "IT leads; 45 minutes; includes checklist",
+    "content_type": "email",
+    "tone": "professional",
+    "platform": "email",
+    "brand_terms": []
+  },
+  {
+    "id": "d13",
+    "text": "Our plants arrive healthy or we replace them. Delivery is available across the country.",
+    "brief": "People who kill houseplants",
+    "content_type": "marketing",
+    "tone": "friendly",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d14",
+    "text": "We build websites for restaurants with online menus and table booking included.",
+    "brief": "Independent restaurants; no monthly fees",
+    "content_type": "social_media",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": []
+  },
+  {
+    "id": "d15",
+    "text": "Get a quote for your home insurance online. It takes about five minutes.",
+    "brief": "First-time home owners",
+    "content_type": "ad_copy",
+    "tone": "clear",
+    "platform": "google_ads",
+    "brand_terms": []
+  },
+  {
+    "id": "d16",
+    "text": "Our kids coding camp runs for one week in July. No experience is needed.",
+    "brief": "Parents of 8-12 year olds; small groups of 8",
+    "content_type": "email",
+    "tone": "friendly",
+    "platform": "email",
+    "brand_terms": []
+  },
+  {
+    "id": "d17",
+    "text": "This backpack is waterproof and has a laptop sleeve. It is good for commuting.",
+    "brief": "Cyclists; fits a 16-inch laptop",
+    "content_type": "ad_copy",
+    "tone": "bold",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d18",
+    "text": "We provide language tutors for one to one video lessons at times that suit you.",
+    "brief": "Professionals moving abroad",
+    "content_type": "marketing",
+    "tone": "professional",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d19",
+    "text": "Our candles are made from soy wax and burn for about 50 hours.",
+    "brief": "Gift buyers; four scents",
+    "content_type": "social_media",
+    "tone": "luxury",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d20",
+    "text": "Manage your rental properties from one dashboard. Track rent, repairs and documents.",
+    "brief": "Landlords with 2-20 units",
+    "content_type": "ad_copy",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d21",
+    "text": "Our dentist clinic is taking new patients. Evening appointments are available.",
+    "brief": "Office workers; open until 8pm on weekdays",
+    "content_type": "ad_copy",
+    "tone": "friendly",
+    "platform": "google_ads",
+    "brand_terms": []
+  },
+  {
+    "id": "d22",
+    "text": "The new electric scooter goes 40 km on a charge and folds up for the train.",
+    "brief": "Commuters; weighs 13 kg",
+    "content_type": "ad_copy",
+    "tone": "bold",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d23",
+    "text": "We write CVs and LinkedIn profiles for people changing careers.",
+    "brief": "Mid-career switchers; two rounds of edits",
+    "content_type": "marketing",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": []
+  },
+  {
+    "id": "d24",
+    "text": "Our noise cancelling headphones have a 30 hour battery and are comfortable to wear.",
+    "brief": "Open-plan office workers",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d25",
+    "text": "Donate to our shelter to help us feed and house rescued dogs this winter.",
+    "brief": "$20 feeds one dog for a week",
+    "content_type": "email",
+    "tone": "friendly",
+    "platform": "email",
+    "brand_terms": []
+  },
+  {
+    "id": "d26",
+    "text": "We rent camping gear so you do not need to buy it. Pick up on Friday, return on Monday.",
+    "brief": "First-time campers",
+    "content_type": "social_media",
+    "tone": "playful",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d27",
+    "text": "Our tool checks your website for accessibility problems and explains how to fix them.",
+    "brief": "Web developers; free scan for one page",
+    "content_type": "marketing",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d28",
+    "text": "Order your groceries before noon and we will deliver them the same evening.",
+    "brief": "Families; $4 delivery",
+    "content_type": "ad_copy",
+    "tone": "clear",
+    "platform": "google_ads",
+    "brand_terms": []
+  },
+  {
+    "id": "d29",
+    "text": "We offer photography packages for small weddings with fewer than 50 guests.",
+    "brief": "Couples planning intimate weddings; photos in 3 weeks",
+    "content_type": "marketing",
+    "tone": "luxury",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d30",
+    "text": "Our standing desk is easy to assemble and has a 10 year guarantee.",
+    "brief": "Remote workers; assembled in 15 minutes",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d31",
+    "text": "Improve your sleep with our app. It has stories, sounds and a simple sleep diary.",
+    "brief": "People who scroll at night; 7-day trial",
+    "content_type": "ad_copy",
+    "tone": "friendly",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d32",
+    "text": "We help online shops answer customer questions faster with a shared inbox.",
+    "brief": "E-commerce teams of 3-15 people",
+    "content_type": "social_media",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": []
+  },
+  {
+    "id": "d33",
+    "text": "Our running club meets every Tuesday at 6pm. All speeds are welcome.",
+    "brief": "Free; coffee afterwards",
+    "content_type": "social_media",
+    "tone": "friendly",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d34",
+    "text": "This course teaches the basics of data analysis with spreadsheets in four weeks.",
+    "brief": "Marketing assistants; two hours a week",
+    "content_type": "marketing",
+    "tone": "educational",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d35",
+    "text": "We offer airport parking with a free shuttle every 15 minutes.",
+    "brief": "Early flights; from $9 a day",
+    "content_type": "ad_copy",
+    "tone": "clear",
+    "platform": "google_ads",
+    "brand_terms": []
+  },
+  {
+    "id": "d36",
+    "text": "Our reusable water bottle keeps drinks cold for 24 hours.",
+    "brief": "Hikers; 750 ml; dishwasher safe",
+    "content_type": "ad_copy",
+    "tone": "bold",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d37",
+    "text": "Send contracts and get them signed online. It works on any device.",
+    "brief": "Freelancers and small agencies; first 3 documents free",
+    "content_type": "ad_copy",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d38",
+    "text": "We are a pet sitting service. We send photo updates while you are away.",
+    "brief": "Cat owners going on holiday; insured sitters",
+    "content_type": "marketing",
+    "tone": "friendly",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d39",
+    "text": "Our spring sale has started. Selected furniture is reduced by up to 30 percent.",
+    "brief": "Ends on Sunday",
+    "content_type": "email",
+    "tone": "urgent",
+    "platform": "email",
+    "brand_terms": []
+  },
+  {
+    "id": "d40",
+    "text": "We install solar panels and handle the paperwork for you.",
+    "brief": "Home owners worried about hassle; 25-year panel warranty",
+    "content_type": "ad_copy",
+    "tone": "professional",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d41",
+    "text": "Our hot sauce is made with local chillies and comes in three heat levels.",
+    "brief": "Food lovers; mild, hot, very hot",
+    "content_type": "social_media",
+    "tone": "playful",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d42",
+    "text": "Schedule social media posts for all your accounts from one calendar.",
+    "brief": "Solo marketers; plans from $12 a month",
+    "content_type": "ad_copy",
+    "tone": "clear",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d43",
+    "text": "We run guided walking tours of the old town every day at 10am and 3pm.",
+    "brief": "Tourists; two hours; pay what you want",
+    "content_type": "marketing",
+    "tone": "friendly",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d44",
+    "text": "Our baby monitor has a clear picture at night and works without wifi.",
+    "brief": "New parents worried about privacy",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d45",
+    "text": "Upgrade to the annual plan and get two months free.",
+    "brief": "Existing monthly customers",
+    "content_type": "email",
+    "tone": "clear",
+    "platform": "email",
+    "brand_terms": []
+  },
+  {
+    "id": "d46",
+    "text": "We offer legal advice for startups at a fixed price, so there are no surprises.",
+    "brief": "Founders before first funding round",
+    "content_type": "social_media",
+    "tone": "professional",
+    "platform": "linkedin",
+    "brand_terms": []
+  },
+  {
+    "id": "d47",
+    "text": "Our tea subscription sends you three new teas every month.",
+    "brief": "Tea drinkers bored of supermarket brands; cancel anytime",
+    "content_type": "ad_copy",
+    "tone": "friendly",
+    "platform": "instagram",
+    "brand_terms": []
+  },
+  {
+    "id": "d48",
+    "text": "This air fryer cooks for a family of four and is easy to clean.",
+    "brief": "Busy parents; 6-litre basket",
+    "content_type": "ad_copy",
+    "tone": "persuasive",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d49",
+    "text": "Our translation team covers 30 languages and returns most documents in two days.",
+    "brief": "Companies selling abroad",
+    "content_type": "marketing",
+    "tone": "professional",
+    "platform": "web",
+    "brand_terms": []
+  },
+  {
+    "id": "d50",
+    "text": "Come to our open day and see the school, meet teachers and ask questions.",
+    "brief": "Parents of children starting at age 5; Saturday 10am to 1pm",
+    "content_type": "email",
+    "tone": "friendly",
+    "platform": "email",
+    "brand_terms": []
+  }
+]

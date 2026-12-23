@@ -23,14 +23,14 @@ def test_groq_provider_selected_when_env_has_provider_and_key(monkeypatch):
     monkeypatch.setitem(sys.modules, "groq", fake_groq_module)
     monkeypatch.setenv("LLM_PROVIDER", "groq")
     monkeypatch.setenv("GROQ_API_KEY", "test-key")
-    monkeypatch.setenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    monkeypatch.setenv("GROQ_MODEL", "openai/gpt-oss-120b")
     get_settings.cache_clear()
 
     provider = get_llm_provider()
 
     assert isinstance(provider, GroqProvider)
     assert provider.name == "groq"
-    assert provider.model == "llama-3.3-70b-versatile"
+    assert provider.model == "openai/gpt-oss-120b"
 
     get_settings.cache_clear()
 

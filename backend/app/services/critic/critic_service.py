@@ -16,11 +16,7 @@ class CriticService:
         self.fallback = DirectiveBuilder()
 
     def critique(self, text: str, score: ScoreBreakdown) -> list[CriticDirectiveSchema]:
-        scores = {
-            name: float(value)
-            for name, value in score.model_dump().items()
-            if isinstance(value, int | float) and not isinstance(value, bool)
-        }
+        scores = self._numeric(score)
         rationales = {name: detail.rationale for name, detail in score.details.items() if detail.rationale}
         try:
             directives = self.provider.generate_critic_feedback(text, scores, rationales)
@@ -31,3 +27,15 @@ class CriticService:
                 "critic_failed_using_rule_fallback", extra={"provider": self.provider.name, "error": str(exc)}
             )
         return self.fallback.build(scores)
+
+    def rule_based(self, score: ScoreBreakdown) -> list[CriticDirectiveSchema]:
+        """Free directives without an LLM call."""
+        return self.fallback.build(self._numeric(score))
+
+    @staticmethod
+    def _numeric(score: ScoreBreakdown) -> dict[str, float]:
+        return {
+            name: float(value)
+            for name, value in score.model_dump().items()
+            if isinstance(value, int | float) and not isinstance(value, bool)
+        }

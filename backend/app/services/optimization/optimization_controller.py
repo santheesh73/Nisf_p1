@@ -1,26 +1,39 @@
+"""The generate -> check -> score -> compare -> critique loop."""
+
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from app.core.config import get_settings
-from app.core.constants import MIN_SAFE_SAFETY_SCORE, JobStatus
+from app.core.constants import (
+    ENGINE_HYBRID,
+    MIN_SAFE_SAFETY_SCORE,
+    NEAR_DUPLICATE_SIMILARITY,
+    ORIGINAL_ID,
+    JobStatus,
+)
 from app.core.exceptions import JobCancelledError, JobTimeoutError
-from app.schemas.critic_schema import CriticDirectiveSchema
+from app.core.parallel import parallel_map
+from app.prompts.prompt_builder import ANGLES
+from app.providers.llm import get_judge_provider
+from app.schemas.job_schema import ComparisonResult
 from app.schemas.optimize_schema import OptimizeRequest
+from app.schemas.score_schema import ScoreBreakdown
 from app.schemas.variant_schema import VariantOut
 from app.services.critic import CriticService
-from app.services.generation import GenerationService
-from app.services.optimization.best_variant_selector import BestVariantSelector
+from app.services.generation import GeneratedCopy, GenerationService, GenerationSpec
 from app.services.optimization.convergence_detector import ConvergenceDetector
 from app.services.safety import SafetyService
 from app.services.scoring import ScoringService
+from app.services.scoring.pairwise_judge import CopyContext, PairwiseJudge, Verdict
 from app.services.simulation import SimulationService
 from app.utils.text_quality import (
     instagram_persuasive_quality_bonus,
     is_dirty_final_copy,
-    polish_marketing_copy,
+    passes_minimum_naturalness,
     quality_penalty,
 )
+from app.utils.text_utils import similarity
 
 
 @dataclass
@@ -46,221 +59,334 @@ class OptimizeHooks:
 
 
 class OptimizationController:
+    """Evolves a few distinct ideas at once and only ever replaces the champion with copy that beats it.
+
+    The user's own text is the first champion, so the result is never something that lost to the original.
+    """
+
     def __init__(self) -> None:
         self.generation = GenerationService()
         self.simulation = SimulationService()
         self.scoring = ScoringService()
         self.critic = CriticService()
         self.safety = SafetyService()
-        self.selector = BestVariantSelector()
         self.convergence = ConvergenceDetector()
+        self.pairwise: PairwiseJudge | None = None
+        settings = get_settings()
+        if settings.enable_llm_judge:
+            judge = get_judge_provider()
+            if judge.supports_json_completion:
+                self.pairwise = PairwiseJudge(judge)
 
+    # -- main loop --------------------------------------------------------------------
     def optimize(self, request: OptimizeRequest, hooks: OptimizeHooks | None = None) -> dict:
         hooks = hooks or OptimizeHooks()
-        all_variants: list[VariantOut] = []
+        hooks.checkpoint()
+        original = self._score_original(request)
+        champion = original if original and original.is_safe else None
+        beam: list[VariantOut] = []
+        variants: list[VariantOut] = []
         history: list[dict] = []
-        directives: list[CriticDirectiveSchema] = []
-        best_so_far: VariantOut | None = None
-        previous_best = 0.0
-        source_text = request.text
-        source_brief = request.brief
+        last_verdict: Verdict | None = None
+        previous_best = self._attention(champion)
 
         for iteration in range(request.max_iterations):
             hooks.checkpoint()
             hooks.stage(JobStatus.GENERATING, iteration)
-            generated = self.generation.generate_variants(
-                source_text,
-                source_brief,
-                request.content_type,
-                request.tone,
-                request.platform,
-                request.variant_count,
-                request.brand_terms,
-                directives,
-            )
-            iteration_variants: list[VariantOut] = []
+            copies = self._generate(beam, request)
             hooks.checkpoint()
-            for content in generated:
-                hooks.checkpoint()
-                variant_id = f"v{len(all_variants) + 1}"
-                content = polish_marketing_copy(
-                    content,
-                    content_type=request.content_type,
-                    tone=request.tone,
-                    platform=request.platform,
-                    brand_terms=request.brand_terms,
-                )
-                hooks.stage(JobStatus.SAFETY_CHECKING, iteration)
-                safety = self.safety.check_output(content)
-                hooks.stage(JobStatus.SIMULATING, iteration)
-                simulation = self.simulation.simulate(content)
-                hooks.stage(JobStatus.SCORING, iteration)
-                score = self.scoring.score_text(
-                    content,
-                    content_type=request.content_type,
-                    tone=request.tone,
-                    platform=request.platform,
-                    emotions=simulation.emotions,
-                    brand_terms=request.brand_terms,
-                    use_judge=self._judge_every_variant(),
-                )
-                variant = VariantOut(
-                    id=variant_id,
-                    iteration=iteration,
-                    content=content,
-                    source=self.generation.provider.name,
-                    is_safe=safety["safe"]
-                    and score.safety >= MIN_SAFE_SAFETY_SCORE
-                    and not is_dirty_final_copy(
-                        content,
-                        request.brand_terms,
-                        request.content_type,
-                        request.tone,
-                        request.platform,
-                    ),
-                    score=score,
-                    simulation=simulation,
-                )
-                iteration_variants.append(variant)
-                all_variants.append(variant)
+            candidates = self._evaluate(copies, [original, *variants], len(variants), iteration, request, hooks)
+            variants.extend(candidates)
 
-            candidates = self._judge_shortlist(iteration_variants, request)
-            iteration_best = self.selector.select(
-                candidates,
-                request.brand_terms,
-                request.content_type,
-                request.tone,
-                request.platform,
-            )
-            if iteration_best and (
-                best_so_far is None
-                or self._selection_score(iteration_best, request) > self._selection_score(best_so_far, request)
-            ):
-                best_so_far = iteration_best
+            hooks.checkpoint()
+            shortlist = self._shortlist(candidates, request)
+            hooks.checkpoint()
+            new_champion, verdict = self._challenge(shortlist, champion, request)
+            last_verdict = verdict or last_verdict
+            changed = new_champion is not champion
+            champion = new_champion
 
-            if best_so_far and best_so_far.score:
-                final_content = polish_marketing_copy(
-                    best_so_far.content,
-                    content_type=request.content_type,
-                    tone=request.tone,
-                    platform=request.platform,
-                    brand_terms=request.brand_terms,
-                )
-                final_score = self.scoring.score_text(
-                    final_content,
-                    content_type=request.content_type,
-                    tone=request.tone,
-                    platform=request.platform,
-                    emotions=best_so_far.simulation.emotions if best_so_far.simulation else None,
-                    brand_terms=request.brand_terms,
-                )
-                best_so_far.content = final_content
-                best_so_far.score = final_score
-                best_so_far.is_safe = best_so_far.is_safe and not is_dirty_final_copy(
-                    final_content,
-                    request.brand_terms,
-                    request.content_type,
-                    request.tone,
-                    request.platform,
-                )
-                if not best_so_far.is_safe:
-                    best_so_far = self.selector.select(
-                        all_variants,
-                        request.brand_terms,
-                        request.content_type,
-                        request.tone,
-                        request.platform,
-                    )
-
-            best_score = best_so_far.score.attention_coefficient if best_so_far and best_so_far.score else 0.0
-            improvement = best_score - previous_best
+            best_score = self._attention(champion)
             stop_reason = None
             if best_score >= request.target_score:
                 stop_reason = "target_score_reached"
-            elif iteration > 0 and self.convergence.has_converged(improvement, request.convergence_threshold):
+            elif self.convergence.has_converged(iteration, changed):
                 stop_reason = "converged"
-
-            if best_so_far and best_so_far.score:
+            is_last = stop_reason is not None or iteration == request.max_iterations - 1
+            if not is_last:
+                beam = self._next_beam(champion, shortlist, request)
+                hooks.checkpoint()
                 hooks.stage(JobStatus.CRITICIZING, iteration)
-                directives = self.critic.critique(best_so_far.content, best_so_far.score)
-                best_so_far.critic_directives = directives
+                self._critique(beam)
 
             history.append(
                 {
                     "iteration": iteration,
                     "best_score": round(best_score, 2),
-                    "improvement": round(improvement, 2),
-                    "selected_variant": best_so_far.content if best_so_far else None,
+                    "improvement": round(best_score - previous_best, 2),
+                    "champion_changed": changed,
+                    "selected_variant": champion.content if champion else None,
+                    "reason": verdict.reason if verdict else None,
                     "stop_reason": stop_reason,
                 }
             )
+            previous_best = best_score
             if hooks.on_iteration_complete:
                 hooks.on_iteration_complete(iteration)
             if stop_reason:
                 break
-            previous_best = best_score
-            if best_so_far:
-                source_text = best_so_far.content
 
+        hooks.checkpoint()
+        champion, comparison = self._confirm_against_original(champion, original, last_verdict, request)
+        if champion and champion.score and not champion.critic_directives:
+            # Nobody will rewrite this any more, so free rule-based advice is enough for the reader.
+            champion.critic_directives = self.critic.rule_based(champion.score)
         return {
-            "best_variant": best_so_far,
-            "variants": all_variants,
+            "best_variant": champion,
+            "original": original,
+            "comparison": comparison.model_dump(),
+            "variants": variants,
             "iteration_history": history,
             "content_type": request.content_type,
             "tone": request.tone,
             "platform": request.platform,
         }
 
-    def _judge_every_variant(self) -> bool:
-        return self.scoring.judge is not None and get_settings().judge_top_k == 0
+    # -- steps ------------------------------------------------------------------------
+    def _score_original(self, request: OptimizeRequest) -> VariantOut | None:
+        if not request.text:
+            return None  # brief only: there is nothing to beat
+        simulation = self.simulation.simulate(request.text)
+        return VariantOut(
+            id=ORIGINAL_ID,
+            iteration=0,
+            content=request.text,
+            source=ORIGINAL_ID,
+            # Only real moderation can rule the user's own copy out; clumsy writing is what we compare against.
+            is_safe=self.generation.safety.check_output(request.text)["safe"],
+            score=self._score(request.text, simulation.emotions, request, use_judge=True),
+            simulation=simulation,
+        )
 
-    def _judge_shortlist(self, variants: list[VariantOut], request: OptimizeRequest) -> list[VariantOut]:
-        """Send only the top-K variants (by heuristic score) to the LLM judge to bound cost.
+    def _generate(self, beam: list[VariantOut], request: OptimizeRequest) -> list[GeneratedCopy]:
+        count = request.variant_count
+        if self.generation.provider.name == "local":  # templates ignore angles; one call already varies styles
+            parents = beam[:1]
+            text = parents[0].content if parents else request.text
+            specs = [
+                GenerationSpec(
+                    text,
+                    count,
+                    directives=tuple(parents[0].critic_directives) if parents else (),
+                    parent_id=parents[0].id if parents else None,
+                )
+            ]
+        elif not beam:
+            angles = list(ANGLES)
+            specs = [GenerationSpec(request.text, 1, angle=angles[i % len(angles)]) for i in range(count)]
+        else:
+            shares = [count // len(beam) + (i < count % len(beam)) for i in range(len(beam))]
+            specs = [
+                GenerationSpec(
+                    parent.content, share, parent.angle, tuple(parent.critic_directives), parent_id=parent.id
+                )
+                for parent, share in zip(beam, shares, strict=True)
+                if share
+            ]
+        return self.generation.generate_batch(
+            specs, request.brief, request.content_type, request.tone, request.platform, request.brand_terms
+        )
 
-        Returns the variants selection should consider: the judged shortlist when the judge produced
-        hybrid scores (hybrid and heuristic numbers are not comparable), otherwise all variants.
-        """
-        top_k = get_settings().judge_top_k
-        if self.scoring.judge is None or top_k == 0:
-            return variants
-        ranked = sorted(
-            (v for v in variants if v.score is not None),
-            key=lambda v: v.score.attention_coefficient if v.score else 0.0,
+    def _evaluate(
+        self,
+        copies: list[GeneratedCopy],
+        seen: Sequence[VariantOut | None],
+        offset: int,
+        iteration: int,
+        request: OptimizeRequest,
+        hooks: OptimizeHooks,
+    ) -> list[VariantOut]:
+        """Heuristic pass over new copy (free and local); near-duplicates of earlier copy are dropped."""
+        known = [variant.content for variant in seen if variant]
+        evaluated: list[VariantOut] = []
+        for copy in copies:
+            hooks.checkpoint()
+            if any(similarity(copy.text, text) >= NEAR_DUPLICATE_SIMILARITY for text in known):
+                continue
+            known.append(copy.text)
+            hooks.stage(JobStatus.SAFETY_CHECKING, iteration)
+            safety = self.safety.check_output(copy.text)
+            hooks.stage(JobStatus.SIMULATING, iteration)
+            simulation = self.simulation.simulate(copy.text)
+            hooks.stage(JobStatus.SCORING, iteration)
+            score = self._score(copy.text, simulation.emotions, request, use_judge=False)
+            evaluated.append(
+                VariantOut(
+                    id=f"v{offset + len(evaluated) + 1}",
+                    iteration=iteration,
+                    content=copy.text,
+                    source=copy.source,
+                    angle=copy.angle,
+                    parent_id=copy.parent_id,
+                    is_safe=safety["safe"]
+                    and score.safety >= MIN_SAFE_SAFETY_SCORE
+                    and not is_dirty_final_copy(copy.text, *self._quality_args(request)),
+                    score=score,
+                    simulation=simulation,
+                )
+            )
+        return evaluated
+
+    def _shortlist(self, candidates: list[VariantOut], request: OptimizeRequest) -> list[VariantOut]:
+        """Eligible candidates, best first. With a judge: only the top-K, re-scored by it in parallel."""
+        eligible = sorted(
+            (v for v in candidates if self._eligible(v, request)),
+            key=lambda v: self._selection_score(v, request),
             reverse=True,
         )
-        judged: list[VariantOut] = []
-        for variant in ranked[:top_k]:
-            score = self.scoring.score_text(
-                variant.content,
-                content_type=request.content_type,
-                tone=request.tone,
-                platform=request.platform,
-                emotions=variant.simulation.emotions if variant.simulation else None,
-                brand_terms=request.brand_terms,
-            )
+        if self.scoring.judge is None:
+            return eligible
+        top = eligible[: get_settings().judge_top_k or None]
+        scores = parallel_map(
+            lambda v: self._score(v.content, v.simulation.emotions if v.simulation else None, request, use_judge=True),
+            top,
+        )
+        for variant, score in zip(top, scores, strict=True):
             variant.score = score
             variant.is_safe = variant.is_safe and score.safety >= MIN_SAFE_SAFETY_SCORE
-            if score.engine == "hybrid":
-                judged.append(variant)
-        return judged or variants
+        # Hybrid and heuristic-only numbers are not comparable, so don't rank them together.
+        hybrid = [v for v in top if v.score and v.score.engine == ENGINE_HYBRID]
+        return sorted(
+            (v for v in hybrid or top if v.is_safe), key=lambda v: self._selection_score(v, request), reverse=True
+        )
+
+    def _challenge(
+        self, challengers: list[VariantOut], champion: VariantOut | None, request: OptimizeRequest
+    ) -> tuple[VariantOut | None, Verdict | None]:
+        """The best-scoring challenger that beats the champion head to head takes its place; ties don't."""
+        if not challengers:
+            return champion, None
+        if champion is None:
+            return challengers[0], None
+        incumbent = champion
+        # Without an LLM a comparison is just arithmetic, so only the top challenger can matter.
+        contenders = challengers if self.pairwise else challengers[:1]
+        verdicts = parallel_map(lambda v: self._compare(v, incumbent, request), contenders)
+        for challenger, verdict in zip(contenders, verdicts, strict=True):
+            if verdict.winner == "challenger":
+                return challenger, verdict
+        return champion, verdicts[0]
+
+    def _compare(self, challenger: VariantOut, incumbent: VariantOut, request: OptimizeRequest) -> Verdict:
+        if self.pairwise is not None:
+            context = CopyContext(
+                request.content_type, request.tone, request.platform, request.brief, tuple(request.brand_terms)
+            )
+            verdict = self.pairwise.compare(challenger.content, incumbent.content, context)
+            if verdict is not None:
+                return verdict
+        gain = self._selection_score(challenger, request) - self._selection_score(incumbent, request)
+        margin = request.convergence_threshold
+        if gain > 0 and gain >= margin:
+            return Verdict("challenger", "heuristic", f"Scored {gain:.1f} points higher on the built-in heuristics.")
+        if gain < 0 and -gain >= margin:
+            return Verdict("incumbent", "heuristic", f"Scored {-gain:.1f} points higher on the built-in heuristics.")
+        return Verdict("tie", "heuristic", f"The score difference is below {margin:g} points.")
+
+    def _next_beam(
+        self, champion: VariantOut | None, shortlist: list[VariantOut], request: OptimizeRequest
+    ) -> list[VariantOut]:
+        """The champion plus the best others, preferring angles not already in the beam."""
+        beam = [champion] if champion else []
+        rest = [v for v in shortlist if v is not champion]
+        while rest and len(beam) < get_settings().beam_width:
+            used = {v.angle for v in beam}
+            pick = next((v for v in rest if v.angle not in used), rest[0])
+            beam.append(pick)
+            rest.remove(pick)
+        return beam
+
+    def _critique(self, beam: list[VariantOut]) -> None:
+        pending = [v for v in beam if v.score and not v.critic_directives]
+        directives = parallel_map(lambda v: self.critic.critique(v.content, v.score), pending)  # type: ignore[arg-type]
+        for variant, items in zip(pending, directives, strict=True):
+            variant.critic_directives = items
+
+    def _confirm_against_original(
+        self,
+        champion: VariantOut | None,
+        original: VariantOut | None,
+        last_verdict: Verdict | None,
+        request: OptimizeRequest,
+    ) -> tuple[VariantOut | None, ComparisonResult]:
+        """Preferences are not always transitive, so the final winner faces the original directly."""
+        if original is None:
+            return champion, ComparisonResult(outcome="no_original", best_score=self._attention(champion))
+        shared = {
+            "original_score": self._attention(original),
+            "judge_independent": self._judge_independent(),
+        }
+        if champion is None or champion is original:
+            return champion, ComparisonResult(
+                outcome="kept_original",
+                engine=last_verdict.engine if last_verdict else "heuristic",
+                reason="No rewrite clearly beat your original.",
+                best_score=self._attention(champion),
+                **shared,
+            )
+        if not original.is_safe:
+            return champion, ComparisonResult(
+                outcome="improved",
+                engine="heuristic",
+                reason="Your original did not pass the safety check.",
+                best_score=self._attention(champion),
+                **shared,
+            )
+        verdict = self._compare(champion, original, request)
+        winner = champion if verdict.winner == "challenger" else original
+        return winner, ComparisonResult(
+            outcome="improved" if winner is champion else "kept_original",
+            engine=verdict.engine,
+            reason=verdict.reason,
+            best_score=self._attention(winner),
+            **shared,
+        )
+
+    # -- helpers ----------------------------------------------------------------------
+    def _judge_independent(self) -> bool:
+        if self.pairwise is None:
+            return False
+        judge, writer = self.pairwise.provider, self.generation.provider
+        return (judge.name, judge.model) != (writer.name, writer.model)
+
+    @staticmethod
+    def _attention(variant: VariantOut | None) -> float:
+        return variant.score.attention_coefficient if variant and variant.score else 0.0
+
+    def _score(
+        self, text: str, emotions: dict[str, float] | None, request: OptimizeRequest, *, use_judge: bool
+    ) -> ScoreBreakdown:
+        return self.scoring.score_text(
+            text,
+            content_type=request.content_type,
+            tone=request.tone,
+            platform=request.platform,
+            emotions=emotions,
+            brand_terms=request.brand_terms,
+            use_judge=use_judge,
+        )
+
+    @staticmethod
+    def _quality_args(request: OptimizeRequest) -> tuple[list[str], str, str, str]:
+        return request.brand_terms, request.content_type, request.tone, request.platform
+
+    def _eligible(self, variant: VariantOut, request: OptimizeRequest) -> bool:
+        return variant.is_safe and passes_minimum_naturalness(variant.content, *self._quality_args(request))
 
     def _selection_score(self, variant: VariantOut, request: OptimizeRequest) -> float:
-        if not variant.score:
-            return 0.0
+        args = self._quality_args(request)
         return (
-            variant.score.attention_coefficient
-            - quality_penalty(
-                variant.content,
-                request.brand_terms,
-                request.content_type,
-                request.tone,
-                request.platform,
-            )
-            + instagram_persuasive_quality_bonus(
-                variant.content,
-                request.brand_terms,
-                request.content_type,
-                request.tone,
-                request.platform,
-            )
+            self._attention(variant)
+            - quality_penalty(variant.content, *args)
+            + instagram_persuasive_quality_bonus(variant.content, *args)
         )

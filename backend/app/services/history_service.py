@@ -53,7 +53,8 @@ class HistoryService:
                 return text
 
         best_variant_id = job.get("best_variant_id")
-        for variant in job.get("variants") or []:
+        candidates = [*(job.get("variants") or []), *([job["original"]] if job.get("original") else [])]
+        for variant in candidates:
             if variant.get("id") == best_variant_id or variant.get("is_best"):
                 return variant.get("content") or variant.get("text")
         return None

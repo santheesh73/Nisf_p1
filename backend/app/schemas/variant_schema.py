@@ -11,6 +11,8 @@ class VariantOut(BaseModel):
     content: str
     source: str = "local"
     is_safe: bool = True
+    angle: str | None = None  # persuasive strategy it was written from
+    parent_id: str | None = None  # variant it was rewritten from ("original" for the user's copy)
     score: ScoreBreakdown | None = None
     simulation: SimulationResultSchema | None = None
     critic_directives: list[CriticDirectiveSchema] = []

@@ -44,3 +44,6 @@ logs/
 .ruff_cache/
 .coverage.*
 coverage/
+
+# Blind-test output (ratings and answer key)
+backend/blind*/

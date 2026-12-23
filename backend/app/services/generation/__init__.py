@@ -1,3 +1,3 @@
-from app.services.generation.generation_service import GenerationService
+from app.services.generation.generation_service import GeneratedCopy, GenerationService, GenerationSpec
 
-__all__ = ["GenerationService"]
+__all__ = ["GeneratedCopy", "GenerationService", "GenerationSpec"]

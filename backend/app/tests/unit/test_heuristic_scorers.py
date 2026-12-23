@@ -155,7 +155,9 @@ def test_stuffing_penalty_signals():
 
 
 def test_stuffing_never_lowers_the_safety_dimension():
-    from app.utils.text_quality import quality_penalty
+    assert ScoringService(use_judge=False).score_text(STUFFED).safety == 100
 
-    safety = ScoringService(use_judge=False).score_text(STUFFED).safety
-    assert safety == max(0.0, 100 - quality_penalty(STUFFED))  # only the quality gate applies, not stuffing
+
+def test_copy_without_a_known_cta_is_not_called_unsafe():
+    text = "Know which customers will leave before they do. Insight shows you every Monday."
+    assert ScoringService(use_judge=False).score_text(text, content_type="ad").safety == 100

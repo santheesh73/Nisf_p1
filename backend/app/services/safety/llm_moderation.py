@@ -30,7 +30,9 @@ class LLMModerator:
     def check(self, text: str) -> dict | None:
         """Return ``{"safe", "flags"}`` or None when the LLM is unavailable/invalid."""
         try:
-            raw = self.provider.complete_json(SYSTEM_PROMPT, wrap_data("copy", text), max_tokens=120)
+            raw = self.provider.complete_json(
+                SYSTEM_PROMPT, wrap_data("copy", text), max_tokens=120, purpose="moderate"
+            )
             if raw is None:
                 return None
             verdict = ModerationVerdict.model_validate(json.loads(raw))

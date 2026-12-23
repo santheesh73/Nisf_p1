@@ -29,3 +29,9 @@ def count_syllables(word: str) -> int:
 
 def clamp(value: float, minimum: float = 0.0, maximum: float = 100.0) -> float:
     return round(max(minimum, min(maximum, value)), 2)
+
+
+def similarity(first: str, second: str) -> float:
+    """Jaccard overlap of the distinct words in two texts (1.0 = same vocabulary)."""
+    a, b = set(words(first)), set(words(second))
+    return len(a & b) / len(a | b) if a | b else 1.0

@@ -74,14 +74,17 @@ class Settings(BaseSettings):
     openai_api_key: str | None = None
     gemini_api_key: str | None = None
     huggingface_api_key: str | None = None
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
     openai_model: str = "gpt-4o-mini"
-    gemini_model: str = "gemini-1.5-flash"
+    gemini_model: str = "gemini-3.8-flash"
     huggingface_text_model: str = "mistralai/Mistral-7B-Instruct-v0.3"
     local_model: str = "nisf-deterministic-local"
     allow_llm_fallback: bool | None = None
     llm_call_timeout_seconds: float = Field(default=20.0, gt=0)
     llm_max_retries: int = Field(default=1, ge=0, le=5)
+    llm_max_parallel_calls: int = Field(default=6, ge=1, le=32)
+    # USD per 1M tokens, JSON: {"model-name": {"input": 0.0, "output": 0.0}}. Unlisted models report cost as unknown.
+    llm_prices: Annotated[dict[str, dict[str, float]], NoDecode] = Field(default_factory=dict)
 
     # --- Simulation (transformers) -------------------------------------------------------
     sentiment_model: str = "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
@@ -92,12 +95,18 @@ class Settings(BaseSettings):
     # --- Scoring -------------------------------------------------------------------------
     score_weights: Annotated[dict[str, float], NoDecode] = Field(default_factory=lambda: dict(DEFAULT_SCORE_WEIGHTS))
     enable_llm_judge: bool = True
+    # Judge with a different model than the writer so it cannot favour its own style. Unset = same as the writer.
+    judge_provider: str | None = None
+    judge_model: str | None = None
     judge_blend_weight: float = Field(default=0.7, ge=0.0, le=1.0)  # judge share; rest = heuristic
     judge_rubric_version: str = "v1"
     judge_cache_ttl_seconds: int = Field(default=86_400, ge=0)
     # Per iteration, only the top-K variants by heuristic score are sent to the LLM judge (0 = judge all).
     judge_top_k: int = Field(default=2, ge=0, le=10)
     enable_llm_moderation: bool = False
+
+    # Promising variants (the best plus the next, preferably another angle) rewritten each round.
+    beam_width: int = Field(default=2, ge=1, le=5)
 
     # --- Optimisation runtime ------------------------------------------------------------
     job_execution_mode: JobExecutionMode = "auto"
@@ -167,6 +176,29 @@ class Settings(BaseSettings):
         if abs(total - 1.0) > 0.01:
             raise ValueError(f"SCORE_WEIGHTS must sum to 1.0 (got {total:.3f}).")
         return merged
+
+    @field_validator("llm_prices", mode="before")
+    @classmethod
+    def _parse_prices(cls, value):
+        if not isinstance(value, str):
+            return value
+        try:
+            return json.loads(value) if value.strip() else {}
+        except json.JSONDecodeError as exc:
+            raise ValueError('LLM_PRICES must be JSON like {"model": {"input": 0.5, "output": 0.8}}.') from exc
+
+    @field_validator("llm_prices")
+    @classmethod
+    def _validate_prices(cls, value: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
+        for model, price in value.items():
+            if set(price) != {"input", "output"} or min(price.values()) < 0:
+                raise ValueError(f"LLM_PRICES[{model!r}] needs non-negative 'input' and 'output' prices.")
+        return value
+
+    @field_validator("judge_provider", "judge_model", mode="before")
+    @classmethod
+    def _blank_is_unset(cls, value):
+        return (value.strip() or None) if isinstance(value, str) else value
 
     @field_validator("app_env", "llm_provider", mode="before")
     @classmethod

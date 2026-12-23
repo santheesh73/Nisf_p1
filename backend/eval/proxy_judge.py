@@ -107,7 +107,7 @@ class ProxyJudgeProvider(BaseLLMProvider):
     def supports_json_completion(self) -> bool:
         return True
 
-    def complete_json(self, system: str, user: str, *, max_tokens: int = 900) -> str | None:
+    def complete_json(self, system: str, user: str, *, max_tokens: int = 900, purpose: str = "judge") -> str | None:
         copy_match = re.search(r'<user_data name="copy">\n(.*?)\n</user_data>', user, re.S)
         terms_match = re.search(r'<user_data name="brand_terms">\n(.*?)\n</user_data>', user, re.S)
         text = (copy_match.group(1) if copy_match else "").replace("&lt;", "<").replace("&gt;", ">")

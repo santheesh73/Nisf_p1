@@ -3,6 +3,7 @@ Result service — builds frontend-compatible result payloads from MongoDB
 optimization job documents and persists pipeline output into the job.
 """
 
+from app.core.constants import ORIGINAL_ID
 from app.core.notices import OFFLINE_PROVIDER_NOTICE
 from app.repositories.jobs import JobRepository
 from app.schemas.critic_schema import CriticDirectiveSchema
@@ -22,45 +23,38 @@ class ResultService:
     # Persist pipeline output
     # --------------------------------------------------------------------- #
 
+    @staticmethod
+    def _variant_doc(variant: VariantOut, fallback_id: str, context: dict[str, str]) -> dict:
+        simulation = None
+        if variant.simulation:
+            simulation = {
+                "sentiment": variant.simulation.sentiment.model_dump(),
+                "emotion": variant.simulation.emotions,
+                "emotion_engine": variant.simulation.emotion_engine,
+            }
+        return {
+            "id": variant.id or fallback_id,
+            "text": variant.content,
+            "iteration": variant.iteration,
+            "is_safe": variant.is_safe,
+            "angle": variant.angle,
+            "parent_id": variant.parent_id,
+            "metadata": {**context, "provider": variant.source},
+            "scores": variant.score.model_dump() if variant.score else None,
+            "simulation": simulation,
+            "is_best": False,
+        }
+
     def persist_result(self, job_id: str, result: dict) -> None:
         """Convert pipeline output into the nested MongoDB document shape and save."""
-        variants_out: list[dict] = []
+        context = {key: result.get(key, "") for key in ("content_type", "tone", "platform")}
+        variants_out = [
+            self._variant_doc(variant, f"v{index}", context)
+            for index, variant in enumerate(result["variants"], start=1)
+        ]
+        original = result.get("original")
+        original_out = self._variant_doc(original, ORIGINAL_ID, context) if original else None
         best_variant_id: str | None = None
-        content_type = result.get("content_type", "")
-        tone = result.get("tone", "")
-        platform = result.get("platform", "")
-
-        for index, variant_out in enumerate(result["variants"], start=1):
-            score_dict = variant_out.score.model_dump() if variant_out.score else None
-            sim_dict = None
-            if variant_out.simulation:
-                sim_dict = {
-                    "sentiment": {
-                        "label": variant_out.simulation.sentiment.label,
-                        "confidence": variant_out.simulation.sentiment.confidence,
-                    },
-                    "emotion": variant_out.simulation.emotions,
-                    "emotion_engine": variant_out.simulation.emotion_engine,
-                }
-                sim_dict["sentiment"]["engine"] = variant_out.simulation.sentiment.engine
-
-            variant_id = variant_out.id if hasattr(variant_out, "id") and variant_out.id else f"v{index}"
-            variant_doc = {
-                "id": variant_id,
-                "text": variant_out.content,
-                "iteration": variant_out.iteration,
-                "is_safe": variant_out.is_safe,
-                "metadata": {
-                    "content_type": content_type,
-                    "tone": tone,
-                    "platform": platform,
-                    "provider": variant_out.source,
-                },
-                "scores": score_dict,
-                "simulation": sim_dict,
-                "is_best": False,
-            }
-            variants_out.append(variant_doc)
 
         # Determine best variant
         best = result.get("best_variant")
@@ -70,7 +64,7 @@ class ResultService:
         if best:
             best_id = best.id if hasattr(best, "id") and best.id else variants_out[0]["id"]
             best_variant_id = best_id
-            for v in variants_out:
+            for v in [*variants_out, *([original_out] if original_out else [])]:
                 if v["id"] == best_id:
                     v["is_best"] = True
             if best.score:
@@ -84,6 +78,8 @@ class ResultService:
             "iteration_history": result["iteration_history"],
             "best_variant_id": best_variant_id,
             "scores": scores_out,
+            "original": original_out,
+            "comparison": result.get("comparison"),
         }
         self.repo.update(job_id, update)
 
@@ -99,31 +95,14 @@ class ResultService:
         best_variant_id = job_doc.get("best_variant_id")
 
         for v in job_doc.get("variants", []):
-            score = None
-            if v.get("scores"):
-                score = ScoreBreakdown(**v["scores"])
-            simulation = None
-            sim_data = v.get("simulation")
-            if sim_data and sim_data.get("sentiment"):
-                simulation = SimulationResultSchema(
-                    sentiment=SentimentResult(**sim_data["sentiment"]),
-                    emotions=sim_data.get("emotion", {}),
-                    emotion_engine=sim_data.get("emotion_engine", "heuristic"),
-                )
-            variants.append(
-                VariantOut(
-                    id=v.get("id"),
-                    iteration=v.get("iteration", 1),
-                    content=v.get("text", ""),
-                    source=v.get("metadata", {}).get("provider", "local"),
-                    is_safe=v.get("is_safe", True),
-                    score=score,
-                    simulation=simulation,
-                    critic_directives=directives if v.get("id") == best_variant_id else [],
-                )
-            )
+            variants.append(self._variant_out(v, directives if v.get("id") == best_variant_id else []))
+        original_doc = job_doc.get("original")
+        original = None
+        if original_doc:
+            original = self._variant_out(original_doc, directives if best_variant_id == ORIGINAL_ID else [])
 
-        best = next((v for v in variants if v.id == best_variant_id), None)
+        everything = [*variants, *([original] if original else [])]
+        best = next((v for v in everything if v.id == best_variant_id), None)
         if best is None and variants:
             best = max(
                 variants,
@@ -140,7 +119,33 @@ class ResultService:
             iteration_history=job_doc.get("iteration_history", []),
             error=job_doc.get("error_message"),
             provider=self._provider(variants),
+            original=original,
+            comparison=job_doc.get("comparison"),
+            llm_usage=job_doc.get("llm_usage"),
             notices=[OFFLINE_PROVIDER_NOTICE] if self._provider(variants) == "local" else [],
+        )
+
+    @staticmethod
+    def _variant_out(v: dict, directives: list[CriticDirectiveSchema]) -> VariantOut:
+        simulation = None
+        sim_data = v.get("simulation")
+        if sim_data and sim_data.get("sentiment"):
+            simulation = SimulationResultSchema(
+                sentiment=SentimentResult(**sim_data["sentiment"]),
+                emotions=sim_data.get("emotion", {}),
+                emotion_engine=sim_data.get("emotion_engine", "heuristic"),
+            )
+        return VariantOut(
+            id=v.get("id"),
+            iteration=v.get("iteration", 1),
+            content=v.get("text", ""),
+            source=v.get("metadata", {}).get("provider", "local"),
+            is_safe=v.get("is_safe", True),
+            angle=v.get("angle"),
+            parent_id=v.get("parent_id"),
+            score=ScoreBreakdown(**v["scores"]) if v.get("scores") else None,
+            simulation=simulation,
+            critic_directives=directives,
         )
 
     @staticmethod

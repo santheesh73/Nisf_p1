@@ -9,7 +9,7 @@ def test_generate_text_api_uses_groq_provider_when_configured(monkeypatch, auth_
 
     class FakeCompletions:
         def create(self, **kwargs):
-            assert kwargs["model"] == "llama-3.3-70b-versatile"
+            assert kwargs["model"] == "openai/gpt-oss-120b"
             message = types.SimpleNamespace(
                 content='["Move faster with NISF-built copy.", "Turn ideas into polished campaigns."]'
             )
@@ -27,7 +27,7 @@ def test_generate_text_api_uses_groq_provider_when_configured(monkeypatch, auth_
     monkeypatch.setitem(sys.modules, "groq", fake_groq_module)
     monkeypatch.setenv("LLM_PROVIDER", "groq")
     monkeypatch.setenv("GROQ_API_KEY", "test-key")
-    monkeypatch.setenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    monkeypatch.setenv("GROQ_MODEL", "openai/gpt-oss-120b")
     get_settings.cache_clear()
     client = auth_client
 
@@ -45,7 +45,7 @@ def test_generate_text_api_uses_groq_provider_when_configured(monkeypatch, auth_
     assert response.status_code == 200
     payload = response.json()
     assert payload["provider"] == "groq"
-    assert payload["model"] == "llama-3.3-70b-versatile"
+    assert payload["model"] == "openai/gpt-oss-120b"
     assert payload["variant_count"] == 2
 
     get_settings.cache_clear()

@@ -277,3 +277,47 @@ def test_missing_key_falls_back_or_raises(settings_override):
 
 def test_settings_cache_is_cleared_between_tests():
     assert get_settings().llm_provider == "local"
+
+
+def test_reasoning_models_get_token_headroom(monkeypatch, fake_groq, settings_override):
+    settings_override(llm_provider="groq", groq_api_key="k", groq_model="openai/gpt-oss-120b")
+    get_llm_provider().complete_json("s", "u", max_tokens=250)
+    assert fake_groq[-1]["reasoning_effort"] == "low" and fake_groq[-1]["max_tokens"] == 250 + 1024
+    settings_override(groq_model="some/plain-model")
+    get_llm_provider().complete_json("s", "u", max_tokens=250)
+    assert "reasoning_effort" not in fake_groq[-1] and fake_groq[-1]["max_tokens"] == 250
+
+
+def test_token_usage_is_read_from_the_api_response():
+    from app.core.llm_usage import track_usage
+
+    openai = OpenAIProvider(
+        "k",
+        "m",
+        client=_client(
+            lambda r: httpx.Response(
+                200,
+                json={
+                    "choices": [{"message": {"content": "{}"}}],
+                    "usage": {"prompt_tokens": 11, "completion_tokens": 7},
+                },
+            )
+        ),
+    )
+    gemini = GeminiProvider(
+        "k",
+        "m",
+        client=_client(
+            lambda r: httpx.Response(
+                200,
+                json={
+                    "candidates": [{"content": {"parts": [{"text": "{}"}]}}],
+                    "usageMetadata": {"promptTokenCount": 5, "candidatesTokenCount": 3, "thoughtsTokenCount": 40},
+                },
+            )
+        ),
+    )
+    with track_usage() as usage:
+        openai.complete_json("s", "u")
+        gemini.complete_json("s", "u")
+    assert [(c.prompt_tokens, c.completion_tokens) for c in usage.calls] == [(11, 7), (5, 43)]  # thinking is billed too

@@ -2,7 +2,7 @@
 
 from app.core.config import get_settings
 from app.core.constants import ENGINE_HEURISTIC, ENGINE_HYBRID, SCORE_DIMENSIONS
-from app.providers.llm import get_llm_provider
+from app.providers.llm import get_judge_provider
 from app.schemas.score_schema import DimensionDetail, ScoreBreakdown
 from app.services.scoring.brand_fit_scorer import BrandFitScorer
 from app.services.scoring.clarity_scorer import ClarityScorer
@@ -32,7 +32,7 @@ class ScoringService:
         settings = get_settings()
         enabled = settings.enable_llm_judge if use_judge is None else use_judge
         if judge is None and enabled:
-            provider = get_llm_provider()
+            provider = get_judge_provider()
             judge = LLMJudgeScorer(provider) if provider.supports_json_completion else None
         self.judge = judge if enabled else None
 
@@ -79,8 +79,8 @@ class ScoringService:
             base = heuristic[name]
             judgement = judged.dimensions[name] if judged else None
             blended = clamp(weight * judgement.score + (1 - weight) * base) if judgement else base
-            # Stuffing says nothing about whether the copy is unsafe, so safety is exempt from it.
-            final = clamp(blended - penalty - (0.0 if name == "safety" else stuffing))
+            # Clumsy, off-format or keyword-stuffed copy is bad copy, not unsafe copy: safety is exempt.
+            final = blended if name == "safety" else clamp(blended - penalty - stuffing)
             dimensions[name] = final
             details[name] = DimensionDetail(
                 score=final,

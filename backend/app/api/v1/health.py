@@ -57,11 +57,12 @@ def _check_celery() -> dict[str, Any]:
 
 
 def _check_llm() -> dict[str, Any]:
-    from app.providers.llm import get_llm_provider
+    from app.providers.llm import get_judge_provider, get_llm_provider
 
     settings = get_settings()
     try:
         provider = get_llm_provider()
+        judge = get_judge_provider()
     except RuntimeError as exc:
         return {"status": "down", "requested": settings.llm_provider, "error": str(exc)}
     degraded = provider.name != settings.llm_provider
@@ -70,7 +71,9 @@ def _check_llm() -> dict[str, Any]:
         "requested": settings.llm_provider,
         "active": provider.name,
         "model": provider.model,
-        "judge_enabled": bool(settings.enable_llm_judge and provider.supports_json_completion),
+        "judge_enabled": bool(settings.enable_llm_judge and judge.supports_json_completion),
+        "judge": f"{judge.name}/{judge.model}",
+        "judge_independent": (judge.name, judge.model) != (provider.name, provider.model),
     }
 
 

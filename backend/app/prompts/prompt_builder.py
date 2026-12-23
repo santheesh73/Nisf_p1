@@ -17,6 +17,16 @@ CRITIC_SYSTEM_PROMPT = (
 )
 
 
+# Distinct persuasive strategies, so one round explores different ideas instead of rewording one.
+ANGLES: dict[str, str] = {
+    "pain_point": "Open on a frustration the reader already feels, then show how the product removes it.",
+    "outcome": "Lead with the concrete result the reader gets, before saying how it works.",
+    "proof": "Lead with the most specific fact, number or guarantee ALREADY PRESENT in the source material.",
+    "curiosity": "Open with a surprising but honest question or contrast that makes the reader want the next line.",
+    "moment": "Put the reader in one specific, recognisable everyday moment where the product matters.",
+}
+
+
 class PromptBuilder:
     BANNED_PHRASES = (
         "revolutionize your life",
@@ -46,13 +56,14 @@ class PromptBuilder:
         count: int,
         brand_terms: list[str] | None = None,
         directives: list[CriticDirectiveSchema] | None = None,
+        angle: str | None = None,
     ) -> list[dict[str, str]]:
         return [
             {"role": "system", "content": GENERATION_SYSTEM_PROMPT},
             {
                 "role": "user",
                 "content": self.build_generation_prompt(
-                    source_text, content_type, tone, platform, count, brand_terms, directives
+                    source_text, content_type, tone, platform, count, brand_terms, directives, angle
                 ),
             },
         ]
@@ -66,9 +77,11 @@ class PromptBuilder:
         count: int,
         brand_terms: list[str] | None = None,
         directives: list[CriticDirectiveSchema] | None = None,
+        angle: str | None = None,
     ) -> str:
         terms = ", ".join(brand_terms or []) or "none provided"
         directive_text = self.directive_summary(directives) or "none"
+        angle_line = f"Persuasive angle for every variant: {ANGLES[angle]}\n" if angle else ""
         return (
             f"Generate exactly {count} distinct marketing copy variants as a JSON array of plain strings.\n\n"
             f"Source material (data):\n{wrap_data('source', source_text)}\n\n"
@@ -77,7 +90,10 @@ class PromptBuilder:
             "Each variant must use clear, natural language, a distinct hook, a specific product benefit, "
             "strong readability, and a persuasive emotional angle grounded in real outcomes.\n"
             f"Apply this tone strongly: {self.tone_guidance(tone)}\n"
+            f"{angle_line}"
             f"CTA rule: {self.cta_guidance(content_type)}\n"
+            "Use only facts found in the source material: never invent numbers, features, testimonials, awards, "
+            "discounts or guarantees.\n"
             "Prefer concrete outcomes over vague claims. Avoid repeated opening phrases, generic filler, "
             "robotic wording, placeholders, weak punctuation, and vague corporate language.\n"
             f"Do not use these phrases or close variants of them: {', '.join(self.BANNED_PHRASES)}.\n"

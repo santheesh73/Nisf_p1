@@ -3,12 +3,11 @@
 import json
 import logging
 import re
-import threading
-import time
 
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from app.core.cache import cache
+from app.core.circuit_breaker import CircuitBreaker
 from app.core.config import get_settings
 from app.core.constants import SCORE_DIMENSIONS
 from app.core.prompting import wrap_data
@@ -52,13 +51,11 @@ class LLMJudgeScorer:
 
     def __init__(self, provider: BaseLLMProvider) -> None:
         self.provider = provider
-        self._failures = 0
-        self._open_until = 0.0
-        self._lock = threading.Lock()
+        self.breaker = CircuitBreaker(BREAKER_FAILURE_THRESHOLD, BREAKER_COOLDOWN_SECONDS)
 
     @property
     def available(self) -> bool:
-        return self.provider.supports_json_completion and time.monotonic() >= self._open_until
+        return self.provider.supports_json_completion and self.breaker.closed
 
     def cache_key(self, text: str, content_type: str, tone: str, platform: str, brand_terms: list[str] | None) -> str:
         settings = get_settings()
@@ -134,13 +131,8 @@ class LLMJudgeScorer:
         return output
 
     def _record_failure(self, exc: Exception) -> None:
-        with self._lock:
-            self._failures += 1
-            if self._failures >= BREAKER_FAILURE_THRESHOLD:
-                self._open_until = time.monotonic() + BREAKER_COOLDOWN_SECONDS
-                self._failures = 0
+        self.breaker.record_failure()
         logger.warning("judge_unavailable_using_heuristics", extra={"error": str(exc)})
 
     def _record_success(self) -> None:
-        with self._lock:
-            self._failures = 0
+        self.breaker.record_success()

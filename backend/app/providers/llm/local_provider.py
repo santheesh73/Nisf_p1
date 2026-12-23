@@ -21,6 +21,7 @@ class LocalLLMProvider(CopyStyleMixin, BaseLLMProvider):
         count: int,
         brand_terms: list[str] | None = None,
         directives: list[CriticDirectiveSchema] | None = None,
+        angle: str | None = None,  # templates already rotate through fixed styles
     ) -> list[str]:
         clean = self._clean_source(source_text)
         subject = self._subject(clean, brand_terms)

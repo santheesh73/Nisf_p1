@@ -17,6 +17,7 @@ class BaseLLMProvider(ABC):
         count: int,
         brand_terms: list[str] | None = None,
         directives: list[CriticDirectiveSchema] | None = None,
+        angle: str | None = None,
     ) -> list[str]:
         raise NotImplementedError
 
@@ -31,6 +32,6 @@ class BaseLLMProvider(ABC):
         """True when ``complete_json`` calls a real model (the judge/moderator need this)."""
         return False
 
-    def complete_json(self, system: str, user: str, *, max_tokens: int = 900) -> str | None:
+    def complete_json(self, system: str, user: str, *, max_tokens: int = 900, purpose: str = "judge") -> str | None:
         """Run one temperature-0 JSON completion. Providers without a model return None."""
         return None

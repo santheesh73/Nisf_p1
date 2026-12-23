@@ -8,6 +8,7 @@ from app.core.config import get_settings
 from app.core.constants import TERMINAL_JOB_STATUSES, JobStatus
 from app.core.context import job_id_var, request_id_var
 from app.core.exceptions import JobCancelledError, JobTimeoutError
+from app.core.llm_usage import track_usage
 from app.pipelines.text import TextPipeline
 from app.schemas.optimize_schema import OptimizeRequest
 from app.services.job_service import JobService, ProgressTracker
@@ -64,7 +65,11 @@ def execute_text_optimization(job_id: str, request_id: str | None = None) -> dic
             deadline=time.monotonic() + settings.job_timeout_seconds,
             timeout_seconds=settings.job_timeout_seconds,
         )
-        result = TextPipeline().optimize(request, hooks=hooks)
+        with track_usage() as usage:
+            try:
+                result = TextPipeline().optimize(request, hooks=hooks)
+            finally:
+                jobs.save_llm_usage(job_id, usage.summary())  # failed and cancelled jobs cost money too
         results.persist_result(job_id, result)
         jobs.update_job_status(job_id, JobStatus.COMPLETED)
         logger.info(

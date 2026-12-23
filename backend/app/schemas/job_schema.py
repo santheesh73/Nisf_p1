@@ -1,3 +1,5 @@
+from typing import Any, Literal
+
 from pydantic import BaseModel, Field
 
 from app.schemas.critic_schema import CriticDirectiveSchema
@@ -29,6 +31,17 @@ class IterationHistoryItem(BaseModel):
     stop_reason: str | None = None
 
 
+class ComparisonResult(BaseModel):
+    """Head-to-head result of the returned copy against the user's original."""
+
+    outcome: Literal["improved", "kept_original", "no_original"]
+    engine: Literal["llm", "heuristic"] | None = None
+    reason: str | None = None
+    original_score: float | None = None
+    best_score: float | None = None
+    judge_independent: bool = False  # True when a different model judged than wrote
+
+
 class JobResultResponse(BaseModel):
     job_id: str
     status: str
@@ -39,4 +52,7 @@ class JobResultResponse(BaseModel):
     iteration_history: list[dict]
     error: str | None = None
     provider: str | None = None  # provider that actually produced the variants
+    original: VariantOut | None = None  # the user's own copy, scored like every variant
+    comparison: ComparisonResult | None = None
+    llm_usage: dict[str, Any] | None = None
     notices: list[str] = Field(default_factory=list)

@@ -141,7 +141,7 @@ def test_judge_disabled_by_setting(settings_override):
 def test_judge_is_built_automatically_for_llm_providers(monkeypatch):
     from app.services.scoring import scoring_service
 
-    monkeypatch.setattr(scoring_service, "get_llm_provider", lambda: ScriptedProvider())
+    monkeypatch.setattr(scoring_service, "get_judge_provider", lambda: ScriptedProvider())
     assert ScoringService().judge is not None
 
 

@@ -61,6 +61,9 @@ MAX_BRAND_TERMS = 20
 MAX_BRAND_TERM_CHARS = 60
 MAX_LABEL_CHARS = 40
 
+ORIGINAL_ID = "original"  # variant id/source of the user's own copy
+NEAR_DUPLICATE_SIMILARITY = 0.9  # token overlap above which a variant adds nothing new
+
 # --- Quality gates ----------------------------------------------------------------------
 MIN_SAFE_SAFETY_SCORE = 70.0
 DIRTY_COPY_PENALTY_THRESHOLD = 35.0

@@ -151,6 +151,9 @@ class JobService:
             only_if_status_not=_TERMINAL_VALUES,
         )
 
+    def save_llm_usage(self, job_id: str, usage: dict) -> None:
+        self.repo.update(job_id, {"llm_usage": usage})
+
     def mark_failed(self, job_id: str, error: str) -> None:
         self.update_job_status(job_id, JobStatus.FAILED, error=error)
 
