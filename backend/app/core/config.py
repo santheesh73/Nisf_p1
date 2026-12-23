@@ -107,6 +107,8 @@ class Settings(BaseSettings):
     judge_top_k: int = Field(default=2, ge=0, le=10)
     enable_llm_moderation: bool = False
 
+    # Check claims against the user's text and brief before copy can win; one correction is attempted.
+    enable_fact_check: bool = True
     # Promising variants (the best plus the next, preferably another angle) rewritten each round.
     beam_width: int = Field(default=2, ge=1, le=5)
 

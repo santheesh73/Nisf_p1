@@ -6,12 +6,10 @@ counts; anything else is a tie.
 """
 
 import json
-import logging
-import re
 from dataclasses import dataclass
 from typing import Literal
 
-from pydantic import BaseModel, Field, ValidationError, field_validator
+from pydantic import BaseModel, Field, field_validator
 
 from app.core.cache import cache
 from app.core.circuit_breaker import CircuitBreaker
@@ -19,10 +17,9 @@ from app.core.config import get_settings
 from app.core.parallel import parallel_map
 from app.core.prompting import DATA_NOTICE, wrap_data
 from app.providers.llm.base_llm_provider import BaseLLMProvider
+from app.services.scoring.json_judge import ask_json
 from app.services.scoring.rubric import CONTENT_TYPE_HINTS, PLATFORM_HINTS, TONE_HINTS
 from app.utils.hash_utils import stable_hash
-
-logger = logging.getLogger(__name__)
 
 PROMPT_VERSION = "p1"  # bump when the wording changes: it is part of the cache key
 MAX_TOKENS = 250
@@ -116,29 +113,7 @@ class PairwiseJudge:
             f"Brand terms:\n{wrap_data('brand_terms', ', '.join(context.brand_terms) or 'none')}\n\n"
             f"A:\n{wrap_data('A', a)}\n\nB:\n{wrap_data('B', b)}"
         )
-        for _attempt in range(2):  # one retry, only for malformed JSON
-            try:
-                raw = self.provider.complete_json(system, user, max_tokens=MAX_TOKENS, purpose="compare")
-            except Exception as exc:
-                self.breaker.record_failure()
-                logger.warning("pairwise_judge_unavailable", extra={"error": str(exc)})
-                return None
-            answer = self._parse(raw)
-            if answer is not None:
-                self.breaker.record_success()
-                return answer
-        self.breaker.record_failure()
-        return None
-
-    @staticmethod
-    def _parse(raw: str | None) -> _Answer | None:
-        match = re.search(r"\{[\s\S]*\}", raw or "")
-        if not match:
-            return None
-        try:
-            return _Answer.model_validate(json.loads(match.group(0)))
-        except (ValidationError, json.JSONDecodeError):
-            return None
+        return ask_json(self.provider, self.breaker, _Answer, system, user, max_tokens=MAX_TOKENS, purpose="compare")
 
     def _cache_key(self, challenger: str, incumbent: str, context: CopyContext) -> str:
         parts = [challenger, incumbent, *map(str, (context.content_type, context.tone, context.platform))]

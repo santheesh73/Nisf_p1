@@ -70,6 +70,16 @@ describe("JobResult evidence", () => {
     expect(screen.queryByText("The new copy beat your original")).not.toBeInTheDocument();
   });
 
+  it("quotes the claim that got a variant rejected", async () => {
+    const issues = [{ quote: "for just $49", problem: "Your text says from $49." }];
+    const bad = { ...winner, id: "v2", content: "Bad", fact_check: { status: "rejected", engine: "llm", issues } };
+    const good = { ...winner, fact_check: { status: "passed", engine: "rules", issues: [] } };
+    await show({ best_variant: good, variants: [good, bad] });
+    expect(screen.getByText("Rejected: makes claims you didn't")).toBeInTheDocument();
+    expect(screen.getByText(/for just \$49/)).toBeInTheDocument();
+    expect(screen.getAllByText("Numbers match your text; other claims not checked")).toHaveLength(2);
+  });
+
   it("never shows an unknown cost as zero", async () => {
     await show({ llm_usage: { ...usage, cost_usd: null } });
     expect(screen.getByText("Unknown (set LLM_PRICES)")).toBeInTheDocument();

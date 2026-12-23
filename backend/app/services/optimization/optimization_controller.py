@@ -16,11 +16,13 @@ from app.core.exceptions import JobCancelledError, JobTimeoutError
 from app.core.parallel import parallel_map
 from app.prompts.prompt_builder import ANGLES
 from app.providers.llm import get_judge_provider
+from app.schemas.fact_schema import FactCheckResult
 from app.schemas.job_schema import ComparisonResult
 from app.schemas.optimize_schema import OptimizeRequest
 from app.schemas.score_schema import ScoreBreakdown
 from app.schemas.variant_schema import VariantOut
 from app.services.critic import CriticService
+from app.services.facts import FactChecker, FactSource
 from app.services.generation import GeneratedCopy, GenerationService, GenerationSpec
 from app.services.optimization.convergence_detector import ConvergenceDetector
 from app.services.safety import SafetyService
@@ -31,6 +33,7 @@ from app.utils.text_quality import (
     instagram_persuasive_quality_bonus,
     is_dirty_final_copy,
     passes_minimum_naturalness,
+    polish_marketing_copy,
     quality_penalty,
 )
 from app.utils.text_utils import similarity
@@ -71,12 +74,11 @@ class OptimizationController:
         self.critic = CriticService()
         self.safety = SafetyService()
         self.convergence = ConvergenceDetector()
-        self.pairwise: PairwiseJudge | None = None
+        judge = get_judge_provider()
         settings = get_settings()
-        if settings.enable_llm_judge:
-            judge = get_judge_provider()
-            if judge.supports_json_completion:
-                self.pairwise = PairwiseJudge(judge)
+        use_judge = settings.enable_llm_judge and judge.supports_json_completion
+        self.pairwise = PairwiseJudge(judge) if use_judge else None
+        self.facts = FactChecker(judge, self.generation.provider) if settings.enable_fact_check else None
 
     # -- main loop --------------------------------------------------------------------
     def optimize(self, request: OptimizeRequest, hooks: OptimizeHooks | None = None) -> dict:
@@ -244,9 +246,11 @@ class OptimizationController:
             key=lambda v: self._selection_score(v, request),
             reverse=True,
         )
-        if self.scoring.judge is None:
-            return eligible
-        top = eligible[: get_settings().judge_top_k or None]
+        judged = self.scoring.judge is not None
+        top = eligible[: get_settings().judge_top_k or None] if judged else eligible
+        top = self._keep_truthful(top, request)
+        if not judged:
+            return sorted(top, key=lambda v: self._selection_score(v, request), reverse=True)
         scores = parallel_map(
             lambda v: self._score(v.content, v.simulation.emotions if v.simulation else None, request, use_judge=True),
             top,
@@ -259,6 +263,51 @@ class OptimizationController:
         return sorted(
             (v for v in hybrid or top if v.is_safe), key=lambda v: self._selection_score(v, request), reverse=True
         )
+
+    def _keep_truthful(self, variants: list[VariantOut], request: OptimizeRequest) -> list[VariantOut]:
+        """Drop copy whose claims the user never made, after one attempt to correct it."""
+        if self.facts is None:
+            return variants
+        facts = self.facts
+        source = FactSource(request.text, request.brief, tuple(request.brand_terms))
+        reports = parallel_map(lambda v: facts.check(v.content, source), variants)
+        failed = []
+        for variant, report in zip(variants, reports, strict=True):
+            variant.fact_check = FactCheckResult(
+                status="rejected" if report.issues else "passed",
+                engine="llm" if report.llm_checked else "rules",
+                issues=list(report.issues),
+            )
+            if report.issues:
+                failed.append((variant, report))
+
+        corrections = parallel_map(lambda pair: facts.repair(pair[0].content, pair[1].issues, source), failed)
+        corrected = []
+        for (variant, _), text in zip(failed, corrections, strict=True):
+            if text and self._apply_correction(variant, text, request):
+                corrected.append(variant)
+        for variant, report in zip(
+            corrected, parallel_map(lambda v: facts.check(v.content, source), corrected), strict=True
+        ):
+            assert variant.fact_check is not None  # set above
+            was_llm = variant.fact_check.engine == "llm"
+            if report.issues:
+                variant.fact_check.issues = list(report.issues)  # what is still wrong with the text shown
+            elif report.llm_checked or not was_llm:  # numbers alone can't clear a claim the model rejected
+                variant.fact_check.status = "corrected"
+        return [v for v in variants if v.fact_check and v.fact_check.status != "rejected"]
+
+    def _apply_correction(self, variant: VariantOut, text: str, request: OptimizeRequest) -> bool:
+        """Swap in corrected text if it still passes every gate a fresh variant has to pass."""
+        text = polish_marketing_copy(text, request.content_type, request.tone, request.platform, request.brand_terms)
+        if not text or not self.generation.safety.check_output(text)["safe"]:
+            return False
+        simulation = self.simulation.simulate(text)
+        score = self._score(text, simulation.emotions, request, use_judge=False)
+        if score.safety < MIN_SAFE_SAFETY_SCORE or is_dirty_final_copy(text, *self._quality_args(request)):
+            return False
+        variant.content, variant.simulation, variant.score = text, simulation, score
+        return True
 
     def _challenge(
         self, challengers: list[VariantOut], champion: VariantOut | None, request: OptimizeRequest

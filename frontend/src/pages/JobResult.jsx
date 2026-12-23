@@ -10,6 +10,7 @@ import CriticFeedbackPanel from "../components/critic/CriticFeedbackPanel";
 import EngineBadge from "../components/common/EngineBadge";
 import LlmUsageCard from "../components/jobs/LlmUsageCard";
 import ComparisonCard from "../components/variants/ComparisonCard";
+import FactCheckNote from "../components/variants/FactCheckNote";
 import NoticeBanner from "../components/common/NoticeBanner";
 import ScoreExplanation from "../components/scores/ScoreExplanation";
 import SimulationSummary from "../components/simulation/SimulationSummary";
@@ -179,6 +180,7 @@ export default function JobResult() {
             <p className="mt-4 whitespace-pre-wrap text-lg font-semibold leading-8 text-slate-900">
               {bestText || "No best variant content returned."}
             </p>
+            <FactCheckNote check={result?.best_variant?.fact_check} />
           </Card>
 
           <ComparisonCard comparison={result?.comparison} original={result?.original} best={result?.best_variant} />
@@ -221,6 +223,7 @@ export default function JobResult() {
                       <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-700">
                         {getVariantText(variant) || "No variant content returned."}
                       </p>
+                      <FactCheckNote check={variant?.fact_check} />
                       {scoreEntries(variantScores).length > 0 && (
                         <div className="mt-3 flex flex-wrap gap-2">
                           {scoreEntries(variantScores).map(([key, value]) => (

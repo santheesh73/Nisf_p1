@@ -35,11 +35,20 @@ class FakeWorld(ChatLLMProvider):
 
     name = "fake"
 
-    def __init__(self, prefers=lambda a, b: a != ORIGINAL, model="writer", generate=None):
+    def __init__(
+        self,
+        prefers=lambda a, b: a != ORIGINAL,
+        model="writer",
+        generate=None,
+        unsupported=lambda copy: None,
+        repaired=None,
+    ):
         self.model = model
         super().__init__()
         self.prefers = prefers
         self.generate = generate
+        self.unsupported = unsupported  # copy -> offending quote or None
+        self.repaired = repaired
         self.prompts_seen: list[str] = []
         self.lock = threading.Lock()
         self.rewrites = 0
@@ -54,6 +63,13 @@ class FakeWorld(ChatLLMProvider):
             b = user.split('<user_data name="B">\n')[1].split("\n</user_data>")[0]
             winner = "A" if self.prefers(a, b) else "B" if self.prefers(b, a) else "TIE"
             return json.dumps({"reason": "It names a concrete benefit.", "winner": winner})
+        if "strict fact-checker" in system:
+            copy = user.split('<user_data name="copy">\n')[1].split("\n</user_data>")[0]
+            quote = self.unsupported(copy)
+            claims = [{"quote": quote, "supported": False, "problem": "Not in the source."}] if quote else []
+            return json.dumps({"claims": [{"quote": "teams", "supported": True}, *claims]})
+        if "You correct advertising copy" in system:
+            return json.dumps({"copy": self.repaired or "still wrong"})
         if "calibrated marketing-copy judge" in system:
             return judge_json(75)
         if "senior copy critic" in system:
@@ -397,7 +413,8 @@ def test_api_returns_original_comparison_angles_and_usage(auth_client, world):
     result = _run_job(auth_client, variant_count=5)
     assert result["original"]["content"] == ORIGINAL and result["comparison"]["outcome"] == "improved"
     assert result["best_variant"]["angle"] in {"pain_point", "outcome", "proof", "curiosity", "moment"}
-    assert result["llm_usage"]["calls"] == 12 and result["llm_usage"]["models"] == ["fake/writer"]
+    assert result["llm_usage"]["calls"] == 14  # 5 write, 2 check, 3 judge, 4 compare
+    assert result["llm_usage"]["models"] == ["fake/writer"]
     assert result["provider"] == "fake" and result["notices"] == []
 
 

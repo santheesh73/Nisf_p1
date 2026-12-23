@@ -39,6 +39,7 @@ class ResultService:
             "is_safe": variant.is_safe,
             "angle": variant.angle,
             "parent_id": variant.parent_id,
+            "fact_check": variant.fact_check.model_dump() if variant.fact_check else None,
             "metadata": {**context, "provider": variant.source},
             "scores": variant.score.model_dump() if variant.score else None,
             "simulation": simulation,
@@ -103,9 +104,11 @@ class ResultService:
 
         everything = [*variants, *([original] if original else [])]
         best = next((v for v in everything if v.id == best_variant_id), None)
-        if best is None and variants:
+        # Older jobs did not always store a winner. Never promote copy that failed a gate.
+        usable = [v for v in variants if v.is_safe and not (v.fact_check and v.fact_check.status == "rejected")]
+        if best is None and usable:
             best = max(
-                variants,
+                usable,
                 key=lambda variant: variant.score.attention_coefficient if variant.score else 0.0,
             )
 
@@ -143,6 +146,7 @@ class ResultService:
             is_safe=v.get("is_safe", True),
             angle=v.get("angle"),
             parent_id=v.get("parent_id"),
+            fact_check=v.get("fact_check"),
             score=ScoreBreakdown(**v["scores"]) if v.get("scores") else None,
             simulation=simulation,
             critic_directives=directives,
