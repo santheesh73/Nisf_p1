@@ -29,18 +29,23 @@ Each round:
 1. **Generate.** Round one makes one call per persuasive angle (pain point, outcome, proof, curiosity, moment); later rounds
    rewrite the `BEAM_WIDTH` best ideas using their own critic directives. Calls run in parallel; near-duplicates are dropped.
    Templates are never mixed into LLM output (a full fallback is labelled `local`).
-2. **Check and shortlist.** Safety rules, simulation and heuristic scores are free; the top `JUDGE_TOP_K` go to the LLM judge.
-3. **Challenge.** `PairwiseJudge` compares each shortlisted variant with the champion in both orders. Only a verdict that
+2. **Check and shortlist.** Safety rules, simulation and heuristic scores are free; the top `JUDGE_TOP_K` go on. Those that pass
+   the fact check are scored by the LLM judge.
+3. **Fact check.** `FactChecker` compares each shortlisted text with the user's own text, brief and brand terms (never with a parent
+   variant, so errors can't become sources). Free rules catch new numbers and dropped qualifiers; the judge model checks every
+   other claim. Failing copy gets one correction by the writer, passes the usual gates again and is re-checked; if it still
+   fails it is `rejected` and never judged. Without a model only numbers are checked, and the result says so.
+4. **Challenge.** `PairwiseJudge` compares each shortlisted variant with the champion in both orders. Only a verdict that
    survives the swap counts; ties keep the champion. Without an LLM, the heuristic score gain must reach
    `convergence_threshold`.
-4. **Critique** the next beam, unless this was the last round.
+5. **Critique** the next beam, unless this was the last round.
 
 It stops at `target_score`, when a later round produces no new champion, or at `max_iterations`. The final champion then faces
 the original directly, because preferences are not always transitive. The result carries `original`, `comparison`
 (`improved` | `kept_original` | `no_original`) and `llm_usage`. Cancel and deadline are checked between steps.
 
-With the defaults and four variants, a round costs about 4 writing, 2 scoring and 4 comparison calls, plus 2 critic calls
-between rounds. `LLMCall` records tokens, latency and cost for each one.
+With the defaults and four variants, a round costs about 4 writing, 2 fact-check, 2 scoring and 4 comparison calls, plus up to 4
+to correct and re-check, and 2 critic calls between rounds. `LLMCall` records tokens, latency and cost for each one.
 
 ## Scoring
 

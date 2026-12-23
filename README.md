@@ -11,7 +11,8 @@ flowchart LR
     O[Your original copy] --> S0[Score it like any variant] --> CH{{Champion}}
     O --> B[Write variants from distinct angles]
     B --> C[Safety check] --> D[Simulate reactions] --> E[Score and shortlist]
-    E --> F[Head to head against the champion, in both orders]
+    E --> FC[Fact check: correct once or reject]
+    FC --> F[Head to head against the champion, in both orders]
     F -->|clear win| CH
     CH --> G[Critic directives for the best 2 ideas]
     G -->|still improving| B
@@ -25,6 +26,7 @@ Every score and simulation result states which **engine** produced it (`hybrid`/
 
 - Async jobs: `POST /optimize` returns `202` + `job_id` immediately; real per-iteration progress, cancellation, per-job timeout, idempotency keys.
 - Proof against your original: every challenger is compared in both orders (A/B and B/A) and must win both; ties keep the current copy. Use a separate judge model (`JUDGE_PROVIDER`/`JUDGE_MODEL`) so the writer isn't marking its own work.
+- Fact check: every claim is compared with your text and brief. Copy that invents or changes facts (such as "from $49" becoming "just $49") is corrected once, then rejected. An AI check can miss things, so read copy before publishing.
 - Tokens, latency and cost recorded for every LLM call and shown per job.
 - Hybrid explainable scoring with per-dimension rationale and evidence quotes; keyword-stuffing resistant.
 - Safety: word-boundary moderation with a marketing-idiom allowlist, optional LLM moderation, prompt-injection filtering, and delimited `<user_data>` blocks in every prompt.
@@ -119,6 +121,8 @@ Full, commented lists: [`backend/.env.example`](backend/.env.example), [`.env.ex
 | `JUDGE_PROVIDER`, `JUDGE_MODEL` | writer's | Separate model for scoring and head-to-heads |
 | `LLM_PRICES` | empty | JSON prices per 1M tokens; without them cost is shown as unknown |
 | `BEAM_WIDTH`, `LLM_MAX_PARALLEL_CALLS` | `2`, `6` | Ideas kept per round; parallel LLM calls per job |
+| `ENABLE_FACT_CHECK` | `true` | Correct or reject copy with claims you never made |
+| `LLM_REQUESTS_PER_MINUTE` | `0` | Pace calls to your provider's limit (0 = off) |
 | `JUDGE_TOP_K` | `2` | Variants per iteration sent to the LLM judge (0 = all) |
 | `STALE_JOB_GRACE_SECONDS`, `QUEUED_JOB_TIMEOUT_SECONDS` | `120`, `1800` | When orphaned jobs are marked failed |
 | `PASSWORD_BREACH_CHECK` | `false` | Breached-password check on register (k-anonymity) |
@@ -165,6 +169,10 @@ cd ../frontend && npm run lint && npm run test && npm run build
 | hybrid (judge + heuristics) | 0.73 | −53.2 |
 
 > The offline judge is a deterministic rubric proxy, **not an LLM**, and the ratings are the author's subjective labels. Run `python -m eval.run_eval --judge configured` with an API key to measure a real model.
+
+### Fact check
+
+`python -m eval.fact_eval` runs the checker on 20 hand-labelled texts. With `qwen/qwen3.8-27b` on 23 December 2026 it caught 9 of 9 false texts it answered (one call got no answer) and cleared 9 of 10 faithful ones. That is a small sanity check, not a benchmark.
 
 ### Blind human test (the one that matters)
 

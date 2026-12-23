@@ -50,3 +50,7 @@ Short ADR-style records for choices made while hardening NISF.
 28. **Retired default models replaced:** Groq `openai/gpt-oss-120b`, Gemini `gemini-3.8-flash`. Both think before answering, so the
     providers add token headroom. OpenAI's `gpt-4o-mini` is due to shut down on 14 January 2027 and still needs a successor.
 29. **CI builds and exercises the real compose stack** (`scripts/smoke_stack.py`), without deploying anything.
+30. **Facts are a gate, not a score.** The first real runs turned "plans start at $49" into "for just $49", and the judge preferred
+    it. Persuasive false copy must not be able to win on points, so it is corrected or rejected before judging.
+31. **If no copy passes, NISF returns the original**, or nothing for brief-only jobs, rather than its least-bad false version.
+32. **Calls are paced per process** (`LLM_REQUESTS_PER_MINUTE`). A limiter shared between workers belongs with scaling.
