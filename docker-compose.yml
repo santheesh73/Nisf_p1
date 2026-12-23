@@ -22,6 +22,11 @@ x-backend-env: &backend-env
   TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.16.0.0/12}
   ENABLE_TRANSFORMERS: ${ENABLE_TRANSFORMERS:-false}
 
+x-backend-build: &backend-build
+  context: ./backend
+  args:
+    WITH_ML: ${WITH_ML:-false}
+
 services:
   mongodb:
     image: mongo:7
@@ -52,10 +57,7 @@ services:
       retries: 10
 
   backend:
-    build:
-      context: ./backend
-      args:
-        WITH_ML: ${WITH_ML:-false}
+    build: *backend-build
     image: nisf-backend:local
     restart: unless-stopped
     env_file:
@@ -72,6 +74,7 @@ services:
     # The Dockerfile HEALTHCHECK probes /health/live; compose waits on it below.
 
   worker:
+    build: *backend-build # same image; declared here too so compose never tries to pull it
     image: nisf-backend:local
     restart: unless-stopped
     command: ["celery", "-A", "app.workers.celery_app.celery_app", "worker", "--loglevel=INFO", "--concurrency=2"]

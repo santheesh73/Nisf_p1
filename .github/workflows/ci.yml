@@ -2,7 +2,7 @@ name: NISF CI
 
 on:
   push:
-    branches: ["main", "master", "fix/**"]
+    branches: ["main", "master", "fix/**", "claude/**"]
   pull_request:
 
 permissions:
@@ -80,3 +80,16 @@ jobs:
       - run: npm run format:check
       - run: npm run test
       - run: npm run build
+
+  stack:
+    # Builds the real images and runs one job through nginx -> API -> Celery -> MongoDB. Nothing is deployed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the compose stack
+        run: docker compose up -d --build --wait --wait-timeout 240
+      - name: Smoke test
+        run: python3 scripts/smoke_stack.py
+      - name: Logs on failure
+        if: failure()
+        run: docker compose ps -a && docker compose logs --tail 80
