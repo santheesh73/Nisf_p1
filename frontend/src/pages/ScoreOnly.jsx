@@ -12,8 +12,10 @@ import Textarea from "../components/common/Textarea";
 import EmotionBarChart from "../components/charts/EmotionBarChart";
 import SentimentPanel from "../components/simulation/SentimentPanel";
 import AttentionCoefficient from "../components/scores/AttentionCoefficient";
+import ScoreExplanation from "../components/scores/ScoreExplanation";
 import ScoreBreakdown from "../components/scores/ScoreBreakdown";
 import { CONTENT_TYPES, PLATFORMS, TONES } from "../utils/constants";
+import { labelize } from "../utils/scoreFormatter";
 import { parseBrandTerms } from "../utils/apiPayload";
 
 const initialForm = {
@@ -56,8 +58,9 @@ export default function ScoreOnly() {
 
   const scores = result?.scores || result?.score_breakdown || result || {};
   const attention = result?.attention_coefficient || scores?.attention_coefficient;
-  const sentiment = result?.sentiment || result?.simulation?.sentiment || {};
-  const emotion = result?.emotion || result?.simulation?.emotion || {};
+  const sentiment = result?.simulation?.sentiment || {};
+  const emotion = result?.simulation?.emotions || {};
+  const safety = result?.safety_check;
 
   return (
     <>
@@ -130,6 +133,9 @@ export default function ScoreOnly() {
                 </div>
                 <ScoreBreakdown scores={scores} />
               </Card>
+              <Card>
+                <ScoreExplanation scores={scores} />
+              </Card>
               <div className="grid gap-6 lg:grid-cols-2">
                 <Card>
                   <h2 className="mb-4 text-lg font-black">Sentiment</h2>
@@ -144,9 +150,13 @@ export default function ScoreOnly() {
                 <h2 className="mb-3 flex items-center gap-2 text-lg font-black">
                   <ShieldCheck className="h-5 w-5 text-slate-600" /> Safety Status
                 </h2>
-                <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">
-                  {result?.safety_status || result?.safety?.status || "No safety issue reported"}
-                </Badge>
+                {safety?.safe ? (
+                  <Badge className="border-emerald-300 bg-emerald-100/70 text-emerald-800">No safety issue found</Badge>
+                ) : (
+                  <p role="alert" className="text-sm font-semibold text-rose-700">
+                    {safety ? `Flagged: ${safety.flags.map(labelize).join(", ")}` : "Safety was not checked"}
+                  </p>
+                )}
               </Card>
             </>
           ) : (

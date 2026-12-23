@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, field_validator
 from app.core.cache import cache
 from app.core.circuit_breaker import CircuitBreaker
 from app.core.config import get_settings
+from app.core.formats import canonical_platform
 from app.core.parallel import parallel_map
 from app.core.prompting import DATA_NOTICE, wrap_data
 from app.providers.llm.base_llm_provider import BaseLLMProvider
@@ -56,7 +57,7 @@ class _Answer(BaseModel):
 def _system_prompt(context: CopyContext) -> str:
     type_hint = CONTENT_TYPE_HINTS.get(context.content_type.lower(), CONTENT_TYPE_HINTS["marketing"])
     tone_hint = TONE_HINTS.get(context.tone.lower(), TONE_HINTS["clear"])
-    platform_hint = PLATFORM_HINTS.get(context.platform.lower(), PLATFORM_HINTS["web"])
+    platform_hint = PLATFORM_HINTS.get(canonical_platform(context.platform), PLATFORM_HINTS["web"])
     return (
         "You compare two pieces of marketing copy, A and B, for the same campaign and decide which would "
         "work better on the target reader: clear offer, credible specifics, a reason to act, natural "
@@ -105,7 +106,9 @@ class PairwiseJudge:
             return Verdict("challenger", "llm", first.reason.strip())
         if first.winner == "B" and second.winner == "A":
             return Verdict("incumbent", "llm", first.reason.strip())
-        return Verdict("tie", "llm", "No clear winner once the order was swapped.")
+        if first.winner == second.winner == "TIE":
+            return Verdict("tie", "llm", "The judge saw no clear difference.")
+        return Verdict("tie", "llm", "The judge did not prefer the same text once the order was swapped.")
 
     def _ask(self, system: str, a: str, b: str, context: CopyContext) -> _Answer | None:
         user = (

@@ -30,10 +30,9 @@ from app.services.scoring import ScoringService
 from app.services.scoring.pairwise_judge import CopyContext, PairwiseJudge, Verdict
 from app.services.simulation import SimulationService
 from app.utils.text_quality import (
-    instagram_persuasive_quality_bonus,
+    clean_final_copy,
     is_dirty_final_copy,
     passes_minimum_naturalness,
-    polish_marketing_copy,
     quality_penalty,
 )
 from app.utils.text_utils import similarity
@@ -232,7 +231,7 @@ class OptimizationController:
                     parent_id=copy.parent_id,
                     is_safe=safety["safe"]
                     and score.safety >= MIN_SAFE_SAFETY_SCORE
-                    and not is_dirty_final_copy(copy.text, *self._quality_args(request)),
+                    and not is_dirty_final_copy(copy.text, request.brand_terms),
                     score=score,
                     simulation=simulation,
                 )
@@ -299,12 +298,12 @@ class OptimizationController:
 
     def _apply_correction(self, variant: VariantOut, text: str, request: OptimizeRequest) -> bool:
         """Swap in corrected text if it still passes every gate a fresh variant has to pass."""
-        text = polish_marketing_copy(text, request.content_type, request.tone, request.platform, request.brand_terms)
+        text = clean_final_copy(text)
         if not text or not self.generation.safety.check_output(text)["safe"]:
             return False
         simulation = self.simulation.simulate(text)
         score = self._score(text, simulation.emotions, request, use_judge=False)
-        if score.safety < MIN_SAFE_SAFETY_SCORE or is_dirty_final_copy(text, *self._quality_args(request)):
+        if score.safety < MIN_SAFE_SAFETY_SCORE or is_dirty_final_copy(text, request.brand_terms):
             return False
         variant.content, variant.simulation, variant.score = text, simulation, score
         return True
@@ -376,10 +375,12 @@ class OptimizationController:
             "judge_independent": self._judge_independent(),
         }
         if champion is None or champion is original:
+            # Say why: a rewrite can score higher and still lose, which looks like a bug if left unexplained.
+            detail = last_verdict.reason if last_verdict else "None of them passed the safety, quality and fact checks."
             return champion, ComparisonResult(
                 outcome="kept_original",
                 engine=last_verdict.engine if last_verdict else "heuristic",
-                reason="No rewrite clearly beat your original.",
+                reason=f"No rewrite clearly beat your original. {detail}".strip(),
                 best_score=self._attention(champion),
                 **shared,
             )
@@ -425,17 +426,8 @@ class OptimizationController:
             use_judge=use_judge,
         )
 
-    @staticmethod
-    def _quality_args(request: OptimizeRequest) -> tuple[list[str], str, str, str]:
-        return request.brand_terms, request.content_type, request.tone, request.platform
-
     def _eligible(self, variant: VariantOut, request: OptimizeRequest) -> bool:
-        return variant.is_safe and passes_minimum_naturalness(variant.content, *self._quality_args(request))
+        return variant.is_safe and passes_minimum_naturalness(variant.content, request.brand_terms)
 
     def _selection_score(self, variant: VariantOut, request: OptimizeRequest) -> float:
-        args = self._quality_args(request)
-        return (
-            self._attention(variant)
-            - quality_penalty(variant.content, *args)
-            + instagram_persuasive_quality_bonus(variant.content, *args)
-        )
+        return self._attention(variant) - quality_penalty(variant.content, request.brand_terms)

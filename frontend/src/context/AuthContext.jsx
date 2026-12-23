@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import * as authApi from "../api/authApi";
 import { setUnauthorizedHandler } from "../api/client";
 import { setCsrfToken } from "../api/csrf";
+import { setHistoryOwner } from "../utils/jobHistory";
 import { buildLoginUrl, DEFAULT_AFTER_LOGIN, readNext } from "../utils/returnUrl";
 
 const AuthContext = createContext(null);
@@ -23,11 +24,13 @@ export function AuthProvider({ children }) {
 
   const applySession = useCallback((payload) => {
     setCsrfToken(payload.csrf_token);
+    setHistoryOwner((payload.user ?? payload).id);
     setUser(payload.user ?? payload);
   }, []);
 
   const clearSession = useCallback(() => {
     setCsrfToken(null);
+    setHistoryOwner(null);
     setUser(null);
   }, []);
 
@@ -38,6 +41,7 @@ export function AuthProvider({ children }) {
       setAuthEnabled(config.auth_enabled);
       const me = await authApi.getMe();
       setCsrfToken(me.csrf_token);
+      setHistoryOwner(me.id);
       setUser({ id: me.id, email: me.email, name: me.name });
     } catch {
       clearSession(); // not signed in (401) or backend unreachable

@@ -26,18 +26,24 @@ const initialForm = {
   variant_count: 5,
 };
 
+// A template is guidance, not copy: it fills the brief and leaves the text for the user's own words.
+const formFromTemplate = (template) => {
+  if (!template) return initialForm;
+  const type = template.content_type === "ad" ? "ad_copy" : template.content_type;
+  const guidance = [template.description, template.prompt_pattern || template.prompt].filter(Boolean).join(" ");
+  return {
+    ...initialForm,
+    text: "",
+    brief: `${guidance}\nMy product: `,
+    brand_terms: "",
+    content_type: CONTENT_TYPES.includes(type) ? type : initialForm.content_type,
+  };
+};
+
 export default function OptimizeText() {
   const selectedTemplate = useTemplateStore((state) => state.selectedTemplate);
   const clearSelectedTemplate = useTemplateStore((state) => state.clearSelectedTemplate);
-  const seededForm = useMemo(
-    () => ({
-      ...initialForm,
-      text: selectedTemplate?.prompt || selectedTemplate?.description || initialForm.text,
-      brief: selectedTemplate?.description || initialForm.brief,
-      content_type: selectedTemplate?.content_type || initialForm.content_type,
-    }),
-    [selectedTemplate],
-  );
+  const seededForm = useMemo(() => formFromTemplate(selectedTemplate), [selectedTemplate]);
   const [form, setForm] = useState(seededForm);
   const [validationError, setValidationError] = useState("");
   const { startJob, loading, error } = useOptimizeJob();
@@ -46,8 +52,8 @@ export default function OptimizeText() {
 
   const submit = (event) => {
     event.preventDefault();
-    if (!form.text.trim() || !form.brief.trim()) {
-      setValidationError("Input text is required.");
+    if (!form.text.trim() && !form.brief.trim()) {
+      setValidationError("Add your text, a brief, or both.");
       return;
     }
     setValidationError("");
@@ -107,7 +113,7 @@ export default function OptimizeText() {
             onChange={(e) => update("text", e.target.value)}
             placeholder="Boost your brand with AI-powered marketing content."
             error={validationError}
-            helper="This is sent as text to the backend optimize API."
+            helper="Your current copy. NISF only replaces it if a rewrite beats it."
             className="min-h-[16rem]"
           />
           <Textarea

@@ -10,7 +10,7 @@ from app.core.circuit_breaker import CircuitBreaker
 from app.core.config import get_settings
 from app.core.prompting import DATA_NOTICE, wrap_data
 from app.providers.llm.base_llm_provider import BaseLLMProvider
-from app.schemas.fact_schema import FactIssue
+from app.schemas.fact_schema import FactCheckResult, FactIssue
 from app.services.facts.number_rules import check_numbers
 from app.services.scoring.json_judge import ask_json
 from app.utils.hash_utils import stable_hash
@@ -88,6 +88,14 @@ class FactChecker:
         known = " ".join(issue.quote.lower() for issue in issues)
         issues.extend(issue for issue in found if issue.quote.lower() not in known)
         return FactReport(tuple(issues), llm_checked=True)
+
+    def result(self, copy: str, source: FactSource) -> FactCheckResult:
+        report = self.check(copy, source)
+        return FactCheckResult(
+            status="rejected" if report.issues else "passed",
+            engine="llm" if report.llm_checked else "rules",
+            issues=list(report.issues),
+        )
 
     def repair(self, copy: str, issues: tuple[FactIssue, ...], source: FactSource) -> str | None:
         problems = "\n".join(f'- "{issue.quote}": {issue.problem}' for issue in issues)

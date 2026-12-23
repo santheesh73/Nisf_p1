@@ -1,5 +1,6 @@
 """Prompt construction. User-supplied text is always wrapped in delimited data blocks."""
 
+from app.core.formats import canonical_platform
 from app.core.prompting import DATA_NOTICE, escape_data, wrap_data
 from app.schemas.critic_schema import CriticDirectiveSchema
 
@@ -127,7 +128,7 @@ class PromptBuilder:
         return " ".join(d.rewrite_instruction for d in directives)
 
     def platform_guidance(self, content_type: str, platform: str) -> str:
-        normalized_platform = platform.lower()
+        normalized_platform = canonical_platform(platform)
         normalized_type = content_type.lower()
         if normalized_type == "ad_copy" and normalized_platform == "instagram":
             return (
@@ -136,13 +137,15 @@ class PromptBuilder:
                 "add audience/lifestyle relevance, keep it concise and modern, avoid corporate wording, "
                 "and end with a direct CTA."
             )
-        if normalized_platform in {"instagram", "tiktok", "x"}:
+        if normalized_platform in {"instagram", "tiktok", "x", "facebook"}:
             return "Use concise social copy with a strong first line, fast readability, and a direct action."
         if normalized_platform == "linkedin":
             return (
                 "Use professional, credible, benefit-led language that emphasizes productivity, reliability, "
                 "and clear outcomes without hype."
             )
+        if normalized_platform == "youtube":
+            return "Use short, spoken-style copy that opens a question the video answers, without clickbait."
         if normalized_platform == "email":
             return "Use useful, direct, scannable copy with low-friction language and a clear reason to click."
         if normalized_platform == "google_ads":

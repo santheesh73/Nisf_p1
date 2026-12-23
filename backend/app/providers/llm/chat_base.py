@@ -152,15 +152,7 @@ class ChatLLMProvider(BaseLLMProvider):
                     ),
                 }
                 variants = self._merge_unique(variants, self._request_variants(retry, count), count)
-            if variants and len(variants) < count:
-                variants = self._merge_unique(
-                    variants,
-                    self.fallback.generate_variants(
-                        source_text, content_type, tone, platform, count, brand_terms, directives
-                    ),
-                    count,
-                )
-            if variants:
+            if variants:  # possibly fewer than asked: templates must not be passed off as the model's work
                 return variants[:count]
             raise ValueError("no usable variants in the model response")
         except Exception as exc:

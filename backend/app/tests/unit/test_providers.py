@@ -109,11 +109,12 @@ def test_local_critic_defaults():
 # ---- generation through ChatLLMProvider --------------------------------------------------------
 
 
-def test_chat_provider_generates_parses_and_pads_with_fallback():
-    provider = ScriptedProvider(['["Save time with TeamFlow today.", "Plan sprints in minutes with TeamFlow."]', "[]"])
+def test_chat_provider_returns_fewer_variants_rather_than_adding_templates():
+    replies = ['["Save time with TeamFlow today.", "Plan sprints in minutes with TeamFlow."]', "[]"]
+    provider = ScriptedProvider(replies)
     variants = provider.generate_variants("TeamFlow planning tool", "ad", "clear", "web", 3, ["TeamFlow"])
-    assert len(variants) == 3 and variants[0] == "Save time with TeamFlow today."
-    assert provider.last_provider_name == "scripted"
+    assert variants == ["Save time with TeamFlow today.", "Plan sprints in minutes with TeamFlow."]
+    assert len(provider.calls) == 2 and provider.last_provider_name == "scripted"
 
 
 def test_chat_provider_falls_back_to_local_on_errors_when_allowed():

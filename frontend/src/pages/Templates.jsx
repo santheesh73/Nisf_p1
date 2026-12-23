@@ -47,7 +47,7 @@ export default function Templates() {
 
   const useTemplate = (template) => {
     setSelectedTemplate(template);
-    navigate("/generate/text");
+    navigate("/optimize/text");
   };
 
   return (

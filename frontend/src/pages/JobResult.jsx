@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Check, Clipboard } from "lucide-react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Badge from "../components/common/Badge";
 import Button from "../components/common/Button";
 import Card from "../components/common/Card";
@@ -181,6 +181,14 @@ export default function JobResult() {
               {bestText || "No best variant content returned."}
             </p>
             <FactCheckNote check={result?.best_variant?.fact_check} />
+            {bestText && (
+              <Link
+                className="mt-4 inline-block text-sm font-bold text-[#343449] underline"
+                to={`/feedback?job=${encodeURIComponent(result.job_id)}&variant=${encodeURIComponent(result.best_variant.id)}`}
+              >
+                Published it? Record how it performed
+              </Link>
+            )}
           </Card>
 
           <ComparisonCard comparison={result?.comparison} original={result?.original} best={result?.best_variant} />

@@ -1,11 +1,13 @@
 """How well does the configured model catch false claims? Needs a real LLM; one call per case.
 
-    python -m eval.fact_eval
+    python -m eval.fact_eval            # all cases
+    python -m eval.fact_eval bad-scarcity ok-cap   # only these, e.g. the ones a rate limit skipped
 
 Labels are hand-written and the set is small: a sanity check on the prompt, not a benchmark.
 """
 
 import json
+import sys
 from pathlib import Path
 
 from app.core.parallel import parallel_map
@@ -17,7 +19,9 @@ def main() -> None:
     judge = get_judge_provider()
     if not judge.supports_json_completion:
         raise SystemExit("Set LLM_PROVIDER and its API key first.")
-    cases = json.loads(Path(__file__).with_name("fact_cases.json").read_text())
+    cases = json.loads(Path(__file__).with_name("fact_cases.json").read_text(encoding="utf-8"))
+    if sys.argv[1:]:
+        cases = [case for case in cases if case["id"] in sys.argv[1:]]
     checker = FactChecker(judge, get_llm_provider())
     reports = parallel_map(lambda c: checker.check(c["copy"], FactSource(c["text"], c["brief"])), cases)
     caught = missed = false_alarms = cleared = skipped = 0

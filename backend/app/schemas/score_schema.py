@@ -3,6 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.constants import MAX_BRAND_TERM_CHARS, MAX_BRAND_TERMS, MAX_LABEL_CHARS, MAX_TEXT_CHARS
+from app.schemas.simulation_schema import SimulationResultSchema
 
 ScoreEngine = Literal["hybrid", "heuristic"]
 
@@ -43,4 +44,24 @@ class ScoreBreakdown(BaseModel):
     warnings: list[str] = Field(default_factory=list)
 
 
-__all__ = ["MAX_BRAND_TERM_CHARS", "DimensionDetail", "ScoreBreakdown", "ScoreEngine", "ScoreRequest"]
+class SafetyStatus(BaseModel):
+    safe: bool
+    flags: list[str] = Field(default_factory=list)
+
+
+class ScoreResponse(ScoreBreakdown):
+    """Scores plus the signals behind them, so clients never have to guess at safety or sentiment."""
+
+    simulation: SimulationResultSchema
+    safety_check: SafetyStatus
+
+
+__all__ = [
+    "MAX_BRAND_TERM_CHARS",
+    "DimensionDetail",
+    "SafetyStatus",
+    "ScoreBreakdown",
+    "ScoreEngine",
+    "ScoreRequest",
+    "ScoreResponse",
+]

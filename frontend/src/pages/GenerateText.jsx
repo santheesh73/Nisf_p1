@@ -1,4 +1,5 @@
 import { useState } from "react";
+import FactCheckNote from "../components/variants/FactCheckNote";
 import NoticeBanner from "../components/common/NoticeBanner";
 import { Clipboard, FileText, Send, Sparkles, Wand2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -39,11 +40,9 @@ const removeEmptyFields = (payload) =>
 const getOptimizationErrorMessage = (error) =>
   error?.status === 429 || error?.code === "rate_limit_exceeded"
     ? "Optimization rate limit reached. Please wait a bit before trying again."
-    : error?.status === 422
-      ? "This variant could not be optimized because the backend rejected the payload."
-      : /network error|timeout|failed to fetch/i.test(error?.message || "")
-        ? "The backend is offline or took too long to respond. Check that FastAPI is running on 127.0.0.1:8000."
-        : "Could not start optimization for this variant.";
+    : /network error|timeout|failed to fetch/i.test(error?.message || "")
+      ? "The backend is offline or took too long to respond. Check that FastAPI is running on 127.0.0.1:8000."
+      : error?.message || "Could not start optimization for this variant.";
 
 export default function GenerateText() {
   const navigate = useNavigate();
@@ -58,8 +57,8 @@ export default function GenerateText() {
 
   const submit = async (event) => {
     event.preventDefault();
-    if (!form.text.trim() || !form.brief.trim()) {
-      setError("Text and brief are required.");
+    if (!form.text.trim() && !form.brief.trim()) {
+      setError("Add your text, a brief, or both.");
       return;
     }
 
@@ -227,6 +226,7 @@ export default function GenerateText() {
                 label="Max Iterations"
                 type="number"
                 min="1"
+                max="5"
                 value={form.max_iterations}
                 onChange={(e) => update("max_iterations", e.target.value)}
               />
@@ -291,7 +291,10 @@ export default function GenerateText() {
                             type="button"
                             onClick={(event) => handleOptimizeVariant(event, variant, index)}
                             loading={Boolean(optimizingByVariantId[variant?.id || `variant-${index}`])}
-                            disabled={Boolean(optimizingByVariantId[variant?.id || `variant-${index}`])}
+                            disabled={
+                              Boolean(optimizingByVariantId[variant?.id || `variant-${index}`]) ||
+                              variant?.fact_check?.status === "rejected" // or its false claims would count as yours
+                            }
                           >
                             <Wand2 className="h-4 w-4" />
                             {optimizingByVariantId[variant?.id || `variant-${index}`]
@@ -315,6 +318,7 @@ export default function GenerateText() {
                         {variant?.text || variant?.content || "No text returned for this variant."}
                       </p>
                       <ErrorMessage message={optimizationErrorsByVariantId[variant?.id || `variant-${index}`]} />
+                      <FactCheckNote check={variant?.fact_check} />
                     </Card>
                   ))}
                 </div>

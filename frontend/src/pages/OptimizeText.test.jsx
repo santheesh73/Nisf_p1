@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as optimizeApi from "../api/optimizeApi";
+import { useTemplateStore } from "../store/templateStore";
 import OptimizeText from "./OptimizeText";
 
 vi.mock("../api/optimizeApi");
@@ -47,15 +48,38 @@ describe("optimize form", () => {
     );
   });
 
-  it("blocks submission with an accessible validation error when the text is empty", async () => {
+  it("blocks submission with an accessible validation error when text and brief are both empty", async () => {
     renderPage();
     await userEvent.clear(screen.getByLabelText("Input Text"));
+    await userEvent.clear(screen.getByLabelText("Brief"));
     await userEvent.click(screen.getByRole("button", { name: /start optimization/i }));
     const field = screen.getByLabelText("Input Text");
-    expect(await screen.findByText("Input text is required.")).toHaveAttribute("role", "alert");
+    expect(await screen.findByText("Add your text, a brief, or both.")).toHaveAttribute("role", "alert");
     expect(field).toHaveAttribute("aria-invalid", "true");
-    expect(field).toHaveAccessibleDescription("Input text is required.");
+    expect(field).toHaveAccessibleDescription("Add your text, a brief, or both.");
     expect(optimizeApi.startTextOptimization).not.toHaveBeenCalled();
+  });
+
+  it.each(["Input Text", "Brief"])("accepts a job without %s", async (label) => {
+    optimizeApi.startTextOptimization.mockResolvedValue({ job_id: "job-9" });
+    renderPage();
+    await userEvent.clear(screen.getByLabelText(label));
+    await userEvent.click(screen.getByRole("button", { name: /start optimization/i }));
+    expect(await screen.findByText("progress page")).toBeInTheDocument();
+  });
+
+  it("starts from a chosen template without treating its guidance as the user's copy", () => {
+    useTemplateStore.getState().setSelectedTemplate({
+      name: "LinkedIn Ad",
+      content_type: "ad",
+      description: "Concise B2B copy.",
+      prompt_pattern: "Audience + CTA",
+    });
+    renderPage();
+    expect(screen.getByLabelText("Input Text")).toHaveValue("");
+    expect(screen.getByLabelText("Brief").value).toContain("Audience + CTA");
+    expect(screen.getByLabelText("Content Type")).toHaveValue("ad_copy");
+    useTemplateStore.getState().clearSelectedTemplate();
   });
 
   it("shows a friendly alert when the backend rate-limits the request", async () => {
@@ -66,10 +90,10 @@ describe("optimize form", () => {
     expect(screen.getByRole("button", { name: /start optimization/i })).toBeEnabled();
   });
 
-  it("surfaces backend validation errors", async () => {
-    optimizeApi.startTextOptimization.mockRejectedValue({ status: 422, message: "bad" });
+  it("shows the backend's own reason for refusing", async () => {
+    optimizeApi.startTextOptimization.mockRejectedValue({ status: 422, message: "Only English is supported offline." });
     renderPage();
     await userEvent.click(screen.getByRole("button", { name: /start optimization/i }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(/rejected this optimization request/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Only English is supported offline.");
   });
 });

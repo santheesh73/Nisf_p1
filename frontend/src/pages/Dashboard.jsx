@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { getHistory } from "../api/historyApi";
 import {
   Activity,
   ArrowRight,
@@ -51,23 +53,44 @@ const pipelines = [
 export default function Dashboard() {
   const { isAuthenticated } = useAuth();
   const { health, online, loading, error } = useBackendHealth(30000);
+  const [jobs, setJobs] = useState([]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    let active = true;
+    getHistory()
+      .then((data) => active && setJobs(data?.items || []))
+      .catch(() => {}); // the History page reports problems; the dashboard just shows no numbers
+    return () => {
+      active = false;
+    };
+  }, [isAuthenticated]);
+
+  const finished = jobs.map((job) => job.attention_coefficient).filter((score) => score != null);
+  const averageScore = finished.length ? finished.reduce((sum, score) => sum + score, 0) / finished.length : null;
   const stats = [
     {
       label: "Backend Status",
       value: loading ? "Checking" : online ? "Backend Online" : "Backend Offline",
-      detail: online ? `API Base URL: ${API_BASE_URL}` : error || "Waiting for service",
+      detail: online ? `API: ${API_BASE_URL || window.location.origin}` : error || "Waiting for service",
       icon: RadioTower,
       tone: "slate",
     },
     { label: "Active Module", value: "NISF", detail: "Optimization, scoring, critique", icon: Brain, tone: "cyan" },
     {
-      label: "Attention Baseline",
-      value: "82.4",
-      detail: "Placeholder analytics coefficient",
+      label: "Average Score",
+      value: averageScore == null ? "-" : averageScore.toFixed(1),
+      detail: averageScore == null ? "Shown after your first finished job" : "Best copy across your recent jobs",
       icon: Gauge,
       tone: "amber",
     },
-    { label: "Recent Jobs", value: "0", detail: "Ready for persistent history", icon: Activity, tone: "slate" },
+    {
+      label: "Recent Jobs",
+      value: isAuthenticated ? String(jobs.length) : "-",
+      detail: isAuthenticated ? "Your last 20 at most" : "Sign in to see your jobs",
+      icon: Activity,
+      tone: "slate",
+    },
   ];
   const toneClass = {
     slate: "bg-slate-100/70 text-slate-700 border-slate-300",
@@ -100,7 +123,11 @@ export default function Dashboard() {
               Built for fast iteration, attention scoring, critic feedback, and export-ready marketing variants.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Button as={Link} to={isAuthenticated ? "/generate/text" : "/login"} className="px-6">
+              <Button
+                as={Link}
+                to={isAuthenticated ? "/optimize/text" : "/login?next=%2Foptimize%2Ftext"}
+                className="px-6"
+              >
                 Start Optimization <ArrowRight className="h-4 w-4" />
               </Button>
               <Button as={Link} variant="secondary" to="/score" className="px-6">
@@ -172,9 +199,9 @@ export default function Dashboard() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         {[
-          [Code2, "Contract Safe", "Frontend styling changed without touching the API endpoint paths."],
-          [GitBranch, "Loop Native", "The existing job polling and result routing remain intact."],
-          [Cpu, "NISF", "The current optimization module stays active while future modules stay staged."],
+          [Trophy, "Your copy is the benchmark", "A rewrite only replaces your text if it wins a head-to-head."],
+          [ShieldCheck, "Claims are checked", "Copy that invents or changes facts is corrected or rejected."],
+          [Gauge, "Nothing hidden", "See who judged each text, why it won, and what the AI calls used."],
         ].map(([Icon, title, detail]) => (
           <Card key={title} className="border-l-4 border-l-slate-400">
             <Icon className="mb-4 h-5 w-5 text-slate-500" />

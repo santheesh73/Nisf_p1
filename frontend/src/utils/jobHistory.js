@@ -1,8 +1,18 @@
-const HISTORY_KEY = "nisf_job_history";
+// Kept per account: people sharing a browser must not see each other's copy.
+const PREFIX = "nisf_job_history";
+let owner = null;
+
+export const setHistoryOwner = (userId) => {
+  owner = userId || null;
+  localStorage.removeItem(PREFIX); // older versions kept one list for everybody
+};
+
+const historyKey = () => `${PREFIX}:${owner}`;
 
 export const getJobHistory = () => {
+  if (!owner) return [];
   try {
-    const raw = localStorage.getItem(HISTORY_KEY);
+    const raw = localStorage.getItem(historyKey());
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -10,7 +20,8 @@ export const getJobHistory = () => {
 };
 
 export const saveJobHistory = (jobs) => {
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(jobs));
+  if (!owner) return;
+  localStorage.setItem(historyKey(), JSON.stringify(jobs));
 };
 
 export const addJobToHistory = (job) => {
@@ -30,5 +41,5 @@ export const updateJobInHistory = (jobId, updates) => {
 };
 
 export const clearJobHistory = () => {
-  localStorage.removeItem(HISTORY_KEY);
+  if (owner) localStorage.removeItem(historyKey());
 };

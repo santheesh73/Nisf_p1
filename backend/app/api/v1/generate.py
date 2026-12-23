@@ -3,10 +3,13 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Header, Response
 
 from app.core.auth import CurrentUser, get_current_user
+from app.core.config import get_settings
 from app.core.notices import OFFLINE_PROVIDER_NOTICE
+from app.core.parallel import parallel_map
 from app.core.rate_limit import protect_endpoint
-from app.providers.llm import get_llm_provider
+from app.providers.llm import get_judge_provider, get_llm_provider
 from app.schemas.generate_schema import GenerateTextRequest, GenerateTextResponse, GenerateVariant
+from app.services.facts import FactChecker, FactSource
 from app.services.generation.generation_service import GenerationService, ensure_language_supported
 from app.services.idempotency_service import IdempotencyService
 
@@ -37,6 +40,9 @@ def generate_text(
             count=request.variant_count,
             brand_terms=request.brand_terms,
         )
+        source = FactSource(request.text, request.brief, tuple(request.brand_terms))
+        checker = FactChecker(get_judge_provider(), service.provider) if get_settings().enable_fact_check else None
+        checks = parallel_map(lambda copy: checker.result(copy, source) if checker else None, generated)
         variants = [
             GenerateVariant(
                 id=f"v{index}",
@@ -46,8 +52,9 @@ def generate_text(
                     "tone": request.tone,
                     "platform": request.platform,
                 },
+                fact_check=check,
             )
-            for index, text in enumerate(generated, start=1)
+            for index, (text, check) in enumerate(zip(generated, checks, strict=True), start=1)
         ]
         return GenerateTextResponse(
             provider=service.provider_name,

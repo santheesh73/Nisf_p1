@@ -165,10 +165,10 @@ cd ../frontend && npm run lint && npm run test && npm run build
 | Scorer | Spearman ρ vs. ratings | Mean change under stuffing attack |
 |---|---|---|
 | legacy heuristics (pre-hardening) | −0.21 | +7.2 (rewarded stuffing) |
-| hardened heuristics | 0.56 | −47.0 |
-| hybrid (judge + heuristics) | 0.73 | −53.2 |
+| hardened heuristics | 0.86 | −57.0 |
+| hybrid (judge + heuristics) | 0.82 | −66.6 |
 
-> The offline judge is a deterministic rubric proxy, **not an LLM**, and the ratings are the author's subjective labels. Run `python -m eval.run_eval --judge configured` with an API key to measure a real model.
+> Offline, the hybrid does **not** beat the heuristics alone; whether a real LLM judge does is unmeasured. The offline judge is a deterministic rubric proxy, **not an LLM**, and the ratings are the author's subjective labels. Run `python -m eval.run_eval --judge configured` with an API key to measure a real model.
 
 ### Fact check
 

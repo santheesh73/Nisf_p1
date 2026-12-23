@@ -41,12 +41,12 @@ def test_proxy_judge_emits_schema_valid_json():
     assert JudgeOutput.model_validate(json.loads(raw)).dimensions["clarity"].score >= 0
 
 
-def test_hybrid_beats_heuristic_only_and_is_not_fooled_by_stuffing():
+def test_both_scorers_track_the_ratings_and_are_not_fooled_by_stuffing():
     result = evaluate("proxy")
     rho = {name: stats["rho"] for name, stats in result["correlations"].items()}
-    assert (
-        rho["hybrid (judge + heuristic)"] > rho["heuristic only (hardened)"] > rho["legacy heuristic (pre-hardening)"]
-    )
+    # Hybrid vs heuristic is not asserted: with a stand-in judge that gap says nothing about a real model.
+    assert rho["hybrid (judge + heuristic)"] > 0.7 and rho["heuristic only (hardened)"] > 0.7
+    assert rho["legacy heuristic (pre-hardening)"] < 0
     assert result["mean_delta"]["legacy"] > 0, "baseline sanity: the legacy scorer rewarded stuffing"
     assert result["mean_delta"]["heuristic"] < 0 and result["mean_delta"]["hybrid"] < 0
     assert result["reward_rate"]["hybrid"] == 0 and result["reward_rate"]["heuristic"] == 0

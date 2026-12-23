@@ -150,8 +150,8 @@ def render(result: dict) -> str:
             "",
             "> **Caveat - read before quoting numbers.** No LLM API key/network was used for this run. The judge here is a deterministic "
             "rubric proxy (`eval/proxy_judge.py`) that exercises the exact production judge path (prompt -> JSON -> schema validation -> "
-            "blend) but is *not* a language model. The hybrid numbers below therefore show that the blending mechanism works and can "
-            "correct heuristic blind spots; they do **not** measure real LLM judging quality. Re-run with "
+            "blend) but is *not* a language model. The hybrid numbers below therefore show only that the blending mechanism works; "
+            "they do **not** show whether a real LLM judge improves on the heuristics. Re-run with "
             "`python -m eval.run_eval --judge configured` and an API key to measure that.",
         ]
     lines += [

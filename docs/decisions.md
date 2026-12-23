@@ -56,3 +56,11 @@ Short ADR-style records for choices made while hardening NISF.
 32. **Calls are paced per process** (`LLM_REQUESTS_PER_MINUTE`). A limiter shared between workers belongs with scaling.
 33. **One place decides the client IP.** uvicorn's own `X-Forwarded-For` handling is off and the bundled nginx overwrites the header;
     otherwise a caller could pick a new IP per request and dodge the login limit.
+34. **No product-specific scoring rules.** Rules tuned for one smartphone ad took 90 points off every other persuasive Instagram ad and
+    discarded it. Format-specific penalties and canned lines now apply only to the offline template writer.
+35. **A model's work is never topped up or reworded with templates.** `/generate/text` may return fewer variants than asked, and each one is
+    fact-checked; a rejected variant can't be sent to Optimize, where its claims would count as the user's own.
+36. **Feedback is validated before it is stored.** Rates are fractions calculated from the counts, clicks can't exceed impressions and the
+    variant must belong to the job. Bad data here would later teach the scorer the wrong lesson.
+37. **The eval no longer claims that the hybrid beats the heuristics.** With rule 34 fixed, the heuristics lead the stand-in judge (0.86 vs 0.82).
+    Only a run with a real judge (`--judge configured`) can answer that question.

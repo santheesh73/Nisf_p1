@@ -15,9 +15,6 @@ export function useOptimizeJob() {
     if (err?.status === 429 || err?.code === "rate_limit_exceeded") {
       return "Optimization rate limit reached. Please try again shortly.";
     }
-    if (err?.status === 422) {
-      return "The backend rejected this optimization request. Check the form values and try again.";
-    }
     if (/network error|timeout|failed to fetch/i.test(err?.message || "")) {
       return "The backend is offline or not responding. Make sure FastAPI is running on 127.0.0.1:8000.";
     }

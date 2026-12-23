@@ -5,7 +5,7 @@ DEFAULT_TEMPLATES = [
     {
         "id": "linkedin-ad",
         "name": "LinkedIn Ad",
-        "content_type": "ad",
+        "content_type": "ad_copy",
         "description": "Concise B2B campaign copy for LinkedIn.",
         "prompt_pattern": "Audience + pain point + differentiated benefit + CTA",
     },

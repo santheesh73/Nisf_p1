@@ -7,6 +7,7 @@ from app.core.constants import (
     MAX_LABEL_CHARS,
     MAX_TEXT_CHARS,
 )
+from app.schemas.fact_schema import FactCheckResult
 from app.schemas.optimize_schema import clean_brand_terms
 from app.schemas.text_input import normalize_optional_text, reject_placeholder
 
@@ -42,6 +43,7 @@ class GenerateVariant(BaseModel):
     id: str
     text: str
     metadata: dict[str, str]
+    fact_check: FactCheckResult | None = None
 
 
 class GenerateTextResponse(BaseModel):

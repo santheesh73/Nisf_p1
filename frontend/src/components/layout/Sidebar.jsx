@@ -3,9 +3,11 @@ import { NavLink } from "react-router-dom";
 const links = [
   { to: "/", label: "Dashboard" },
   { to: "/generate/text", label: "Generate Text" },
+  { to: "/optimize/text", label: "Optimize" },
   { to: "/score", label: "Score Only" },
   { to: "/templates", label: "Templates" },
   { to: "/history", label: "History" },
+  { to: "/feedback", label: "Feedback" },
   { to: "/settings", label: "Settings" },
 ];
 

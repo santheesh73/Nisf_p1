@@ -70,9 +70,8 @@ class ScoringService:
 
         weight = get_settings().judge_blend_weight
         stuffing = stuffing_penalty(text, brand_terms)
-        penalty = quality_penalty(
-            text, brand_terms=brand_terms, content_type=content_type, tone=tone, platform=platform
-        )
+        # Format-specific rules stay out: they were tuned for one smartphone ad and punished everything else.
+        penalty = quality_penalty(text, brand_terms=brand_terms)
         dimensions: dict[str, float] = {}
         details: dict[str, DimensionDetail] = {}
         for name in SCORE_DIMENSIONS:

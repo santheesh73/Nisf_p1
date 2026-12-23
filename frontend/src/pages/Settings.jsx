@@ -23,7 +23,7 @@ export default function Settings() {
           </h2>
           <dl className="mt-4 grid gap-3">
             {[
-              ["API Endpoint", API_BASE_URL],
+              ["API Endpoint", API_BASE_URL || window.location.origin],
               ["Environment", import.meta.env.MODE],
               ["App Version", "v1.0 demo"],
             ].map(([label, value]) => (

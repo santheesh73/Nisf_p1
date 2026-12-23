@@ -42,6 +42,11 @@ class UnsupportedLanguageError(NISFError):
     code = "unsupported_language"
 
 
+class InvalidFeedbackError(NISFError):
+    status_code = 422
+    code = "invalid_feedback"
+
+
 class ConflictError(NISFError):
     status_code = 409
     code = "conflict"

@@ -51,7 +51,7 @@ def test_generate_text_api_uses_groq_provider_when_configured(monkeypatch, auth_
     get_settings.cache_clear()
 
 
-def test_generate_text_api_pads_groq_partial_response(monkeypatch, auth_client):
+def test_generate_text_api_never_mixes_templates_into_a_partial_groq_response(monkeypatch, auth_client):
     fake_groq_module = types.ModuleType("groq")
 
     class FakeCompletions:
@@ -89,10 +89,8 @@ def test_generate_text_api_pads_groq_partial_response(monkeypatch, auth_client):
 
     assert response.status_code == 200
     payload = response.json()
-    assert payload["variant_count"] == 5
-    assert len(payload["variants"]) == 5
-    assert [variant["id"] for variant in payload["variants"]] == ["v1", "v2", "v3", "v4", "v5"]
-    assert len({variant["text"] for variant in payload["variants"]}) == 5
+    assert payload["provider"] == "groq" and payload["variant_count"] == len(payload["variants"])
+    assert payload["variants"] and all(variant["text"].startswith("Variant ") for variant in payload["variants"])
 
     get_settings.cache_clear()
 

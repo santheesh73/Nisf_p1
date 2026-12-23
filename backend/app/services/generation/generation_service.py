@@ -11,10 +11,9 @@ from app.schemas.critic_schema import CriticDirectiveSchema
 from app.services.safety import SafetyService
 from app.utils.language import is_probably_english
 from app.utils.text_quality import (
+    clean_final_copy,
     has_placeholder_text,
-    instagram_persuasive_quality_bonus,
     polish_marketing_copy,
-    quality_penalty,
 )
 
 logger = logging.getLogger(__name__)
@@ -179,12 +178,11 @@ class GenerationService:
         self._last_model_name = getattr(self.provider, "last_model_name", self._configured_model_name(actual_provider))
         cleaned: list[str] = []
         for variant in raw_variants:
-            copy = polish_marketing_copy(
-                variant,
-                content_type=content_type,
-                tone=tone,
-                platform=platform,
-                brand_terms=brand_terms,
+            # Polishing can swap in canned lines, which is fine for templates but never for a model's own words.
+            copy = (
+                polish_marketing_copy(variant, content_type, tone, platform, brand_terms)
+                if actual_provider == "local"
+                else clean_final_copy(variant)
             )
             if (
                 copy
@@ -193,24 +191,8 @@ class GenerationService:
                 and self.safety.check_output(copy)["safe"]  # post-generation moderation
             ):
                 cleaned.append(copy)
-        if not pad:
+        if not pad or actual_provider != "local":  # never top up a model's work with templates
             return cleaned[:count], actual_provider
-        if self.provider.name != "local" and self._needs_quality_floor(content_type, tone, platform, brand_terms):
-            local_candidates = LocalLLMProvider().generate_variants(
-                source_text=source,
-                content_type=content_type,
-                tone=tone,
-                platform=platform,
-                count=count,
-                brand_terms=brand_terms,
-                directives=directives,
-            )
-            self._append_clean_unique(cleaned, local_candidates, content_type, tone, platform, brand_terms, count * 2)
-            cleaned = sorted(
-                cleaned,
-                key=lambda copy: self._quality_key(copy, content_type, tone, platform, brand_terms),
-                reverse=True,
-            )
         padded = self._ensure_requested_count(
             cleaned[:count],
             source,
@@ -306,34 +288,3 @@ class GenerationService:
             f"Get a clearer, faster way to move through the day with {brand} and benefits you can feel.",
         ]
         return [f"{angle} {ctas[index % len(ctas)]}." for index, angle in enumerate(angles[:count])]
-
-    def _needs_quality_floor(
-        self,
-        content_type: str,
-        tone: str,
-        platform: str,
-        brand_terms: list[str] | None,
-    ) -> bool:
-        terms = {term.strip().lower() for term in brand_terms or [] if term.strip()}
-        return (
-            (content_type or "").lower() in {"ad_copy", "social_media"}
-            and (tone or "").lower() == "persuasive"
-            and (platform or "").lower() == "instagram"
-            and "smartphone" in terms
-        )
-
-    def _quality_key(
-        self,
-        copy: str,
-        content_type: str,
-        tone: str,
-        platform: str,
-        brand_terms: list[str] | None,
-    ) -> float:
-        return instagram_persuasive_quality_bonus(copy, brand_terms, content_type, tone, platform) - quality_penalty(
-            copy,
-            brand_terms=brand_terms,
-            content_type=content_type,
-            tone=tone,
-            platform=platform,
-        )

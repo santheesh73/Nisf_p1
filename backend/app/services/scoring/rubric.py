@@ -1,6 +1,7 @@
 """Anchored scoring rubric for the LLM judge. Bump ``RUBRIC_VERSION`` whenever wording changes."""
 
 from app.core.constants import SCORE_DIMENSIONS
+from app.core.formats import canonical_platform
 from app.core.prompting import DATA_NOTICE
 
 # What a 20 / 50 / 80 / 95 looks like for each dimension.
@@ -62,6 +63,10 @@ CONTENT_TYPE_HINTS = {
     "email": "Email: reward a specific, low-friction subject/opening and scannable structure.",
     "social_media": "Social post: reward conversational voice, a strong first line and shareability.",
     "landing_page_headline": "Landing headline: reward immediate clarity of the value proposition.",
+    "product_description": "Product description: reward concrete features tied to a benefit the buyer cares about.",
+    "blog_intro": "Blog introduction: reward a reason to keep reading; a sales call to action is not needed.",
+    "cta": "Call to action: a few words; reward a clear action and payoff, not completeness.",
+    "microcopy": "Interface microcopy: reward brevity and telling the user exactly what happens next.",
     "marketing": "General marketing copy: balance clarity, benefit and a natural CTA.",
 }
 TONE_HINTS = {
@@ -81,6 +86,8 @@ PLATFORM_HINTS = {
     "tiktok": "very short, casual, hooky",
     "x": "very concise, punchy",
     "email": "scannable, low friction",
+    "facebook": "conversational, benefit-first, clear action",
+    "youtube": "curiosity-led, short, spoken-style",
     "google_ads": "extremely concise, benefit-first",
     "web": "web-ready, benefit-led",
 }
@@ -99,7 +106,7 @@ def rubric_text() -> str:
 def build_judge_system_prompt(content_type: str, tone: str, platform: str) -> str:
     type_hint = CONTENT_TYPE_HINTS.get((content_type or "").lower(), CONTENT_TYPE_HINTS["marketing"])
     tone_hint = TONE_HINTS.get((tone or "").lower(), TONE_HINTS["clear"])
-    platform_hint = PLATFORM_HINTS.get((platform or "").lower(), PLATFORM_HINTS["web"])
+    platform_hint = PLATFORM_HINTS.get(canonical_platform(platform), PLATFORM_HINTS["web"])
     return (
         "You are a strict, calibrated marketing-copy judge. Score ONE piece of copy on seven dimensions "
         "from 0 to 100 using the anchored rubric below. Use the full range; most copy is 40-80. "

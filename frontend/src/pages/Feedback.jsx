@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { BarChart3, Database, MousePointerClick, Send, TrendingUp } from "lucide-react";
 import Badge from "../components/common/Badge";
 import { submitFeedback } from "../api/feedbackApi";
@@ -19,12 +20,16 @@ const initialForm = {
   likes: "",
   shares: "",
   conversions: "",
-  ctr: "",
-  conversion_rate: "",
 };
 
 export default function Feedback() {
-  const [form, setForm] = useState(initialForm);
+  const [params] = useSearchParams();
+  const [form, setForm] = useState(() => ({
+    ...initialForm,
+    job_id: params.get("job") || "",
+    variant_id: params.get("variant") || "",
+    platform: PLATFORMS.includes(params.get("platform")) ? params.get("platform") : initialForm.platform,
+  }));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -36,7 +41,7 @@ export default function Feedback() {
       setLoading(true);
       setError("");
       setSuccess("");
-      const numeric = ["impressions", "clicks", "likes", "shares", "conversions", "ctr", "conversion_rate"];
+      const numeric = ["impressions", "clicks", "likes", "shares", "conversions"];
       const payload = { ...form };
       numeric.forEach((key) => {
         payload[key] = form[key] === "" ? 0 : Number(form[key]);
@@ -53,7 +58,10 @@ export default function Feedback() {
 
   return (
     <>
-      <PageHeader title="Feedback" description="Send performance outcomes back to NISF for future learning loops." />
+      <PageHeader
+        title="Feedback"
+        description="Record how published copy really performed. NISF stores it; scoring does not learn from it yet."
+      />
       <form onSubmit={submit} className="grid gap-6 lg:grid-cols-2 xl:grid-cols-4">
         <Card className="space-y-4">
           <div className="flex items-center gap-3">
@@ -92,28 +100,32 @@ export default function Feedback() {
           <Input
             label="Impressions"
             type="number"
-            step="any"
+            min="0"
+            step="1"
             value={form.impressions}
             onChange={(e) => update("impressions", e.target.value)}
           />
           <Input
             label="Clicks"
             type="number"
-            step="any"
+            min="0"
+            step="1"
             value={form.clicks}
             onChange={(e) => update("clicks", e.target.value)}
           />
           <Input
             label="Likes"
             type="number"
-            step="any"
+            min="0"
+            step="1"
             value={form.likes}
             onChange={(e) => update("likes", e.target.value)}
           />
           <Input
             label="Shares"
             type="number"
-            step="any"
+            min="0"
+            step="1"
             value={form.shares}
             onChange={(e) => update("shares", e.target.value)}
           />
@@ -131,24 +143,14 @@ export default function Feedback() {
           <Input
             label="Conversions"
             type="number"
-            step="any"
+            min="0"
+            step="1"
             value={form.conversions}
             onChange={(e) => update("conversions", e.target.value)}
           />
-          <Input
-            label="CTR"
-            type="number"
-            step="any"
-            value={form.ctr}
-            onChange={(e) => update("ctr", e.target.value)}
-          />
-          <Input
-            label="Conversion Rate"
-            type="number"
-            step="any"
-            value={form.conversion_rate}
-            onChange={(e) => update("conversion_rate", e.target.value)}
-          />
+          <p className="text-xs leading-5 text-slate-500">
+            Click and conversion rates are calculated from these counts.
+          </p>
         </Card>
         <Card className="space-y-4">
           <div className="flex items-center gap-3">
@@ -161,13 +163,15 @@ export default function Feedback() {
             </div>
           </div>
           <p className="text-sm leading-6 text-slate-500">
-            Submit real campaign outcomes so future optimization workflows can compare generated variants against
-            business results.
+            Real results are the only proof that copy worked. They will drive scoring in a later version.
           </p>
           <Badge className="w-fit border-slate-300 bg-slate-100/70 text-slate-700">POST /api/v1/feedback</Badge>
           <ErrorMessage message={error} />
           {success && (
-            <div className="rounded-xl border border-slate-300 bg-slate-100/70 px-4 py-3 text-sm font-medium text-slate-700">
+            <div
+              role="status"
+              className="rounded-xl border border-slate-300 bg-slate-100/70 px-4 py-3 text-sm font-medium text-slate-700"
+            >
               {success}
             </div>
           )}

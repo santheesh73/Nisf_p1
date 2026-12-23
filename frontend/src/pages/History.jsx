@@ -75,9 +75,7 @@ export default function History() {
       <PageHeader
         title="History"
         description={
-          source === "backend"
-            ? "Recent optimization jobs from MongoDB."
-            : "Recent optimization jobs saved in this browser."
+          source === "backend" ? "Your recent optimization jobs." : "Recent optimization jobs saved in this browser."
         }
         actions={
           source === "local" && jobs.length ? (
@@ -117,7 +115,7 @@ export default function History() {
                       {job.content_type && <Badge>{labelize(job.content_type)}</Badge>}
                       {job.tone && <Badge>{labelize(job.tone)}</Badge>}
                       {job.platform && <Badge>{labelize(job.platform)}</Badge>}
-                      {Number.isFinite(Number(job.attention_coefficient)) && (
+                      {job.attention_coefficient != null && (
                         <Badge className="border-cyan-300 bg-cyan-100/70 text-cyan-800">
                           <Gauge className="h-3.5 w-3.5" /> Attention {Number(job.attention_coefficient).toFixed(2)}
                         </Badge>
@@ -170,9 +168,9 @@ export default function History() {
       ) : (
         <EmptyState
           title="No optimization history yet"
-          message="No optimization history yet. Start by generating and optimizing a variant."
-          actionLabel="Go to Generate Text"
-          onAction={() => navigate("/generate/text")}
+          message="Your optimization jobs will appear here."
+          actionLabel="Optimize your copy"
+          onAction={() => navigate("/optimize/text")}
         />
       )}
     </>

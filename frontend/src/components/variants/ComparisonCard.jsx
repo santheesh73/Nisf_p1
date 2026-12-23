@@ -45,6 +45,11 @@ export default function ComparisonCard({ comparison, original, best }) {
           </section>
         ))}
       </div>
+      {!improved && comparison.engine === "llm" && (
+        <p className="mt-3 text-sm leading-6 text-slate-700">
+          A rewrite below may show a higher score. It only replaces your text if it also wins head to head.
+        </p>
+      )}
       <p className="mt-3 text-xs leading-5 text-slate-500">
         {howItWasJudged(comparison)} This is a prediction, not measured campaign results.
       </p>
