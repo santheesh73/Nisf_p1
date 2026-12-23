@@ -18,12 +18,17 @@ const howItWasJudged = ({ engine, judge_independent: independent }) => {
 export default function ComparisonCard({ comparison, original, best }) {
   if (!original || !TITLES[comparison?.outcome]) return null;
   const improved = comparison.outcome === "improved";
+  // Rules can only say it scored higher; claiming it "beat" the original needs a real comparison.
+  const title =
+    improved && comparison.engine !== "llm"
+      ? "The new copy scored higher than your original"
+      : TITLES[comparison.outcome];
   const sides = [{ label: "Your original", text: original.content, score: comparison.original_score }];
   if (improved) sides.push({ label: "New copy", text: best?.content, score: comparison.best_score });
   return (
     <Card>
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-lg font-black text-slate-950">{TITLES[comparison.outcome]}</h2>
+        <h2 className="text-lg font-black text-slate-950">{title}</h2>
         {comparison.engine && <EngineBadge engine={comparison.engine} prefix="Compared by" />}
       </div>
       {comparison.reason && <p className="mt-2 text-sm leading-6 text-slate-700">{comparison.reason}</p>}

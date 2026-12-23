@@ -64,6 +64,12 @@ describe("JobResult evidence", () => {
     expect(screen.queryByText("New copy")).not.toBeInTheDocument();
   });
 
+  it("does not claim a win when only built-in rules compared the texts", async () => {
+    await show({ comparison: { ...comparison, engine: "heuristic" } });
+    expect(screen.getByText("The new copy scored higher than your original")).toBeInTheDocument();
+    expect(screen.queryByText("The new copy beat your original")).not.toBeInTheDocument();
+  });
+
   it("never shows an unknown cost as zero", async () => {
     await show({ llm_usage: { ...usage, cost_usd: null } });
     expect(screen.getByText("Unknown (set LLM_PRICES)")).toBeInTheDocument();

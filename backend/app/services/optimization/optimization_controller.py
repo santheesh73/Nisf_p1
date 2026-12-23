@@ -288,10 +288,10 @@ class OptimizationController:
         gain = self._selection_score(challenger, request) - self._selection_score(incumbent, request)
         margin = request.convergence_threshold
         if gain > 0 and gain >= margin:
-            return Verdict("challenger", "heuristic", f"Scored {gain:.1f} points higher on the built-in heuristics.")
+            return Verdict("challenger", "heuristic", "The built-in rules rate the new copy higher.")
         if gain < 0 and -gain >= margin:
-            return Verdict("incumbent", "heuristic", f"Scored {-gain:.1f} points higher on the built-in heuristics.")
-        return Verdict("tie", "heuristic", f"The score difference is below {margin:g} points.")
+            return Verdict("incumbent", "heuristic", "The built-in rules rate the previous copy higher.")
+        return Verdict("tie", "heuristic", "The built-in rules see no clear difference.")
 
     def _next_beam(
         self, champion: VariantOut | None, shortlist: list[VariantOut], request: OptimizeRequest
