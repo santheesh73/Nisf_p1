@@ -10,6 +10,7 @@ and "NISF kept the draft" count against it), and over the plain prompt more ofte
 
 import argparse
 import csv
+import io
 import json
 import math
 import random
@@ -41,36 +42,45 @@ def plain_rewrite(provider: BaseLLMProvider, row: dict) -> str:
     return str(json.loads(raw or "{}")["copy"]).strip()
 
 
+def run_draft(row: dict, request: OptimizeRequest, provider: BaseLLMProvider) -> dict:
+    with track_usage() as usage:
+        result = OptimizationController().optimize(request)
+    if provider.name != "local" and "local" in {variant.source for variant in result["variants"]}:
+        raise RuntimeError("the LLM failed and templates were used")
+    return {
+        "id": row["id"],
+        "brief": row["brief"],
+        "draft": row["text"],
+        "nisf": result["best_variant"].content,
+        "plain": plain_rewrite(provider, row),
+        "usage": usage.summary(),
+    }
+
+
 def build(out: Path, drafts: list[dict], provider: BaseLLMProvider, seed: int = 20) -> None:
     out.mkdir(parents=True, exist_ok=True)
     runs_path = out / "runs.jsonl"
     done = {}
     if runs_path.exists():
-        done = {run["id"]: run for run in map(json.loads, runs_path.read_text().splitlines())}
+        done = {run["id"]: run for run in map(json.loads, runs_path.read_text(encoding="utf-8").splitlines())}
     for row in drafts:
         if row["id"] in done:
             continue
         request = OptimizeRequest(**{key: value for key, value in row.items() if key != "id"})
-        with track_usage() as usage:
-            result = OptimizationController().optimize(request)
-        sources = {variant.source for variant in result["variants"]}
-        if "local" in sources and provider.name != "local":
-            raise SystemExit(f"{row['id']}: the LLM failed and templates were used; fix that and re-run to resume.")
-        run = {
-            "id": row["id"],
-            "brief": row["brief"],
-            "draft": row["text"],
-            "nisf": result["best_variant"].content,
-            "plain": plain_rewrite(provider, row),
-            "usage": usage.summary(),
-        }
+        try:
+            run = run_draft(row, request, provider)
+        except Exception as exc:
+            raise SystemExit(
+                f"{row['id']}: stopped, not saved ({type(exc).__name__}: {exc}). "
+                "If this is a rate or daily limit, re-run later to resume."
+            ) from exc
         if run["usage"]["failed_calls"]:
             # Failed judging falls back to rules, so this would not be measuring the real loop.
             raise SystemExit(
                 f"{row['id']}: {run['usage']['failed_calls']} LLM calls failed (rate limit or quota?); not saved. "
                 "Set LLM_REQUESTS_PER_MINUTE or wait for the quota, then re-run to resume."
             )
-        with runs_path.open("a") as handle:
+        with runs_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(run, ensure_ascii=False) + "\n")
         done[row["id"]] = run
         print(f"{row['id']}: {run['usage']['calls']} calls, cost {run['usage']['cost_usd']}", flush=True)
@@ -88,12 +98,23 @@ def build(out: Path, drafts: list[dict], provider: BaseLLMProvider, seed: int = 
                 a, b = (run["nisf"], run[rival]) if nisf_side == "A" else (run[rival], run["nisf"])
                 pairs.append({"pair_id": pair_id, "brief": run["brief"], "A": a, "B": b, "choice": ""})
     rng.shuffle(pairs)
-    with (out / "sheet.csv").open("w", newline="") as handle:
+    with (out / "sheet.csv").open("w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, ["pair_id", "brief", "A", "B", "choice"])
         writer.writeheader()
         writer.writerows(pairs)
-    (out / "key.json").write_text(json.dumps(key, indent=1))
+    (out / "key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
     print(f"wrote {out / 'sheet.csv'} ({len(pairs)} pairs to rate)")
+
+
+def read_sheet(path: Path) -> list[dict]:
+    """Read a filled-in sheet, including ones re-saved by Excel (BOM, local encoding, ';' separators)."""
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")  # only pair_id and choice matter, and both are ASCII
+    delimiter = ";" if text.partition("\n")[0].count(";") > text.partition("\n")[0].count(",") else ","
+    return list(csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter))
 
 
 def wilson(wins: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -151,12 +172,12 @@ def main() -> None:
         provider = get_llm_provider()
         if not provider.supports_json_completion:
             raise SystemExit("Set LLM_PROVIDER and its API key: templates are not worth a rater's time.")
-        build(args.out, json.loads(args.drafts.read_text())[: args.limit], provider)
+        build(args.out, json.loads(args.drafts.read_text(encoding="utf-8"))[: args.limit], provider)
         return
     if not args.sheets:
         parser.error("score needs at least one filled-in sheet")
-    sheets = [list(csv.DictReader(path.open(newline=""))) for path in args.sheets]
-    text, passed = report(tally(json.loads((args.out / "key.json").read_text()), sheets))
+    sheets = [read_sheet(path) for path in args.sheets]
+    text, passed = report(tally(json.loads((args.out / "key.json").read_text(encoding="utf-8")), sheets))
     print(text)
     sys.exit(0 if passed else 1)
 

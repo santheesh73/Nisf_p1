@@ -1,4 +1,3 @@
-import csv
 import json
 
 import pytest
@@ -31,7 +30,7 @@ def built(tmp_path, monkeypatch):
 
 
 def _sheet(path):
-    return list(csv.DictReader((path / "sheet.csv").open(newline="")))
+    return blind_test.read_sheet(path / "sheet.csv")
 
 
 def test_sheet_is_blind_and_skips_identical_pairs(built):
@@ -100,3 +99,28 @@ def test_runs_with_failed_calls_are_not_measured(built, tmp_path):
     with pytest.raises(SystemExit, match="not saved"):
         blind_test.build(path, [draft], writer)
     assert (path / "runs.jsonl").read_text() == before
+
+
+@pytest.mark.parametrize(("encoding", "delimiter"), [("utf-8-sig", ","), ("utf-8", ","), ("cp1252", ";")])
+def test_sheets_resaved_by_excel_can_be_read(tmp_path, encoding, delimiter):
+    path = tmp_path / "rater.csv"
+    path.write_bytes(
+        delimiter.join(["pair_id", "brief", "choice"]).encode(encoding)
+        + f"\r\nd01-1{delimiter}Café{delimiter}A\r\n".encode(encoding.replace("-sig", ""))
+    )
+    row = blind_test.read_sheet(path)[0]
+    assert row["pair_id"] == "d01-1" and row["choice"] == "A"
+
+
+def test_an_outage_stops_with_a_message_and_keeps_finished_drafts(built):
+    path, _, writer = built
+    draft = json.loads((blind_test.HERE / "drafts.json").read_text())[5]
+
+    def down(messages, **kwargs):
+        raise ConnectionError("429 daily limit")
+
+    writer._chat_completion = down
+    writer.allow_fallback = False
+    with pytest.raises(SystemExit, match="re-run later to resume"):
+        blind_test.build(path, [draft], writer)
+    assert len((path / "runs.jsonl").read_text().splitlines()) == 4
