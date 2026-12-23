@@ -114,3 +114,23 @@ def test_unexpected_env_files_helper(tmp_path, monkeypatch):
     stray.write_text("X=1")
     monkeypatch.setattr(config, "UNEXPECTED_ENV_FILES", [stray, tmp_path / "missing"])
     assert config.find_unexpected_env_files() == [stray]
+
+
+@pytest.mark.parametrize("name", ["backend/.env.example", ".env.example", "frontend/.env.example"])
+def test_env_examples_have_no_comment_read_as_a_value(name):
+    from dotenv import dotenv_values
+
+    from app.core.config import BACKEND_ROOT
+
+    path = BACKEND_ROOT.parent / name
+    assert path.exists() and [key for key, value in dotenv_values(path).items() if value and "#" in value] == []
+
+
+def test_a_copied_env_example_starts_with_a_random_secret(monkeypatch):
+    from app.core.config import BACKEND_ROOT
+
+    for key in list(Settings.model_fields):
+        monkeypatch.delenv(key.upper(), raising=False)
+    first, second = (Settings(_env_file=BACKEND_ROOT / ".env.example") for _ in range(2))
+    assert first.jwt_secret_key != second.jwt_secret_key  # generated, not text from the file
+    assert first.judge_provider is None and first.allow_llm_fallback is True and first.enable_transformers is None

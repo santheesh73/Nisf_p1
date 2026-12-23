@@ -268,6 +268,7 @@ class Settings(BaseSettings):
         env_file=ENV_FILE,
         env_file_encoding="utf-8",
         case_sensitive=False,
+        env_ignore_empty=True,  # "KEY=" in an env file means "use the default"
         extra="ignore",
     )
 
