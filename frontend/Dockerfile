@@ -13,6 +13,8 @@ RUN npm run build
 # ---- serve with nginx -----------------------------------------------------------------------
 FROM nginx:1.27-alpine
 ENV BACKEND_URL=http://backend:8000
+# nginx variable sent as X-Forwarded-For. Behind your own load balancer use '$proxy_add_x_forwarded_for'.
+ENV CLIENT_IP_HEADER=\$remote_addr
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80

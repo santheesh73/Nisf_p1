@@ -1,7 +1,9 @@
 """End-to-end smoke test for a running stack (stdlib only).
 
     docker compose up -d --build --wait
-    python scripts/smoke_stack.py [http://127.0.0.1:5173]
+    python scripts/smoke_stack.py [http://127.0.0.1:5173] [--check-rate-limit]
+
+--check-rate-limit proves spoofed IPs can't dodge the login limit; it locks your IP out of login for minutes.
 
 Goes through the SPA's nginx proxy, so it covers nginx -> API -> Redis/Celery -> worker -> MongoDB.
 """
@@ -13,16 +15,17 @@ import urllib.error
 import urllib.request
 import uuid
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5173").rstrip("/")
+ARGS = [arg for arg in sys.argv[1:] if not arg.startswith("--")]
+BASE = (ARGS[0] if ARGS else "http://127.0.0.1:5173").rstrip("/")
 JOB_DEADLINE_SECONDS = 60
 
 
-def call(method: str, path: str, body: dict | None = None, token: str | None = None) -> tuple[int, dict]:
+def call(method: str, path: str, body: dict | None = None, token: str | None = None, **headers: str) -> tuple[int, dict]:
     request = urllib.request.Request(
         f"{BASE}{path}",
         method=method,
         data=json.dumps(body).encode() if body is not None else None,
-        headers={"Content-Type": "application/json", **({"Authorization": f"Bearer {token}"} if token else {})},
+        headers={"Content-Type": "application/json", **({"Authorization": f"Bearer {token}"} if token else {}), **headers},
     )
     try:
         with urllib.request.urlopen(request, timeout=15) as response:
@@ -73,6 +76,13 @@ def main() -> None:
     expect(status == 204, "logout")
     status, _ = call("GET", "/api/v1/auth/me", token=token)
     expect(status == 401, "token is revoked after logout")
+
+    if "--check-rate-limit" in sys.argv:
+        guess = {"email": "nobody@example.com", "password": "wrong-password"}
+        codes = [
+            call("POST", "/api/v1/auth/login", guess, **{"X-Forwarded-For": f"203.0.113.{i}"})[0] for i in range(12)
+        ]
+        expect(codes[0] == 401 and codes[-1] == 429, "spoofed IPs do not dodge the login limit", codes)
 
 
 if __name__ == "__main__":

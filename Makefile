@@ -13,7 +13,7 @@ install: ## Create the backend venv and install backend + frontend dependencies
 	cd frontend && npm ci
 
 dev: ## Run API (reload), then use `make dev-worker` / `make dev-web` in other terminals
-	cd backend && ../$(BIN)/uvicorn app.main:app --reload --port 8000
+	cd backend && ../$(BIN)/uvicorn app.main:app --reload --port 8000 --no-proxy-headers
 
 dev-worker: ## Run the Celery worker (optional locally: jobs fall back to in-process)
 	cd backend && ../$(BIN)/celery -A app.workers.celery_app.celery_app worker --loglevel=INFO

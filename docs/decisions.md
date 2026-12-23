@@ -54,3 +54,5 @@ Short ADR-style records for choices made while hardening NISF.
     it. Persuasive false copy must not be able to win on points, so it is corrected or rejected before judging.
 31. **If no copy passes, NISF returns the original**, or nothing for brief-only jobs, rather than its least-bad false version.
 32. **Calls are paced per process** (`LLM_REQUESTS_PER_MINUTE`). A limiter shared between workers belongs with scaling.
+33. **One place decides the client IP.** uvicorn's own `X-Forwarded-For` handling is off and the bundled nginx overwrites the header;
+    otherwise a caller could pick a new IP per request and dodge the login limit.
