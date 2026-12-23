@@ -64,6 +64,12 @@ def build(out: Path, drafts: list[dict], provider: BaseLLMProvider, seed: int = 
             "plain": plain_rewrite(provider, row),
             "usage": usage.summary(),
         }
+        if run["usage"]["failed_calls"]:
+            # Failed judging falls back to rules, so this would not be measuring the real loop.
+            raise SystemExit(
+                f"{row['id']}: {run['usage']['failed_calls']} LLM calls failed (rate limit or quota?); not saved. "
+                "Set LLM_REQUESTS_PER_MINUTE or wait for the quota, then re-run to resume."
+            )
         with runs_path.open("a") as handle:
             handle.write(json.dumps(run, ensure_ascii=False) + "\n")
         done[row["id"]] = run

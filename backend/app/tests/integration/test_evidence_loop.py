@@ -422,3 +422,11 @@ def test_usage_is_saved_for_failed_jobs(auth_client, world, settings_override, m
 
 def test_offline_jobs_make_no_llm_calls(auth_client):
     assert _run_job(auth_client)["llm_usage"]["calls"] == 0
+
+
+def test_calls_to_one_model_are_paced(settings_override):
+    settings_override(llm_requests_per_minute=1200)  # one every 50 ms
+    provider = ScriptedProvider(["{}"] * 4)
+    started = time.monotonic()
+    parallel_map(lambda _: provider.complete_json("s", "u"), range(4))
+    assert time.monotonic() - started >= 0.14

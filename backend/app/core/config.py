@@ -82,6 +82,8 @@ class Settings(BaseSettings):
     allow_llm_fallback: bool | None = None
     llm_call_timeout_seconds: float = Field(default=20.0, gt=0)
     llm_max_retries: int = Field(default=1, ge=0, le=5)
+    # Per model and per process; 0 = unlimited. Set it to your provider tier's limit (free tiers are often ~10).
+    llm_requests_per_minute: int = Field(default=0, ge=0)
     llm_max_parallel_calls: int = Field(default=6, ge=1, le=32)
     # USD per 1M tokens, JSON: {"model-name": {"input": 0.0, "output": 0.0}}. Unlisted models report cost as unknown.
     llm_prices: Annotated[dict[str, dict[str, float]], NoDecode] = Field(default_factory=dict)

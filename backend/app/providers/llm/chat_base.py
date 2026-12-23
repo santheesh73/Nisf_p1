@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field, ValidationError
 from app.core.config import get_settings
 from app.core.constants import SCORE_DIMENSIONS
 from app.core.llm_usage import LLMCall, record_call
+from app.core.pacing import wait_for_slot
 from app.prompts.prompt_builder import PromptBuilder
 from app.providers.llm.base_llm_provider import BaseLLMProvider
 from app.providers.llm.local_provider import LocalLLMProvider
@@ -78,6 +79,7 @@ class ChatLLMProvider(BaseLLMProvider):
     ) -> str:
         """Run one completion and record its tokens, latency and outcome."""
         self._per_thread.tokens = (None, None)
+        wait_for_slot(f"{self.name}/{self.model}", get_settings().llm_requests_per_minute)
         started = time.perf_counter()
         ok = False
         try:

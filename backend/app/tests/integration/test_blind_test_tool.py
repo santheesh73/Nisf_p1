@@ -83,3 +83,20 @@ def test_gates():
 def test_wilson_interval():
     low, high = blind_test.wilson(65, 100)
     assert low == pytest.approx(0.553, abs=0.002) and high == pytest.approx(0.736, abs=0.002)
+
+
+def test_runs_with_failed_calls_are_not_measured(built, tmp_path):
+    path, _, writer = built
+    draft = json.loads((blind_test.HERE / "drafts.json").read_text())[5]
+    answer = writer._chat_completion
+
+    def limited(messages, **kwargs):
+        if "compare two pieces" in messages[0]["content"]:
+            raise ConnectionError("429")
+        return answer(messages, **kwargs)
+
+    writer._chat_completion = limited
+    before = (path / "runs.jsonl").read_text()
+    with pytest.raises(SystemExit, match="not saved"):
+        blind_test.build(path, [draft], writer)
+    assert (path / "runs.jsonl").read_text() == before
