@@ -8,6 +8,8 @@ import PageHeader from "../components/common/PageHeader";
 import { getJobResult } from "../api/jobsApi";
 import CriticFeedbackPanel from "../components/critic/CriticFeedbackPanel";
 import EngineBadge from "../components/common/EngineBadge";
+import LlmUsageCard from "../components/jobs/LlmUsageCard";
+import ComparisonCard from "../components/variants/ComparisonCard";
 import NoticeBanner from "../components/common/NoticeBanner";
 import ScoreExplanation from "../components/scores/ScoreExplanation";
 import SimulationSummary from "../components/simulation/SimulationSummary";
@@ -179,6 +181,8 @@ export default function JobResult() {
             </p>
           </Card>
 
+          <ComparisonCard comparison={result?.comparison} original={result?.original} best={result?.best_variant} />
+
           <Card>
             <h2 className="text-lg font-black text-slate-950">Score Breakdown</h2>
             {scoreEntries(scores).length ? (
@@ -206,8 +210,13 @@ export default function JobResult() {
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <h3 className="font-black text-slate-900">Variant {index + 1}</h3>
                         <Badge className="border-slate-300 bg-slate-100/70 text-slate-700">
-                          Iteration {variant?.iteration ?? "n/a"}
+                          Iteration {variant?.iteration != null ? variant.iteration + 1 : "n/a"}
                         </Badge>
+                        {variant?.angle && (
+                          <Badge className="border-cyan-300 bg-cyan-100/70 text-cyan-800">
+                            {labelize(variant.angle)}
+                          </Badge>
+                        )}
                       </div>
                       <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-700">
                         {getVariantText(variant) || "No variant content returned."}
@@ -251,6 +260,8 @@ export default function JobResult() {
             </div>
           </Card>
 
+          <LlmUsageCard usage={result?.llm_usage} />
+
           <Card>
             <h2 className="text-lg font-black text-slate-950">Iteration History</h2>
             {iterationHistory.length ? (
@@ -275,6 +286,7 @@ export default function JobResult() {
                         </Badge>
                       )}
                     </div>
+                    {item.reason && <p className="mt-2 text-slate-500">{item.reason}</p>}
                     {item.selected_variant && (
                       <p className="mt-2 whitespace-pre-wrap leading-6">{item.selected_variant}</p>
                     )}
