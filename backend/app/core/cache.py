@@ -4,7 +4,7 @@ import json
 import threading
 import time
 from collections import OrderedDict
-from typing import Any
+from typing import Any, cast
 
 from redis.exceptions import RedisError
 
@@ -23,7 +23,7 @@ class JsonCache:
         if client is not None:
             try:
                 raw = client.get(key)
-                return json.loads(raw) if raw else None
+                return json.loads(cast(str, raw)) if raw else None
             except (RedisError, OSError):
                 mark_redis_failed()
         with self._lock:

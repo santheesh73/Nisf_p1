@@ -12,6 +12,7 @@ celery==5.6.3
 httpx==0.28.1
 groq==1.2.0
 python-json-logger==4.1.0
+packaging==26.2  # imported by kombu's redis transport but not declared by it
 python-dotenv==1.2.2
 bcrypt==5.0.0
 PyJWT==2.10.1

@@ -3,7 +3,7 @@
 import importlib.util
 import logging
 import threading
-from typing import Any
+from typing import Any, cast
 
 from app.core.config import get_settings
 
@@ -44,7 +44,7 @@ def get_pipeline(task: str, model: str, **kwargs: Any) -> Any | None:
             from transformers import pipeline  # imported lazily: optional dependency
 
             logger.info("transformer_loading", extra={"task": task, "model": model})
-            _pipelines[key] = pipeline(task, model=model, **kwargs)  # type: ignore[call-overload]
+            _pipelines[key] = cast(Any, pipeline)(task, model=model, **kwargs)
         except Exception as exc:
             logger.warning("transformer_load_failed_using_heuristics", extra={"model": model, "error": str(exc)})
             _failed.add(key)
