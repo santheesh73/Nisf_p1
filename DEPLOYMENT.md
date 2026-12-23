@@ -21,4 +21,5 @@ MongoDB 7 · Redis 7 · API (`backend/Dockerfile`, port 8000, `HEALTHCHECK /heal
 
 ## Smoke test
 
+`python scripts/smoke_stack.py https://your-host` runs these steps:
 `/health/ready` → register → `POST /api/v1/optimize` (expect `202`) → poll `/jobs/{id}/status` → `/jobs/{id}/result`.

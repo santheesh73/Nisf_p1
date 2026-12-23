@@ -23,10 +23,24 @@ React SPA ──(same-origin /api, httpOnly cookie + CSRF)──▶ FastAPI ─�
 
 ## The optimisation loop
 
-`OptimizationController.optimize` runs, per iteration: **generate** variants (input sanitised, user text wrapped in
-`<user_data>` blocks) → **safety** check → **simulate** (sentiment/emotion, each labelled with its engine) →
-**score** (hybrid) → **select** best → **critic** directives → loop until `target_score`, convergence or
-`max_iterations`. Between variants and iterations it checks the cancel flag and the per-job deadline.
+`OptimizationController.optimize` treats the user's text as the first **champion** and scores it like any variant.
+Each round:
+
+1. **Generate.** Round one makes one call per persuasive angle (pain point, outcome, proof, curiosity, moment); later rounds
+   rewrite the `BEAM_WIDTH` best ideas using their own critic directives. Calls run in parallel; near-duplicates are dropped.
+   Templates are never mixed into LLM output (a full fallback is labelled `local`).
+2. **Check and shortlist.** Safety rules, simulation and heuristic scores are free; the top `JUDGE_TOP_K` go to the LLM judge.
+3. **Challenge.** `PairwiseJudge` compares each shortlisted variant with the champion in both orders. Only a verdict that
+   survives the swap counts; ties keep the champion. Without an LLM, the heuristic score gain must reach
+   `convergence_threshold`.
+4. **Critique** the next beam, unless this was the last round.
+
+It stops at `target_score`, when a later round produces no new champion, or at `max_iterations`. The final champion then faces
+the original directly, because preferences are not always transitive. The result carries `original`, `comparison`
+(`improved` | `kept_original` | `no_original`) and `llm_usage`. Cancel and deadline are checked between steps.
+
+With the defaults and four variants, a round costs about 4 writing, 2 scoring and 4 comparison calls, plus 2 critic calls
+between rounds. `LLMCall` records tokens, latency and cost for each one.
 
 ## Scoring
 

@@ -1,6 +1,6 @@
 # NISF — Neuro-Iterative Synthesis Framework
 
-**NISF is an iterative marketing-copy optimizer.** Paste a draft or a brief and NISF generates several variants, checks them for safety, simulates audience sentiment and emotion, scores each on seven dimensions with a hybrid LLM-judge + heuristic scorer, keeps the best, and feeds prioritised critic directives into the next round until the copy hits your target score or stops improving.
+**NISF is an iterative marketing-copy optimizer.** Paste a draft or a brief and NISF generates several variants, checks them for safety, simulates audience sentiment and emotion, scores each on seven dimensions with a hybrid LLM-judge + heuristic scorer, and only replaces the current best when a new variant beats it head to head. Your original copy is the first one to beat, so NISF never hands you a rewrite that lost to what you already had.
 
 ![Optimization result](docs/screenshots/result.png)
 
@@ -8,14 +8,15 @@
 
 ```mermaid
 flowchart LR
-    A[Source copy + brief] --> B[Generate variants]
-    B --> C[Safety check]
-    C --> D[Simulate sentiment and emotion]
-    D --> E[Score: LLM judge + heuristics]
-    E --> F[Select best variant]
-    F --> G[Critic directives]
-    G -->|target not reached and still improving| B
-    F -->|target reached, converged, or max iterations| H[Result + rationale]
+    O[Your original copy] --> S0[Score it like any variant] --> CH{{Champion}}
+    O --> B[Write variants from distinct angles]
+    B --> C[Safety check] --> D[Simulate reactions] --> E[Score and shortlist]
+    E --> F[Head to head against the champion, in both orders]
+    F -->|clear win| CH
+    CH --> G[Critic directives for the best 2 ideas]
+    G -->|still improving| B
+    CH -->|target reached, no new winner, or max rounds| X[Final head to head against your original]
+    X --> H[New copy, or your original if nothing beat it]
 ```
 
 Every score and simulation result states which **engine** produced it (`hybrid`/`heuristic` for scores, `transformer`/`heuristic` for simulation), and the critic is an LLM whenever a model is configured (rule-based directives are only the fallback).
@@ -23,6 +24,8 @@ Every score and simulation result states which **engine** produced it (`hybrid`/
 ## Features
 
 - Async jobs: `POST /optimize` returns `202` + `job_id` immediately; real per-iteration progress, cancellation, per-job timeout, idempotency keys.
+- Proof against your original: every challenger is compared in both orders (A/B and B/A) and must win both; ties keep the current copy. Use a separate judge model (`JUDGE_PROVIDER`/`JUDGE_MODEL`) so the writer isn't marking its own work.
+- Tokens, latency and cost recorded for every LLM call and shown per job.
 - Hybrid explainable scoring with per-dimension rationale and evidence quotes; keyword-stuffing resistant.
 - Safety: word-boundary moderation with a marketing-idiom allowlist, optional LLM moderation, prompt-injection filtering, and delimited `<user_data>` blocks in every prompt.
 - Providers: Groq, OpenAI, Gemini, Hugging Face, and a deterministic offline provider (no API keys needed).
@@ -113,6 +116,9 @@ Full, commented lists: [`backend/.env.example`](backend/.env.example), [`.env.ex
 | `TRUSTED_PROXIES` | empty | Proxies allowed to set `X-Forwarded-For` |
 | `RATE_LIMIT_ENABLED`, `AUTH_RATE_LIMIT_ATTEMPTS` | `true`, `10` | Rate limiting |
 | `RATE_LIMIT_REQUIRE_REDIS` | on in production | 503 instead of per-process limits when Redis is down |
+| `JUDGE_PROVIDER`, `JUDGE_MODEL` | writer's | Separate model for scoring and head-to-heads |
+| `LLM_PRICES` | empty | JSON prices per 1M tokens; without them cost is shown as unknown |
+| `BEAM_WIDTH`, `LLM_MAX_PARALLEL_CALLS` | `2`, `6` | Ideas kept per round; parallel LLM calls per job |
 | `JUDGE_TOP_K` | `2` | Variants per iteration sent to the LLM judge (0 = all) |
 | `STALE_JOB_GRACE_SECONDS`, `QUEUED_JOB_TIMEOUT_SECONDS` | `120`, `1800` | When orphaned jobs are marked failed |
 | `PASSWORD_BREACH_CHECK` | `false` | Breached-password check on register (k-anonymity) |
@@ -155,10 +161,22 @@ cd ../frontend && npm run lint && npm run test && npm run build
 | Scorer | Spearman ρ vs. ratings | Mean change under stuffing attack |
 |---|---|---|
 | legacy heuristics (pre-hardening) | −0.21 | +7.2 (rewarded stuffing) |
-| hardened heuristics | 0.56 | −47.8 |
-| hybrid (judge + heuristics) | 0.71 | −54.0 |
+| hardened heuristics | 0.56 | −47.0 |
+| hybrid (judge + heuristics) | 0.73 | −53.2 |
 
 > The offline judge is a deterministic rubric proxy, **not an LLM**, and the ratings are the author's subjective labels. Run `python -m eval.run_eval --judge configured` with an API key to measure a real model.
+
+### Blind human test (the one that matters)
+
+Scores are predictions. This checks whether people actually prefer NISF's copy to 50 ordinary drafts and to a single plain LLM prompt:
+
+```bash
+cd backend
+python -m eval.blind_test build --out blind                      # needs a real LLM key; safe to re-run, it resumes
+python -m eval.blind_test score --out blind rater1.csv rater2.csv   # filled-in copies of blind/sheet.csv
+```
+
+It passes when raters choose NISF over the draft in at least 65% of 100+ comparisons and over the plain prompt more often than not. **It has not been run yet.**
 
 ## Project structure
 

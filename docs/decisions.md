@@ -38,3 +38,15 @@ Short ADR-style records for choices made while hardening NISF.
 21. **Rate limits fail closed in production when Redis is down** (503 + Retry-After) rather than silently multiplying limits per replica.
 22. **Only the top-K variants per iteration are judged** (`JUDGE_TOP_K=2`), and selection happens among judged variants, since hybrid and
     heuristic-only numbers are not comparable. Bounds judge calls to roughly `iterations x (K + 1)`.
+23. **The original is the first champion, and ties keep the incumbent.** NISF may return the user's own copy; that is a valid
+    answer, reported as `kept_original`.
+24. **Champions are chosen head to head, in both orders.** Models compare more steadily than they score, but favour a position.
+    A verdict that flips when the order is swapped is a tie. Costs two calls per comparison, run in parallel and cached.
+25. **The judge can be another model** (`JUDGE_PROVIDER`/`JUDGE_MODEL`). The default is the writer, because most setups have one
+    key; results say whether the judge was independent.
+26. **Unknown cost is shown as unknown.** Prices come only from `LLM_PRICES`; none are built in because they go stale.
+27. **Bad copy is not unsafe copy.** Quality penalties no longer lower the safety dimension: a missing call-to-action phrase could
+    push good LLM copy under the safety gate and discard it.
+28. **Retired default models replaced:** Groq `openai/gpt-oss-120b`, Gemini `gemini-3.8-flash`. Both think before answering, so the
+    providers add token headroom. OpenAI's `gpt-4o-mini` is due to shut down on 14 January 2027 and still needs a successor.
+29. **CI builds and exercises the real compose stack** (`scripts/smoke_stack.py`), without deploying anything.
